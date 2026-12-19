@@ -366,7 +366,7 @@ footer a{color:var(--gold)}
   .slj-logo .ls,.slj-logo .ll,.slj-logo .lj,.slj-logo .gem,.slj-logo .tagline{opacity:1}
   .slj-logo .name{clip-path:none}
 }
-.art.photo img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.art.photo{width:230px;height:230px}.art.photo img{object-fit:cover;border-radius:18px;box-shadow:0 18px 34px -14px rgba(0,0,0,.75),0 0 0 1px rgba(227,189,98,.35)}
 footer .admin-link{opacity:.55}footer .admin-link:hover{opacity:1}
 .track .empty{margin:auto;color:var(--mut);text-align:center;padding:40px 20px}
 </style>
@@ -515,7 +515,7 @@ footer .admin-link{opacity:.55}footer .admin-link:hover{opacity:1}
 </section>
 
 <footer>
-  <b class="gtext" style="font-family:var(--serif);font-size:20px">Sree Laxme Jewellery · A Timeless Tradition</b><br>© Sree Laxme Jewellery, Dharapuram · Jewellery shown on this page is illustrated; visit or message us for photos of real pieces.<br>
+  <b class="gtext" style="font-family:var(--serif);font-size:20px">Sree Laxme Jewellery · A Timeless Tradition</b><br>© Sree Laxme Jewellery, Dharapuram<br>
   Website by <a href="https://theacapital.in/" target="_blank" rel="noopener">Thea Capital</a> · <a class="admin-link" href="admin/">Admin</a>
 </footer>
 
@@ -530,7 +530,7 @@ footer .admin-link{opacity:.55}footer .admin-link:hover{opacity:1}
   </div>
   <div class="track" id="track"></div>
   <nav class="st-nav" id="stNav" aria-label="Other sections"></nav>
-  <p class="st-note">Illustrated designs · Ask on WhatsApp for photos of real pieces, exact weight and today's rate</p>
+  <p class="st-note">Ask on WhatsApp for more designs, exact weight and today's rate</p>
 </div>
 
 <script>
@@ -696,28 +696,50 @@ function extra(t){
 }
 const GOLD='22K · 916 gold',DIA='18K gold · diamonds',SIL='Silver';
 const A={
-  bridal:[['Bridal Temple Set','',GOLD,'approx. 96 g',()=>`<g transform="translate(-30 -24) scale(1.3)">${BUST}${necklace('choker')}${necklace('temple')}</g>`,'Bridal Jewellery'],
-          ['Lakshmi Kasu Malai','',GOLD,'approx. 48 g',()=>onBust('kasu'),'Bridal Jewellery'],
-          ['Manga Malai','',GOLD,'approx. 56 g',()=>onBust('manga'),'Bridal Jewellery'],
-          ['Oddiyanam','',GOLD,'approx. 110 g',()=>oddiyanam(),'Bridal Jewellery'],
-          ['Bridal Jhumka','',GOLD,'approx. 14 g (pair)',()=>earring('jhumka'),'Bridal Jewellery']],
-  necklace:[['Ruby Addigai','',GOLD,'approx. 32 g',()=>onBust('choker'),'Necklaces'],
-          ['Emerald Necklace','',GOLD,'approx. 30 g',()=>onBust('emerald'),'Necklaces'],
-          ['Gold Beads Necklace','',GOLD,'approx. 26 g',()=>onBust('beads'),'Necklaces'],
-          ['Pearl Necklace','','22K gold · pearls','approx. 24 g',()=>onBust('pearl'),'Necklaces']],
-  haram:[['Temple Haram','',GOLD,'approx. 64 g',()=>onBust('temple'),'Haram'],
-          ['Long Kasu Haram','',GOLD,'approx. 72 g',()=>onBust('kasuLong'),'Haram'],
-          ['Pearl Haram','','22K gold · pearls','approx. 38 g',()=>onBust('pearl'),'Haram']],
-  earrings:[['Temple Jhumka','',GOLD,'approx. 12 g (pair)',()=>earring('jhumka'),'Earrings'],
-          ['Chandbali','',GOLD,'approx. 14 g (pair)',()=>earring('chandbali'),'Earrings'],
-          ['Ruby Drops','',GOLD,'approx. 6 g (pair)',()=>earring('drops'),'Earrings'],
+  bridal:[['Filigree Panel Bridal Necklace','',GOLD,'',()=>'','Bridal Jewellery','img/p/filigree-panel-bridal-necklace.webp'],
+    ['Lakshmi Kasu Malai','',GOLD,'',()=>'','Bridal Jewellery','img/p/lakshmi-kasu-malai.webp'],
+    ['Manga Malai','',GOLD,'',()=>'','Bridal Jewellery','img/p/manga-malai.webp'],
+    ['Filigree Tassel Collar','',GOLD,'',()=>'','Bridal Jewellery','img/p/filigree-tassel-collar.webp'],
+    ['Oddiyanam','',GOLD,'approx. 110 g',()=>oddiyanam(),'Bridal Jewellery'],
+    ['Bridal Jhumka','',GOLD,'approx. 14 g (pair)',()=>earring('jhumka'),'Bridal Jewellery']],
+  necklace:[['Ruby Addigai','',GOLD,'',()=>'','Necklaces','img/p/ruby-addigai.webp'],
+    ['Emerald Necklace','',GOLD,'',()=>'','Necklaces','img/p/emerald-necklace.webp'],
+    ['Peacock Choker','',GOLD,'',()=>'','Necklaces','img/p/peacock-choker.webp'],
+    ['Lotus Enamel Necklace','',GOLD,'',()=>'','Necklaces','img/p/lotus-enamel-necklace.webp'],
+    ['Star Motif Necklace','',GOLD,'',()=>'','Necklaces','img/p/star-motif-necklace.webp'],
+    ['Twist Necklace with Gold Drops','',GOLD,'',()=>'','Necklaces','img/p/twist-necklace-with-gold-drops.webp']],
+  haram:[['Ruby & Pearl Haram','',GOLD,'',()=>'','Haram','img/p/ruby-pearl-haram.webp'],
+    ['Peacock Emerald Haram','',GOLD,'',()=>'','Haram','img/p/peacock-emerald-haram.webp'],
+    ['Lotus Enamel Haram','',GOLD,'',()=>'','Haram','img/p/lotus-enamel-haram.webp'],
+    ['Three-Line Beads Haram','',GOLD,'',()=>'','Haram','img/p/three-line-beads-haram.webp'],
+    ['Filigree Long Haram','',GOLD,'',()=>'','Haram','img/p/filigree-long-haram.webp'],
+    ['Chevron Geometric Haram','',GOLD,'',()=>'','Haram','img/p/chevron-geometric-haram.webp'],
+    ['Lakshmi Temple Haram','',GOLD,'',()=>'','Haram','img/p/lakshmi-temple-haram.webp'],
+    ['Lakshmi Kasu Haram','',GOLD,'',()=>'','Haram','img/p/lakshmi-kasu-haram.webp'],
+    ['Gold Bud Mala Haram','',GOLD,'',()=>'','Haram','img/p/gold-bud-mala-haram.webp'],
+    ['Pearl Mango Haram','',GOLD,'',()=>'','Haram','img/p/pearl-mango-haram.webp']],
+  earrings:[['Ruby & Pearl Jhumka','',GOLD,'',()=>'','Earrings','img/p/ruby-pearl-jhumka.webp'],
+          ['Peacock Jhumka','',GOLD,'',()=>'','Earrings','img/p/peacock-jhumka.webp'],
+          ['Ruby & Pearl Chandbali','',GOLD,'',()=>'','Earrings','img/p/ruby-pearl-chandbali.webp'],
+          ['Filigree Chandbali','',GOLD,'',()=>'','Earrings','img/p/filigree-chandbali.webp'],
+          ['Jaali Chandbali','',GOLD,'',()=>'','Earrings','img/p/jaali-chandbali.webp'],
+          ['Lotus Enamel Drops','',GOLD,'',()=>'','Earrings','img/p/lotus-enamel-drops.webp'],
+          ['Emerald Flower Drops','',GOLD,'',()=>'','Earrings','img/p/emerald-flower-drops.webp'],
+          ['Crescent Hoop Earrings','',GOLD,'',()=>'','Earrings','img/p/crescent-hoop-earrings.webp'],
+          ['Twist Tassel Earrings','',GOLD,'',()=>'','Earrings','img/p/twist-tassel-earrings.webp'],
+          ['Two-Tone Link Drops','',GOLD,'',()=>'','Earrings','img/p/two-tone-link-drops.webp'],
           ['Gold Flower Studs','',GOLD,'approx. 4 g (pair)',()=>earring('goldstud'),'Earrings'],
           ['Ruby Mookuthi','',GOLD,'approx. 0.5 g',()=>nosepin('ruby',G.gold),'Nose Pins'],
           ['Emerald Mookuthi','',GOLD,'approx. 0.5 g',()=>nosepin('em',G.gold),'Nose Pins']],
-  bangles:[['Plain Gold Bangles','',GOLD,'approx. 40 g (set of 4)',()=>bangle('plain'),'Bangles & Kada'],
-          ['Stone Bangles','',GOLD,'approx. 32 g (pair)',()=>bangle('stone'),'Bangles & Kada'],
-          ['Broad Antique Bangles','',GOLD,'approx. 46 g (pair)',()=>bangle('broad'),'Bangles & Kada'],
-          ['Gold Kada','',GOLD,'approx. 30 g',()=>bangle('kada'),'Bangles & Kada']],
+  bangles:[['Peacock Nakshi Kada','',GOLD,'',()=>'','Bangles & Kada','img/p/peacock-nakshi-kada.webp'],
+          ['Lotus Enamel Kada','',GOLD,'',()=>'','Bangles & Kada','img/p/lotus-enamel-kada.webp'],
+          ['Ruby & Pearl Kada','',GOLD,'',()=>'','Bangles & Kada','img/p/ruby-pearl-kada.webp'],
+          ['Elephant Head Kada','',GOLD,'',()=>'','Bangles & Kada','img/p/elephant-head-kada.webp'],
+          ['Geometric Jaali Kada','',GOLD,'',()=>'','Bangles & Kada','img/p/geometric-jaali-kada.webp'],
+          ['Filigree Broad Bangles','',GOLD,'',()=>'','Bangles & Kada','img/p/filigree-broad-bangles.webp'],
+          ['Emerald Flower Bangles','',GOLD,'',()=>'','Bangles & Kada','img/p/emerald-flower-bangles.webp'],
+          ['Wave-Cut Bangles','',GOLD,'',()=>'','Bangles & Kada','img/p/wave-cut-bangles.webp'],
+          ['Braided & Bead Bangles','',GOLD,'',()=>'','Bangles & Kada','img/p/braided-bead-bangles.webp']],
   silverart:[['Silver Coins','','999 silver','10 g, 20 g, 50 g',()=>coin('10 g',1),'Silver Coins'],
           ['Silver Bars','','999 silver','100 g and up',()=>extra('bar'),'Silver Bars'],
           ['Kuthuvilakku','',SIL,'',()=>silverArt('lamp'),'Pooja Articles'],
@@ -728,15 +750,21 @@ const A={
           ['Navaratna Ring','',GOLD,'approx. 6 g',()=>ring('navaratna'),'Rings'],
           ['Gents Plate Ring','',GOLD,'approx. 8 g',()=>ring('gents'),'Rings'],
           ['Couple Bands','',GOLD,'approx. 7 g (pair)',()=>ring('couple'),'Rings'],
-          ['Gold Link Bracelet','',GOLD,'approx. 14 g',()=>chainArt('bracelet'),'Bracelets'],
+          ['Two-Tone Hammered Bracelet','',GOLD,'',()=>'','Bracelets','img/p/two-tone-hammered-bracelet.webp'],
           ['Lakshmi Pendant','',GOLD,'approx. 6 g',()=>extra('lakshmiPendant'),'Pendants'],
           ['Ruby Leaf Pendant','',GOLD,'approx. 4 g',()=>GOLDZ(chainArt('pendant')).replace(/url\(#aDia\)/g,'url(#aRuby)'),'Pendants']],
-  chains:[['Rope Chain','',GOLD,'approx. 16 g',()=>chainArt('rope'),'Chains'],
-          ['Box Chain','',GOLD,'approx. 12 g',()=>chainArt('box'),'Chains'],
-          ['Bold Curb Chain','',GOLD,'approx. 32 g',()=>chainArt('curb'),'Chains'],
-          ['Thali Kodi','',GOLD,'approx. 40 g',()=>chainArt('thali'),'Thali & Mangalsutra'],
-          ['Mangalsutra','','22K gold · black beads','approx. 12 g',()=>extra('mangalsutra'),'Thali & Mangalsutra'],
-          ['Gold Kolusu','',GOLD,'approx. 30 g (pair)',()=>GOLDZ(silverArt('kolusu')),'Anklets']],
+  chains:[['Rope Chain','',GOLD,'',()=>'','Chains','img/p/rope-chain.webp'],
+    ['Peacock Mugappu Chain','',GOLD,'',()=>'','Chains','img/p/peacock-mugappu-chain.webp'],
+    ['Curb Chain with Textured Bars','',GOLD,'',()=>'','Chains','img/p/curb-chain-with-textured-bars.webp'],
+    ['Two-Tone Link Chain','',GOLD,'',()=>'','Chains','img/p/two-tone-link-chain.webp'],
+    ['Layered Chain with Pendant','',GOLD,'',()=>'','Pendants','img/p/layered-chain-with-pendant.webp'],
+    ['Franco Chain','',GOLD,'',()=>'','Chains','img/p/franco-chain.webp'],
+    ['Herringbone Chain','',GOLD,'',()=>'','Chains','img/p/herringbone-chain.webp'],
+    ['Mesh Weave Chain','',GOLD,'',()=>'','Chains','img/p/mesh-weave-chain.webp'],
+    ['Filigree Ball Chain','',GOLD,'',()=>'','Chains','img/p/filigree-ball-chain.webp'],
+    ['Hammered Paperclip Chain','',GOLD,'',()=>'','Chains','img/p/hammered-paperclip-chain.webp'],
+    ['Thali Kodi','',GOLD,'approx. 40 g',()=>chainArt('thali'),'Thali & Mangalsutra'],
+    ['Gold Kolusu','',GOLD,'approx. 30 g (pair)',()=>GOLDZ(silverArt('kolusu')),'Anklets']],
   diamond:[['Solitaire Ring','',DIA,'',()=>ring('solitaire'),'Diamond Rings'],
           ['Diamond Studs','',DIA,'',()=>earring('studs'),'Diamond Earrings'],
           ['Diamond Necklace','',DIA,'',()=>onBust('diamond'),'Diamond Necklaces'],
@@ -792,7 +820,7 @@ const where=key=>{for(const z of ZONES){const i=A[z.id].findIndex(it=>it[5]===ke
 const SL=window.SL={ZONES,ZM,A};
 const SW={Gold:'g','Silver':'s','Diamond':'d','Silver Articles':'s','Gold Coin · 22 carat':'g'};
 const renderDir=()=>{$('#dir').innerHTML=DEPTS.map(([en,ta,cats],k)=>`<details class="grp" name="grp"${k?'':' open'}><summary><i class="sw ${SW[en]}"></i><span>${en}</span><em>${cats.length}</em><b class="chev"></b></summary><div class="cats">${cats.map(c=>{const[z]=where(c[2]||c[0]);return z?`<button class="dc" data-z="${z.id}" data-c="${c[2]||c[0]}"><span>${c[0]}</span><b>${z.no}</b></button>`:''}).join('')}</div></details>`).join('')};renderDir();
-const IMGMAP=SL.imgMap={};
+const IMGMAP=SL.imgMap={'temple-jhumka':'img/p/peacock-jhumka.webp','chandbali':'img/p/ruby-pearl-chandbali.webp','ruby-drops':'img/p/emerald-flower-drops.webp','bridal-jhumka':'img/p/ruby-pearl-jhumka.webp','plain-gold-bangles':'img/p/braided-bead-bangles.webp','stone-bangles':'img/p/ruby-pearl-kada.webp','broad-antique-bangles':'img/p/filigree-broad-bangles.webp','gold-kada':'img/p/peacock-nakshi-kada.webp','gold-link-bracelet':'img/p/two-tone-hammered-bracelet.webp','bridal-temple-set':'img/p/filigree-panel-bridal-necklace.webp','lakshmi-kasu-malai':'img/p/lakshmi-kasu-malai.webp','manga-malai':'img/p/manga-malai.webp','ruby-addigai':'img/p/ruby-addigai.webp','emerald-necklace':'img/p/emerald-necklace.webp','gold-beads-necklace':'img/p/peacock-choker.webp','temple-haram':'img/p/ruby-pearl-haram.webp','long-kasu-haram':'img/p/peacock-emerald-haram.webp','rope-chain':'img/p/rope-chain.webp','box-chain':'img/p/peacock-mugappu-chain.webp','bold-curb-chain':'img/p/curb-chain-with-textured-bars.webp'};
 LIVE.items.then(rows=>{if(!rows||!rows.length)return;
   const by={};rows.forEach(r=>{if(r.seed_slug&&r.image_url&&r.image_url!=='img/'+r.seed_slug+'.webp')IMGMAP[r.seed_slug]=r.image_url;if(r.hidden||!ZM[r.zone])return;(by[r.zone]=by[r.zone]||[]).push(r)});
   ZONES.forEach(z=>{const L=by[z.id]||[];A[z.id].length=0;L.forEach(r=>A[z.id].push([r.name,'',r.metal,r.weight,null,r.category,r.image_url]))});
@@ -817,7 +845,7 @@ function sparks(x,y,n=34){
 function fillStage(id){
   const z=ZM[id];
   $('#stNo').textContent=`Section ${z.no} · ${z.open}`;$('#stEn').textContent=z.en;
-  track.innerHTML=A[id].map((it,i)=>{const code=`SLJ-${z.no}-${String(i+1).padStart(2,'0')}`;return `<article class="card" data-cat="${esc(it[5])}" data-name="${esc(it[0])}"><div class="ped"><div class="art${it[6]&&/^https?:/.test(it[6])?' photo':''}"><img src="${esc(it[6]||'img/'+slug(it[0])+'.webp')}" alt="${esc(it[0])}" loading="lazy" decoding="async"></div><i class="ring"></i></div>
+  track.innerHTML=A[id].map((it,i)=>{const code=`SLJ-${z.no}-${String(i+1).padStart(2,'0')}`;return `<article class="card" data-cat="${esc(it[5])}" data-name="${esc(it[0])}"><div class="ped"><div class="art${it[6]&&(/^https?:/.test(it[6])||it[6].includes('/p/'))?' photo':''}"><img src="${esc(it[6]||'img/'+slug(it[0])+'.webp')}" alt="${esc(it[0])}" loading="lazy" decoding="async"></div><i class="ring"></i></div>
    <p class="code">${esc(it[5])} · ${code}</p><h3>${esc(it[0])}</h3>
    <dl><dt>Metal</dt><dd>${esc(it[2])}</dd>${it[3]?`<dt>Weight</dt><dd>${esc(it[3])}</dd>`:'<dt>Designs</dt><dd>Many more in store</dd>'}</dl>
    <a class="ask" target="_blank" rel="noopener" href="${wa(`Hello Sree Laxme Jewellery! I'm interested in ${it[0]} (${it[5]}, design ${code}). Please share photos and today's price.`)}">Ask today's price</a></article>`}).join('');
