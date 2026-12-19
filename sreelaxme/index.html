@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Sree Laxme Jewellery · Dharapuram</title>
-<meta name="description" content="Step inside Sree Laxme Jewellery, Dharapuram. Gold, diamond and silver jewellery since 2008. Tap any section of our showroom map to see the collection.">
+<meta name="description" content="Sree Laxme Jewellery, Dharapuram: a 60-year legacy in the jewellery trade. Gold, diamond and silver jewellery since 2008, founded by D. Prabhakar and P. Kalpana. A Timeless Tradition.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#082f22">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,7 +30,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opa
   background:repeating-linear-gradient(0deg,rgba(227,189,98,.05) 0 1px,transparent 1px 64px),repeating-linear-gradient(90deg,rgba(227,189,98,.05) 0 1px,transparent 1px 64px);
   -webkit-mask:radial-gradient(80% 60% at 50% 30%,#000,transparent);mask:radial-gradient(80% 60% at 50% 30%,#000,transparent)}
 body>*{position:relative;z-index:1}
-body>.stage,body>.fab{position:fixed}
+body>.stage,body>.fab,body>.side,body>.topbar,body>.scrim{position:fixed}
 a{color:inherit}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
 .sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -69,12 +69,137 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .hero .lead{max-width:560px;margin:14px auto 0;color:var(--mut);font-size:15px;line-height:1.55}
 .hero .lead b{color:var(--ivory);font-weight:600}
 
+/* ---------- left sidebar ---------- */
+.side{position:fixed;left:0;top:0;bottom:0;width:272px;z-index:55;display:flex;flex-direction:column;gap:6px;padding:16px 12px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--goldd) transparent;
+  background:var(--nap),linear-gradient(180deg,rgba(15,76,54,.97),rgba(5,36,26,.98));border-right:1px solid var(--line);box-shadow:12px 0 40px rgba(0,0,0,.3)}
+.side-top{display:flex;align-items:center;justify-content:center;position:relative;padding-bottom:10px;border-bottom:1px solid var(--soft);margin-bottom:6px}
+.side-brand img{height:92px;display:block}
+.side-x{display:none;position:absolute;right:0;top:0;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);color:var(--gold2)}
+.side .kick{padding:6px 8px 0}
+.acc{display:grid;gap:6px}
+.grp{border:1px solid var(--soft);border-radius:14px;background:rgba(255,255,255,.025);overflow:hidden;transition:border-color .25s,background .25s;flex:none}
+.grp[open]{border-color:var(--line);background:rgba(227,189,98,.05)}
+.grp summary{list-style:none;display:flex;align-items:center;gap:10px;padding:12px;cursor:pointer;font-family:var(--serif);font-size:20px;font-weight:600;color:var(--ivory)}
+.grp summary::-webkit-details-marker{display:none}
+.grp summary span{flex:1}
+.grp summary em{font-style:normal;font-family:var(--mono);font-size:10.5px;color:var(--mut);border:1px solid var(--soft);border-radius:999px;padding:2px 7px}
+.chev{width:8px;height:8px;border-right:1.5px solid var(--gold);border-bottom:1.5px solid var(--gold);transform:rotate(45deg);transition:transform .3s;margin:0 4px 4px}
+.grp[open] .chev{transform:rotate(225deg);margin:4px 4px 0}
+.sw{width:14px;height:14px;border-radius:50%;flex:none;box-shadow:0 0 0 3px rgba(255,255,255,.06)}
+.sw.g{background:radial-gradient(circle at 35% 30%,#fff3c4,#e3bd62 45%,#9c6d1c)}
+.sw.s{background:radial-gradient(circle at 35% 30%,#fff,#d6dbe0 45%,#7d858e)}
+.sw.d{background:conic-gradient(from 30deg,#fff,#cfe9ff,#fff,#ffe6f5,#fff,#d9fff0,#fff);transform:rotate(45deg);border-radius:3px;width:12px;height:12px}
+.grp .cats{padding:0 6px 8px;display:grid;gap:1px;animation:drop .35s ease}
+@keyframes drop{from{opacity:0;transform:translateY(-6px)}}
+.dc{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;padding:8px 10px 8px 22px;border-radius:9px;border:1px solid transparent;position:relative;transition:background .2s,border-color .2s,color .2s;color:var(--txt)}
+.dc::before{content:"";position:absolute;left:10px;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:var(--goldd);transition:background .2s,box-shadow .2s}
+.dc:hover,.dc:focus-visible,.dc.on{background:rgba(227,189,98,.1);border-color:var(--line);color:var(--gold2)}
+.dc:hover::before,.dc.on::before{background:var(--holo);box-shadow:0 0 8px var(--holo)}
+.dc span{font-size:14px;font-weight:500}
+.dc b{font-family:var(--mono);font-size:10.5px;font-weight:500;color:var(--gold);border:1px solid var(--soft);border-radius:6px;padding:3px 5px;flex:none}
+.side-hint{font-size:12px;color:var(--mut);padding:6px 8px 0;line-height:1.45}
+.side-links{display:grid;gap:2px;margin-top:auto;padding-top:12px;border-top:1px solid var(--soft)}
+.side-links a{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);text-decoration:none;padding:7px 8px;border-radius:8px}
+.side-links a:hover{color:var(--gold2);background:rgba(227,189,98,.06)}
+.scrim{position:fixed;inset:0;z-index:54;background:rgba(2,18,12,.55);backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:opacity .3s}
+@media (max-width:1024px){
+  .side-x{display:grid;place-items:center}
+}
+.hero .big{font-family:var(--serif);font-weight:600;font-size:clamp(30px,3.4vw,52px);line-height:1.08;margin-top:10px}
+@media (min-width:1025px){.hero{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:clamp(24px,4vw,64px);text-align:left;padding:28px clamp(16px,3vw,48px) 10px}
+  .hero .lead{margin-left:0}}
+/* ---------- fixed top bar ---------- */
+:root{--tbh:66px;--tbl:400px}
+.topbar{position:fixed;left:0;right:0;top:0;z-index:58;height:var(--tbh);display:grid;grid-template-columns:var(--tbl) 1fr;
+  background:var(--nap),linear-gradient(180deg,rgba(13,70,50,.96),rgba(6,38,27,.96));backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.35);padding-top:env(safe-area-inset-top)}
+.topbar::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold2),var(--holo),var(--gold2),transparent);background-size:200% 100%;animation:holo 6s linear infinite}
+@keyframes holo{to{background-position:-200% 0}}
+.tb-left{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:8px;padding:0 10px 0 12px;border-right:1px solid var(--line);position:relative}
+.tb-left::after{content:"";position:absolute;right:-4px;top:50%;width:7px;height:7px;margin-top:-3.5px;transform:rotate(45deg);background:var(--gold);box-shadow:0 0 10px var(--gold)}
+.menu-btn{display:flex;flex:none;white-space:nowrap;align-items:center;gap:9px;height:42px;padding:0 13px 0 11px;border-radius:12px;border:1px solid var(--line);
+  background:rgba(255,255,255,.04);color:var(--ivory);position:relative;overflow:hidden;transition:border-color .25s,background .25s}
+.menu-btn::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(246,220,149,.25) 50%,transparent 60%);transform:translateX(-100%);animation:sheen 5s 1s ease-in-out infinite}
+.menu-btn:hover,body.side-open .menu-btn{border-color:var(--gold2);background:rgba(227,189,98,.1)}
+.menu-btn .bars{display:grid;gap:3.5px}
+.menu-btn .bars i{display:block;width:16px;height:1.5px;background:var(--gold2);border-radius:2px;transition:transform .3s,opacity .3s}
+.menu-btn .bars i:nth-child(2){width:11px}
+body.side-open .menu-btn .bars i:nth-child(1){transform:translateY(5px) rotate(45deg)}
+body.side-open .menu-btn .bars i:nth-child(2){opacity:0}
+body.side-open .menu-btn .bars i:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
+.menu-btn span{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.menu-btn .chev{margin:0 0 3px}
+body.side-open .menu-btn .chev{transform:rotate(225deg);margin:3px 0 0}
+.tb-logo{justify-self:center;display:flex;align-items:center;gap:9px;text-decoration:none;position:relative}
+.tb-logo .lm{height:50px;width:auto;filter:drop-shadow(0 0 8px rgba(227,189,98,.35));animation:glow 4s ease-in-out infinite}
+.tb-logo .ln{height:24px;width:auto}
+@keyframes glow{50%{filter:drop-shadow(0 0 14px rgba(246,220,149,.6))}}
+/* ticker */
+.ticker{position:relative;display:flex;align-items:center;min-width:0;overflow:hidden}
+.ticker::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;
+  background:linear-gradient(100deg,transparent 0,rgba(111,227,185,.10) 2%,transparent 5%);background-size:220% 100%;animation:scanx 7s linear infinite}
+@keyframes scanx{from{background-position:120% 0}to{background-position:-120% 0}}
+.tk-live{flex:none;display:flex;align-items:center;gap:8px;height:100%;padding:0 14px 0 16px;position:relative;z-index:3;
+  background:linear-gradient(90deg,rgba(6,38,27,1) 75%,rgba(6,38,27,0));font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold2)}
+.tk-live i{position:relative;width:8px;height:8px;border-radius:50%;background:var(--holo);box-shadow:0 0 10px var(--holo)}
+.tk-live i::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid var(--holo);animation:ping 1.8s ease-out infinite}
+@keyframes ping{from{transform:scale(.3);opacity:1}to{transform:scale(1.4);opacity:0}}
+.tk-live em{font-style:normal;color:var(--mut);letter-spacing:.1em;border-left:1px solid var(--soft);padding-left:8px}
+.tk-view{flex:1;min-width:0;height:100%;display:flex;align-items:center;text-decoration:none;color:inherit;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 4%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 4%,#000 94%,transparent)}
+.tk-track{display:flex;width:max-content;animation:tick var(--tkd,40s) linear infinite}
+.ticker:hover .tk-track{animation-play-state:paused}
+@keyframes tick{to{transform:translateX(-50%)}}
+.tk-i{display:inline-flex;align-items:center;gap:8px;padding:0 22px;white-space:nowrap;position:relative}
+.tk-i::after{content:"";position:absolute;right:0;top:50%;width:5px;height:5px;margin-top:-2.5px;transform:rotate(45deg);border:1px solid var(--goldd)}
+.tk-i .coin{width:20px;height:20px;border-radius:50%;flex:none;position:relative;box-shadow:inset 0 0 0 2px rgba(0,0,0,.15),0 0 10px rgba(227,189,98,.35);animation:spinc 3.5s linear infinite}
+.tk-i .coin.g{background:radial-gradient(circle at 35% 30%,#fff3c4,#e3bd62 45%,#9c6d1c)}
+.tk-i .coin.s{background:radial-gradient(circle at 35% 30%,#fff,#d6dbe0 45%,#7d858e);box-shadow:inset 0 0 0 2px rgba(0,0,0,.12),0 0 10px rgba(255,255,255,.25)}
+@keyframes spinc{0%,60%{transform:rotateY(0)}80%{transform:rotateY(180deg)}100%{transform:rotateY(360deg)}}
+.tk-i b{font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.tk-i .v{font-family:var(--mono);font-weight:600;font-size:16px;color:var(--ivory);text-shadow:0 0 12px rgba(246,220,149,.35)}
+.tk-i .v.na{font-size:12px;font-weight:500;color:var(--gold2);letter-spacing:.06em;text-shadow:none}
+.tk-i small{font-family:var(--mono);font-size:10.5px;color:var(--mut)}
+.tk-i .up,.tk-i .dn{font-style:normal;font-family:var(--mono);font-size:11px;padding:2px 6px;border-radius:6px}
+.tk-i .up{color:#7ef0b8;background:rgba(95,224,180,.12)}
+.tk-i .dn{color:#ff9d9d;background:rgba(255,120,120,.12)}
+.tk-i.tl{font-family:var(--serif);font-style:italic;font-size:17px;color:var(--gold2)}
+.tk-i.tl::before{content:"◆";font-style:normal;font-size:10px;color:var(--holo)}
+/* dropdown collections panel */
+.side{position:fixed;left:0;top:calc(var(--tbh) + env(safe-area-inset-top));bottom:auto;width:var(--tbl);max-height:calc(100dvh - var(--tbh) - env(safe-area-inset-top) - 10px);
+  z-index:57;border-radius:0 0 20px 0;border-top:0;transform:none;clip-path:inset(0 0 100% 0);opacity:0;pointer-events:none;
+  transition:clip-path .5s cubic-bezier(.2,.8,.2,1),opacity .3s}
+body.side-open .side{clip-path:inset(0 0 0 0);opacity:1;pointer-events:auto}
+.side::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--holo),transparent);opacity:0}
+body.side-open .side::before{animation:scandown .6s ease-out}
+@keyframes scandown{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(420px)}}
+.side .side-top{display:none}
+.scrim{top:var(--tbh)}
+body.side-open .scrim{opacity:1;pointer-events:auto}
+.hero{padding-top:calc(var(--tbh) + 22px)!important}
+html{scroll-padding-top:calc(var(--tbh) + 12px)}
+@media (max-width:1024px){
+  :root{--tbh:100px;--tbl:100%}
+  .topbar{grid-template-columns:1fr;grid-template-rows:58px 42px}
+  .tb-left{border-right:0;border-bottom:1px solid var(--soft);grid-template-columns:auto 1fr auto}
+  .tb-left::after{display:none}
+  .tb-left::before{content:"";width:44px;grid-column:3}
+  .menu-btn span{display:none}
+  .menu-btn{padding:0 10px;height:40px}
+  .tb-logo .lm{height:42px}.tb-logo .ln{height:19px}
+  .tk-live{padding:0 10px 0 12px;font-size:9.5px;letter-spacing:.12em}
+  .tk-live em{display:none}
+  .tk-i{padding:0 16px}.tk-i .v{font-size:14px}
+  .side{width:min(90vw,340px);transform:none}
+}
+@media (max-width:380px){.tb-logo .ln{display:none}}
 /* ---------- map ---------- */
-.mapbox{position:relative;max-width:1180px;margin:12px auto 0;padding:0 8px}
+.mapbox{position:relative;margin:12px 0 0;padding:0 clamp(8px,2.2vw,36px)}
 .hud{display:flex;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--gold);padding:0 8px 6px;text-transform:uppercase}
 .hud .live::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--holo);box-shadow:0 0 8px var(--holo);margin-right:7px;animation:blink 1.6s infinite}
 @keyframes blink{50%{opacity:.25}}
-.map{position:relative;width:100%;height:clamp(460px,74vh,780px);overflow:hidden;border-radius:22px;border:1px solid var(--line);background:#07291d;
+.map{position:relative;width:100%;height:clamp(460px,78vh,900px);overflow:hidden;border-radius:22px;border:1px solid var(--line);background:#07291d;
   box-shadow:0 30px 80px rgba(0,0,0,.4),0 0 0 1px rgba(227,189,98,.08) inset}
 .map::before,.map::after{content:"";position:absolute;width:26px;height:26px;z-index:3;pointer-events:none;border:2px solid var(--gold)}
 .map::before{left:10px;top:10px;border-right:0;border-bottom:0;border-radius:8px 0 0 0}
@@ -130,12 +255,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
   repeating-linear-gradient(0deg,rgba(227,189,98,.05) 0 1px,transparent 1px 44px),repeating-linear-gradient(90deg,rgba(227,189,98,.05) 0 1px,transparent 1px 44px),
   rgba(5,36,26,.97);backdrop-filter:blur(8px)}
 .stage.show{opacity:1;pointer-events:auto}
-.st-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:18px 18px 4px;max-width:1180px;width:100%;margin:0 auto}
+.st-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:18px clamp(18px,3vw,48px) 4px;width:100%}
 .st-head h2{font-family:var(--serif);font-weight:600;font-size:clamp(30px,5vw,48px);color:var(--ivory);line-height:1.05}
 .st-x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);font-size:18px;color:var(--gold2);flex:none;background:rgba(6,36,26,.8)}
 .st-x:hover{background:var(--gold);color:var(--v0)}
 .track{flex:1;display:flex;gap:18px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;align-items:center;
-  padding:10px max(18px,calc(50% - 560px));justify-content:safe center;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+  padding:10px clamp(18px,3vw,48px);justify-content:safe center;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
 .card{flex:none;width:262px;scroll-snap-align:center;border-radius:22px;padding:12px 12px 16px;position:relative;overflow:hidden;
   background:linear-gradient(170deg,rgba(22,98,74,.6),rgba(6,36,26,.9));border:1px solid var(--line);box-shadow:0 22px 50px rgba(0,0,0,.4),inset 0 1px 0 rgba(246,220,149,.15)}
 .card::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(246,220,149,.12) 48%,rgba(255,255,255,.18) 50%,transparent 60%);
@@ -160,7 +285,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .ask{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;padding:10px;border-radius:12px;
   background:linear-gradient(135deg,var(--gold2),var(--gold) 55%,var(--goldd));color:var(--v0);font-weight:700;font-size:14px;text-decoration:none}
 .ask:hover{filter:brightness(1.08)}
-.st-nav{display:flex;gap:8px;overflow-x:auto;padding:8px 18px;max-width:1180px;width:100%;margin:0 auto;scrollbar-width:none}
+.st-nav{display:flex;gap:8px;overflow-x:auto;padding:8px clamp(18px,3vw,48px);width:100%;scrollbar-width:none}
 .st-nav button{flex:none;font-size:12px;padding:7px 11px;border-radius:999px;border:1px solid var(--line);color:var(--mut);background:rgba(6,36,26,.7)}
 .st-nav button b{font-family:var(--mono);font-weight:500;color:var(--gold);margin-right:5px}
 .st-nav button.on{border-color:var(--gold);color:var(--v0);background:linear-gradient(135deg,var(--gold2),var(--gold))}
@@ -169,8 +294,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .spark{position:fixed;width:10px;height:10px;z-index:70;pointer-events:none;background:radial-gradient(circle,#fff,var(--gold2) 40%,transparent 70%);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
 
 /* ---------- sections ---------- */
-.sec{max-width:1180px;margin:64px auto 0;padding:0 16px}
-.two{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:start}
+.sec{margin:64px 0 0;padding:0 clamp(16px,3vw,48px)}
+.two{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(20px,3vw,48px);align-items:center}
 .sec p{color:var(--mut);line-height:1.65;font-size:15.5px;margin-top:12px}
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .stat{padding:16px}
@@ -200,6 +325,23 @@ footer a{color:var(--gold)}
 .fab{right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:50;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--wa);box-shadow:0 10px 25px rgba(0,0,0,.4),0 0 0 6px rgba(37,211,102,.18)}
 .fab svg{width:28px;height:28px}
 
+.sec p b{color:var(--ivory);font-weight:600}
+.sec h2{max-width:none;line-height:1.12}
+.stat.wide{grid-column:1/-1}
+.quote{margin:0;padding:34px clamp(20px,5vw,56px);text-align:center}
+.quote p{font-family:var(--serif);font-size:clamp(22px,3vw,32px);line-height:1.35;color:var(--ivory);margin:0}
+.quote cite{display:inline-block;margin-top:14px;font-style:normal;font-family:var(--mono);font-size:12px;letter-spacing:.3em;text-transform:uppercase}
+.intro{max-width:none}
+.tl{list-style:none;padding:0;margin-top:20px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:t}
+.tl li{padding:18px;position:relative}
+.tl li::before{content:"";position:absolute;left:18px;top:-7px;width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(227,189,98,.2),0 0 14px var(--gold)}
+.tl b{font-family:var(--serif);font-size:30px;display:block;line-height:1}
+.tl h3{font-family:var(--serif);font-size:22px;color:var(--ivory);font-weight:600;margin-top:8px}
+.tl p{font-size:14px;margin-top:6px}
+.motto{font-family:var(--serif);font-style:italic;font-size:21px!important;color:var(--gold2)!important;text-align:center;margin-top:22px!important}
+.person .role{font-family:var(--mono);font-size:11px!important;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)!important;margin-top:2px!important}
+@media (max-width:900px){.tl{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.tl{grid-template-columns:1fr}}
 @media (max-width:760px){
   .tag{padding:3px;font-size:0;gap:0}
   .tag span{display:none}
@@ -241,7 +383,28 @@ footer a{color:var(--gold)}
   <radialGradient id="aFlame" cx=".5" cy=".7" r=".7"><stop offset="0" stop-color="#fff7c2"/><stop offset=".5" stop-color="#ffb02e"/><stop offset="1" stop-color="#e2461b"/></radialGradient>
 </defs></svg>
 
-<header class="hero">
+<aside class="side" id="side" aria-label="Collections">
+  <div class="side-top">
+    <a href="#top" class="side-brand"><img src="logo.svg" alt="Sree Laxme Jewellery"></a>
+    <button class="side-x" id="sideX" aria-label="Close menu">✕</button>
+  </div>
+  <p class="kick">Collections</p>
+  <nav class="acc" id="dir"></nav>
+  <p class="side-hint">Tap a collection and the showroom walks you to it.</p>
+  <div class="side-links"><a href="#about">About us</a><a href="#legacy">Our legacy</a><a href="#people">Founders</a><a href="#visit">Visit us</a></div>
+</aside>
+<header class="topbar" id="topbar">
+  <div class="tb-left">
+    <button class="menu-btn" id="menuBtn" aria-controls="side" aria-expanded="false" aria-label="Collections menu"><span class="bars"><i></i><i></i><i></i></span><span>Collections</span><b class="chev"></b></button>
+    <a class="tb-logo" href="#top" aria-label="Sree Laxme Jewellery, back to top"><img class="lm" src="logo-mark.svg" alt=""><img class="ln" src="logo-name.svg" alt=""></a>
+  </div>
+  <div class="ticker" aria-label="Today's gold and silver rates">
+    <div class="tk-live"><i></i><span>Live rate</span><em id="tkDate">Today</em></div>
+    <a class="tk-view" id="tkLink" target="_blank" rel="noopener"><div class="tk-track" id="tkTrack"></div></a>
+  </div>
+</header>
+<div class="scrim" id="scrim"></div>
+<header class="hero" id="top">
   <div class="brand">
     <span class="halo" aria-hidden="true"></span>
     <svg class="orbit" viewBox="0 0 120 120" aria-hidden="true"><circle class="r3" cx="60" cy="60" r="59"/><circle class="r1" cx="60" cy="60" r="57" transform="rotate(-90 60 60)"/><circle class="r2" cx="60" cy="60" r="53"/><circle class="arc" cx="60" cy="60" r="57"/>
@@ -261,9 +424,12 @@ footer a{color:var(--gold)}
 <path class="tagline" fill="#d9b25a" d="M396.7,1486.4C396.3,1486.0 396.0,1479.2 396.0,1471.3L396.0,1457.0L391.0,1457.0C386.7,1457.0 386.0,1456.7 386.0,1455.0C386.0,1453.1 386.7,1453.0 398.5,1453.0C410.3,1453.0 411.0,1453.1 411.0,1455.0C411.0,1456.7 410.3,1457.0 406.0,1457.0L401.1,1457.0L400.8,1471.7C400.5,1484.1 400.3,1486.5 399.0,1486.8C398.1,1486.9 397.1,1486.8 396.7,1486.4ZM423.0,1474.0C423.0,1461.7 423.1,1461.0 425.0,1461.0C426.9,1461.0 427.0,1461.7 427.0,1474.0C427.0,1486.3 426.9,1487.0 425.0,1487.0C423.1,1487.0 423.0,1486.3 423.0,1474.0ZM443.0,1474.0C443.0,1461.7 443.1,1461.0 445.0,1461.0C446.1,1461.0 447.0,1461.7 447.0,1462.6C447.0,1464.0 447.2,1464.0 449.2,1462.6C452.4,1460.4 457.6,1460.6 460.0,1463.0L462.1,1465.1L464.7,1463.0C468.3,1460.2 473.5,1460.4 476.5,1463.4C479.4,1466.3 480.2,1470.3 479.8,1479.5C479.5,1485.7 479.3,1486.5 477.5,1486.5C475.7,1486.5 475.5,1485.7 475.0,1476.7C474.6,1469.5 474.1,1466.7 473.0,1466.0C470.7,1464.5 468.5,1464.8 465.9,1466.9C463.9,1468.5 463.6,1469.8 463.2,1477.9C462.8,1486.0 462.5,1487.0 460.9,1487.0C459.2,1487.0 459.0,1486.1 459.0,1478.0C459.0,1470.3 458.7,1468.7 457.0,1467.0C455.9,1465.9 454.2,1465.0 453.2,1465.0C448.7,1465.1 447.0,1468.9 447.0,1478.9C447.0,1486.3 446.8,1487.0 445.0,1487.0C443.1,1487.0 443.0,1486.3 443.0,1474.0ZM498.6,1484.9C491.6,1479.4 491.1,1469.5 497.6,1463.5C501.4,1460.0 507.0,1460.1 511.0,1463.8C514.1,1466.5 516.4,1472.8 515.1,1474.9C514.7,1475.4 510.4,1476.0 505.5,1476.2L496.5,1476.5L499.7,1479.8C503.2,1483.3 505.1,1483.7 509.2,1481.6C511.4,1480.4 512.1,1480.4 513.0,1481.5C513.8,1482.5 513.4,1483.3 511.4,1484.9C507.9,1487.7 502.1,1487.7 498.6,1484.9ZM529.0,1469.0C529.0,1451.7 529.1,1451.0 531.0,1451.0C532.9,1451.0 533.0,1451.7 533.0,1469.0C533.0,1486.3 532.9,1487.0 531.0,1487.0C529.1,1487.0 529.0,1486.3 529.0,1469.0ZM551.6,1483.9C543.0,1476.4 547.4,1461.0 558.1,1461.0C563.8,1461.0 568.0,1465.1 568.7,1471.3L569.3,1476.0L560.2,1476.0L551.0,1476.0L552.1,1478.4C553.2,1480.7 556.8,1483.0 559.3,1483.0C560.0,1483.0 561.7,1482.4 563.2,1481.6C565.4,1480.4 566.1,1480.4 567.0,1481.5C568.7,1483.5 563.6,1487.0 558.9,1487.0C556.0,1487.0 554.2,1486.2 551.6,1483.9ZM582.8,1485.5C579.5,1483.7 580.0,1480.5 583.4,1481.5C588.6,1483.0 591.6,1483.1 593.4,1481.7C596.3,1479.6 594.8,1477.4 589.3,1476.1C583.2,1474.5 581.0,1472.5 581.0,1468.4C581.0,1466.1 581.7,1464.6 583.6,1463.1C588.4,1459.3 599.1,1461.0 597.5,1465.3C596.9,1466.6 596.4,1466.7 594.9,1465.9C592.1,1464.4 586.9,1465.2 585.6,1467.2C584.2,1469.6 585.7,1470.9 591.1,1472.1C593.5,1472.7 596.3,1473.8 597.2,1474.7C599.5,1476.8 599.5,1481.2 597.2,1484.0C594.8,1486.9 586.8,1487.7 582.8,1485.5ZM612.2,1485.8C610.2,1484.8 609.3,1482.1 610.6,1480.8C610.9,1480.4 612.3,1480.8 613.8,1481.6C617.2,1483.4 620.1,1483.4 622.5,1481.6C625.4,1479.5 623.7,1477.4 618.1,1476.0C610.1,1474.1 607.5,1468.4 612.5,1463.5C614.2,1461.7 616.0,1461.0 618.7,1461.0C624.9,1461.0 627.1,1462.0 626.8,1464.4C626.6,1465.7 625.9,1466.3 625.0,1466.1C620.6,1464.8 616.3,1464.9 615.2,1466.3C613.2,1468.7 614.9,1470.7 619.8,1472.0C625.8,1473.5 628.0,1475.5 628.0,1479.6C628.0,1485.7 619.2,1489.1 612.2,1485.8ZM667.7,1486.4C667.3,1486.0 667.0,1479.2 667.0,1471.3L667.0,1457.0L662.0,1457.0C657.7,1457.0 657.0,1456.7 657.0,1455.0C657.0,1453.1 657.7,1453.0 669.5,1453.0C681.3,1453.0 682.0,1453.1 682.0,1455.0C682.0,1456.7 681.3,1457.0 677.0,1457.0L672.1,1457.0L671.8,1471.7C671.5,1484.1 671.3,1486.5 670.0,1486.8C669.1,1486.9 668.1,1486.8 667.7,1486.4ZM693.7,1486.4C693.3,1486.0 693.0,1480.1 693.0,1473.3C693.0,1461.7 693.1,1461.0 695.0,1461.0C696.4,1461.0 697.0,1461.7 697.0,1463.2L697.0,1465.3L699.3,1463.2C702.5,1460.2 706.3,1460.2 705.8,1463.2C705.6,1464.7 704.5,1465.6 702.3,1466.2C698.5,1467.2 698.1,1468.3 697.8,1479.0C697.6,1484.8 697.2,1486.5 696.0,1486.8C695.1,1486.9 694.1,1486.8 693.7,1486.4ZM717.5,1484.5C716.1,1483.2 715.0,1480.9 715.0,1479.5C715.0,1478.1 716.1,1475.8 717.5,1474.5C719.4,1472.5 720.9,1472.0 725.0,1472.0C729.7,1472.0 730.0,1471.8 730.0,1469.5C730.0,1465.9 726.2,1464.3 721.3,1465.8C716.4,1467.3 714.5,1465.7 717.9,1462.9C720.5,1460.8 726.9,1460.3 730.2,1462.1C733.4,1463.8 735.0,1469.2 735.0,1478.0C735.0,1484.3 734.7,1486.2 733.5,1486.6C732.7,1487.0 731.4,1486.7 730.7,1486.2C729.9,1485.5 728.9,1485.5 728.0,1486.0C725.1,1487.8 720.0,1487.1 717.5,1484.5ZM752.6,1483.9C746.7,1478.8 746.5,1469.7 752.1,1464.0C755.6,1460.6 761.0,1459.9 764.8,1462.6L767.0,1464.1L767.0,1457.6C767.0,1451.7 767.2,1451.0 769.0,1451.0C770.9,1451.0 771.0,1451.7 771.0,1469.0C771.0,1484.5 770.8,1487.0 769.5,1487.0C768.6,1487.0 767.7,1486.3 767.4,1485.5C766.9,1484.2 766.6,1484.2 764.7,1485.5C761.2,1488.0 756.5,1487.4 752.6,1483.9ZM787.0,1474.0C787.0,1461.7 787.1,1461.0 789.0,1461.0C790.9,1461.0 791.0,1461.7 791.0,1474.0C791.0,1486.3 790.9,1487.0 789.0,1487.0C787.1,1487.0 787.0,1486.3 787.0,1474.0ZM809.9,1485.1C807.7,1483.4 807.5,1482.3 807.2,1474.1C806.9,1467.1 806.5,1465.0 805.4,1465.0C804.6,1465.0 804.0,1464.1 804.0,1463.0C804.0,1461.9 804.6,1461.0 805.4,1461.0C806.3,1461.0 807.0,1459.8 807.2,1458.2C807.4,1456.3 808.1,1455.5 809.5,1455.5C810.9,1455.5 811.6,1456.3 811.8,1458.2C812.1,1460.6 812.6,1461.0 815.1,1461.0C817.3,1461.0 818.0,1461.5 818.0,1463.0C818.0,1464.6 817.3,1465.0 815.0,1465.0L811.9,1465.0L812.2,1473.8L812.5,1482.5L815.8,1482.3C818.7,1482.2 819.1,1482.5 818.8,1484.3C818.4,1487.3 813.2,1487.8 809.9,1485.1ZM832.7,1486.4C832.3,1486.0 832.0,1480.1 832.0,1473.3L832.0,1461.0L834.5,1461.0L837.1,1461.0L836.8,1473.7C836.5,1484.3 836.2,1486.5 835.0,1486.8C834.1,1486.9 833.1,1486.8 832.7,1486.4ZM855.1,1484.4C846.3,1477.0 851.0,1461.0 862.0,1461.0C869.9,1461.0 875.6,1469.7 873.1,1477.9C870.6,1486.4 861.4,1489.7 855.1,1484.4ZM887.7,1486.4C887.3,1486.0 887.0,1480.1 887.0,1473.3C887.0,1461.0 887.0,1460.9 889.2,1461.2C890.5,1461.4 891.4,1462.1 891.2,1462.9C891.0,1464.0 891.5,1463.9 893.4,1462.6C894.8,1461.7 897.5,1461.0 899.5,1461.0C906.6,1461.0 909.5,1467.1 908.8,1480.5C908.5,1485.7 908.2,1486.5 906.5,1486.5C904.7,1486.5 904.5,1485.7 904.2,1477.5C904.0,1469.8 903.7,1468.3 901.9,1466.8C899.3,1464.6 897.0,1464.5 894.4,1466.4C892.8,1467.6 892.4,1469.4 892.0,1477.2C891.6,1484.5 891.2,1486.5 890.0,1486.8C889.1,1486.9 888.1,1486.8 887.7,1486.4ZM728.1,1482.0C729.2,1481.4 730.0,1479.9 730.0,1478.5C730.0,1476.2 729.6,1476.0 725.1,1476.0C719.8,1476.0 718.2,1477.6 720.0,1481.1C721.2,1483.2 725.0,1483.6 728.1,1482.0ZM764.9,1480.5C765.6,1479.8 766.5,1477.2 766.7,1474.7C767.2,1470.8 766.9,1469.8 764.7,1467.6C758.3,1461.3 750.5,1467.9 753.1,1477.3C754.5,1482.6 761.0,1484.3 764.9,1480.5ZM866.5,1480.5C870.1,1477.0 870.0,1470.0 866.4,1467.1C862.9,1464.4 860.5,1464.5 857.5,1467.5C852.5,1472.4 855.7,1483.0 862.0,1483.0C863.1,1483.0 865.2,1481.9 866.5,1480.5ZM511.0,1470.5C511.0,1468.2 507.3,1465.0 504.7,1465.0C501.6,1465.0 498.0,1467.7 498.0,1470.1C498.0,1471.8 498.7,1472.0 504.5,1472.0C509.6,1472.0 511.0,1471.7 511.0,1470.5ZM565.0,1470.5C565.0,1468.0 561.2,1465.0 558.1,1465.0C555.3,1465.0 551.0,1468.8 551.0,1471.1C551.0,1471.6 554.1,1472.0 558.0,1472.0C563.6,1472.0 565.0,1471.7 565.0,1470.5ZM422.3,1454.4C422.0,1453.6 422.5,1452.1 423.4,1451.2C424.8,1449.7 425.2,1449.7 426.5,1451.1C427.4,1452.0 427.8,1453.4 427.4,1454.3C426.6,1456.4 423.1,1456.5 422.3,1454.4ZM786.3,1454.4C786.0,1453.6 786.5,1452.1 787.4,1451.2C788.9,1449.7 789.1,1449.7 790.6,1451.2C792.7,1453.3 791.7,1456.0 789.0,1456.0C787.9,1456.0 786.7,1455.3 786.3,1454.4ZM832.7,1455.3C831.4,1454.1 832.0,1450.9 833.6,1450.3C835.9,1449.4 838.4,1452.8 836.9,1454.7C835.7,1456.1 833.7,1456.4 832.7,1455.3Z"/>
 </svg>
   </div>
+  <div class="htxt">
   <h1 class="sr">Sree Laxme Jewellery, Dharapuram</h1>
-  <p class="sub">Dharapuram · Since 2008</p>
+  <p class="sub">A Timeless Tradition · Dharapuram · Since 2008</p>
+  <p class="big gtext">Six decades of trust.<br>Generations of tradition.</p>
   <p class="lead">Step inside our showroom. <b>Walk around it in 3D, then tap any section</b> and the collection comes out to meet you.</p>
+  </div>
 </header>
 
 <section class="mapbox" aria-label="Showroom map">
@@ -274,39 +440,53 @@ footer a{color:var(--gold)}
     <div class="ctrl"><button data-v="orbit" class="on">⟳ Orbit</button><button data-v="entrance">Entrance view</button><button data-v="top">Top view</button></div>
     <div class="hint" id="hint">Drag to look around · tap any section</div>
     <div class="load" id="load"><i></i>Opening the showroom…</div>
-    <div class="nogl-msg">This phone or browser can't show the 3D showroom. Use the store directory below.</div>
+    <div class="nogl-msg">This phone or browser can't show the 3D showroom. Use the Collections menu to browse every piece.</div>
   </div>
-</section>
-
-<section class="dir" aria-labelledby="dirh">
-  <p class="kick">Store directory · 35 collections</p>
-  <h2 id="dirh">Every collection, and where to find it</h2>
-  <p class="dirlead">Tap a collection to walk to it in the showroom. The number is its section on the 3D map.</p>
-  <div class="depts" id="dir"></div>
 </section>
 
 <section class="sec two" id="about">
   <div>
-    <p class="kick">The house</p>
-    <h2>A name Dharapuram trusts</h2>
-    <p>Sree Laxme Jewellery opened its doors in 2008, built on a family that has been in the jewellery trade for sixty years. Gold, diamond and silver, from a child's first chain to a full bridal set, chosen with the same care for every family that walks in.</p>
-    <p>Every piece is weighed in front of you and explained clearly: the metal, the purity and the weight. Ask us for today's rate any time on WhatsApp.</p>
+    <p class="kick">About us</p>
+    <h2>A legacy of 60 years. A commitment to trust. A tradition that continues.</h2>
+    <p>Sree Laxme Jewellery is one of the established jewellery brands in Dharapuram, carrying forward a rich legacy of 60 years in the jewellery industry.</p>
+    <p>Founded in 2008 by <b>D. Prabhakar and P. Kalpana</b>, a husband-and-wife partnership, Sree Laxme Jewellery was built on the foundations of trust, quality, craftsmanship and customer satisfaction.</p>
+    <p>From traditional gold ornaments to contemporary jewellery designs, the showroom offers collections that celebrate every occasion, milestone and relationship.</p>
   </div>
   <div class="stats">
-    <div class="stat panel"><b class="gtext">2008</b><span>Showroom founded</span></div>
-    <div class="stat panel"><b class="gtext">60</b><span>Years of family craft</span></div>
-    <div class="stat panel"><b class="gtext">35</b><span>Collections in the showroom</span></div>
-    <div class="stat panel"><b class="gtext">3</b><span>Gold · Diamond · Silver</span></div>
+    <div class="stat panel wide"><b class="gtext">60</b><span>Years of legacy in the jewellery trade</span></div>
+    <div class="stat panel"><b class="gtext">40+</b><span>D. Prabhakar's years in the jewellery industry</span></div>
+    <div class="stat panel"><b class="gtext">2008</b><span>Sree Laxme Jewellery founded</span></div>
   </div>
 </section>
 
+<section class="sec" id="believe">
+  <blockquote class="quote panel">
+    <p>At Sree Laxme Jewellery, we believe jewellery is more than an ornament. It represents <b>emotions, traditions, achievements and memories</b> that last a lifetime.</p>
+    <cite class="gtext">A Timeless Tradition</cite>
+  </blockquote>
+</section>
+
+<section class="sec" id="legacy">
+  <p class="kick">Our legacy</p>
+  <h2>Six decades of trust and tradition</h2>
+  <p class="intro">The story of Sree Laxme Jewellery is rooted in a 60-year legacy in the jewellery industry. Built through decades of experience, dedication and customer relationships, this journey represents a passion for jewellery and an enduring commitment to quality.</p>
+  <ol class="tl">
+    <li class="panel"><b class="gtext">60 years</b><h3>A family legacy</h3><p>Six decades in the jewellery industry, built on experience, dedication and lasting customer relationships.</p></li>
+    <li class="panel"><b class="gtext">40+ years</b><h3>Experience that guides</h3><p>D. Prabhakar's four decades in the trade have shaped the showroom's reputation and strengthened its customer relationships.</p></li>
+    <li class="panel"><b class="gtext">2008</b><h3>Sree Laxme Jewellery is founded</h3><p>D. Prabhakar established the showroom with his wife and business partner, P. Kalpana, bringing years of industry experience into their own venture.</p></li>
+    <li class="panel"><b class="gtext">Today</b><h3>One of Dharapuram's established names</h3><p>The journey continues, carrying forward a tradition built on trust, experience and lasting relationships, serving generations of customers.</p></li>
+  </ol>
+  <p class="motto">Our history inspires us. Our customers motivate us. Our tradition guides us.</p>
+</section>
+
 <section class="sec" id="people">
-  <p class="kick">The partnership</p>
-  <h2>The people behind the counter</h2>
+  <p class="kick">The founders</p>
+  <h2>A husband-and-wife partnership</h2>
   <div class="people">
-    <div class="person panel"><div class="av">DP</div><h3>D. Prabhakar</h3><p>Partner. President, Dharapuram Gold, Silver and Diamond Association.</p></div>
-    <div class="person panel"><div class="av">PK</div><h3>P. Kalpana</h3><p>Partner. Leads the showroom and the bridal collection.</p></div>
+    <div class="person panel"><div class="av">DP</div><h3>D. Prabhakar</h3><p class="role">Founder &amp; Partner</p><p>Over 40 years of experience in the jewellery industry, with extensive knowledge, expertise and a deep understanding of the evolving jewellery market. He also serves as the <b>President of the Dharapuram Gold, Silver and Diamond Association</b>.</p></div>
+    <div class="person panel"><div class="av">PK</div><h3>P. Kalpana</h3><p class="role">Founder &amp; Partner</p><p>Co-founded Sree Laxme Jewellery in 2008. Together with D. Prabhakar, she has nurtured the showroom into a trusted name, serving generations of customers with dedication and commitment.</p></div>
   </div>
+  <p class="motto">As we continue our journey, our commitment remains unchanged: to honour our heritage, maintain customer trust and bring timeless beauty to every generation.</p>
 </section>
 
 <section class="sec" id="visit">
@@ -331,7 +511,7 @@ footer a{color:var(--gold)}
 </section>
 
 <footer>
-  © Sree Laxme Jewellery, Dharapuram · Jewellery shown on this page is illustrated; visit or message us for photos of real pieces.<br>
+  <b class="gtext" style="font-family:var(--serif);font-size:20px">Sree Laxme Jewellery · A Timeless Tradition</b><br>© Sree Laxme Jewellery, Dharapuram · Jewellery shown on this page is illustrated; visit or message us for photos of real pieces.<br>
   Website by <a href="https://theacapital.in/" target="_blank" rel="noopener">Thea Capital</a>
 </footer>
 
@@ -359,6 +539,26 @@ const $=s=>document.querySelector(s);
 const wait=ms=>new Promise(r=>setTimeout(r,RM?0:ms));
 $('#fab').href=wa('Hello Sree Laxme Jewellery! I saw your website and have a question.');
 $('#rateBtn').href=wa("Hello Sree Laxme Jewellery! Please share today's gold and silver rate.");
+
+/* ---------- live rate ticker ---------- */
+(async()=>{
+  let R={};try{R=await fetch('rates.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.json())}catch(e){}
+  const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+  const ITEMS=[['Gold 24K','gold24','g'],['Gold 22K · 916','gold22','g'],['Gold 18K','gold18','g'],['Silver','silver','s']];
+  const TL=['A Timeless Tradition','Six Decades of Trust. Generations of Tradition.','Where Heritage Meets Elegance.','A Legacy of Trust, A Lifetime of Memories.'];
+  const prev=R.prev||{};
+  const rate=([lab,k,c])=>{const v=R[k],p=prev[k];let ch='';
+    if(v!=null&&p!=null&&v!==p){const d=v-p;ch=`<em class="${d>0?'up':'dn'}">${d>0?'▲':'▼'} ${inr(Math.abs(d)).slice(1)}</em>`}
+    return `<span class="tk-i"><i class="coin ${c}"></i><b>${lab}</b>${v!=null?`<span class="v" data-v="${v}">${inr(v)}</span><small>/ gram</small>${ch}`:`<span class="v na">Ask for today's rate</span>`}</span>`};
+  let html='';ITEMS.forEach((it,i)=>{html+=rate(it);if(i%2)html+=`<span class="tk-i tl">${TL[(i>>1)%TL.length]}</span>`});
+  html+=`<span class="tk-i tl">${TL[2]}</span><span class="tk-i tl">${TL[3]}</span>`;
+  const tr=$('#tkTrack');tr.innerHTML=html+html;
+  if(R.updated){const d=new Date(R.updated+'T00:00:00');if(!isNaN(d))$('#tkDate').textContent=d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}
+  $('#tkLink').href=wa("Hello Sree Laxme Jewellery! Please share today's gold and silver rate.");
+  requestAnimationFrame(()=>tr.style.setProperty('--tkd',Math.max(28,tr.scrollWidth/2/60)+'s'));
+  if(!RM)tr.querySelectorAll('.v[data-v]').forEach(el=>{const to=+el.dataset.v,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1400);el.textContent=inr(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
+})();
+addEventListener('keydown',e=>{if(e.key==='Escape')setSide(false)});
 
 /* ================= jewellery illustrations (200×200) ================= */
 const G={gold:'url(#aGold)',gold2:'url(#aGold2)',silver:'url(#aSilver)',ruby:'url(#aRuby)',em:'url(#aEm)',dia:'url(#aDia)',pearl:'url(#aPearl)',sap:'url(#aSap)'};
@@ -540,9 +740,9 @@ const A={
           ['4 g Gold Coin','',GOLD,'4 g',()=>coin('4 g'),'Gold Coin 22 carat'],
           ['8 g Gold Coin','',GOLD,'8 g',()=>coin('8 g'),'Gold Coin 22 carat']],
   kids:[['Baby Bangles','',GOLD,'approx. 8 g (pair)',()=>bangle('baby'),'Baby Jewellery'],
-          ['Kids Heart Chain','',GOLD,'approx. 4 g',()=>chainArt('kids'),'Baby Jewellery'],
+          ["Kids' Heart Chain",'',GOLD,'approx. 4 g',()=>chainArt('kids'),'Baby Jewellery'],
           ['Karugamani Bracelet','','22K gold · black beads','approx. 3 g',()=>chainArt('karugamani'),'Baby Jewellery'],
-          ['Kids Studs','',GOLD,'approx. 1.5 g (pair)',()=>earring('kidstud'),'Baby Jewellery'],
+          ["Kids' Studs",'',GOLD,'approx. 1.5 g (pair)',()=>earring('kidstud'),'Baby Jewellery'],
           ['Baby Kolusu','',SIL,'approx. 20 g (pair)',()=>silverArt('babykolusu'),'Baby Jewellery']]
 };
 
@@ -572,8 +772,12 @@ const DEPTS=[
 const ZM=Object.fromEntries(ZONES.map(z=>[z.id,z]));
 const where=key=>{for(const z of ZONES){const i=A[z.id].findIndex(it=>it[5]===key||it[0]===key);if(i>=0)return[z,i]}return[null,-1]};
 const SL=window.SL={ZONES,ZM,A};
-$('#dir').innerHTML=DEPTS.map(([en,ta,cats])=>`<div class="dept panel"><h3 class="gtext">${en}</h3><div class="cats">${cats.map(c=>{const[z]=where(c[2]||c[0]);return z?`<button class="dc" data-z="${z.id}" data-c="${c[2]||c[0]}"><span>${c[0]}</span><b>${z.no}</b></button>`:''}).join('')}</div></div>`).join('');
-$('#dir').addEventListener('click',e=>{const b=e.target.closest('.dc');if(!b)return;const id=b.dataset.z,c=b.dataset.c;
+const SW={Gold:'g','Silver':'s','Diamond':'d','Silver Articles':'s','Gold Coin · 22 carat':'g'};
+$('#dir').innerHTML=DEPTS.map(([en,ta,cats],k)=>`<details class="grp" name="grp"${k?'':' open'}><summary><i class="sw ${SW[en]}"></i><span>${en}</span><em>${cats.length}</em><b class="chev"></b></summary><div class="cats">${cats.map(c=>{const[z]=where(c[2]||c[0]);return z?`<button class="dc" data-z="${z.id}" data-c="${c[2]||c[0]}"><span>${c[0]}</span><b>${z.no}</b></button>`:''}).join('')}</div></details>`).join('');
+const side=$('#side'),mb=$('#menuBtn'),setSide=o=>{document.body.classList.toggle('side-open',o);mb.setAttribute('aria-expanded',o)};
+mb.onclick=()=>setSide(!document.body.classList.contains('side-open'));$('#sideX').onclick=$('#scrim').onclick=()=>setSide(false);
+side.querySelectorAll('.side-links a,.side-brand').forEach(x=>x.addEventListener('click',()=>setSide(false)));
+$('#dir').addEventListener('click',e=>{const b=e.target.closest('.dc');if(!b)return;const id=b.dataset.z,c=b.dataset.c;setSide(false);document.querySelectorAll('#dir .dc.on').forEach(x=>x.classList.remove('on'));b.classList.add('on');
   if(SL.go&&!$('#map').classList.contains('nogl')){$('#map').scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});setTimeout(()=>SL.go(id,c),RM?0:650)}
   else SL.openStage(id,innerWidth/2,innerHeight/2,c)});
 
