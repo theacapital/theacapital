@@ -420,7 +420,8 @@ footer .admin-link{opacity:.55}footer .admin-link:hover{opacity:1}
   background:radial-gradient(ellipse 60% 70% at 50% 45%,transparent 55%,rgba(8,47,34,.55) 100%),linear-gradient(135deg,rgba(8,47,34,.5),transparent 38%),linear-gradient(180deg,transparent 72%,rgba(8,47,34,.5))}
 .fp img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%;filter:brightness(.93) saturate(.95)}
 .pt h3{margin-top:0}
-@media (max-width:520px){.person{grid-template-columns:118px 1fr;gap:14px;align-items:start;padding:14px}.pt h3{font-size:23px}.pt p{font-size:13.5px}}
+.person.rev{grid-template-columns:1fr minmax(150px,42%)}.person.rev .fp{order:2}
+@media (max-width:520px){.person{grid-template-columns:118px 1fr;gap:14px;align-items:start;padding:14px}.person.rev{grid-template-columns:1fr 118px}.pt h3{font-size:23px}.pt p{font-size:13.5px}}
 /* storefront facade: blended into the velvet */
 .visit figure.facade img{object-position:50% 60%;filter:saturate(1.05) contrast(1.04)}
 .visit figure.facade::after{z-index:2;background:
@@ -580,7 +581,7 @@ footer .admin-link{opacity:.55}footer .admin-link:hover{opacity:1}
   <h2 data-k="founders_title">A husband-and-wife partnership</h2>
   <div class="people">
     <div class="person panel"><figure class="fp"><img src="img/prabhakar.webp?v=3" alt="D. Prabhakar, founder of Sree Laxme Jewellery" width="720" height="960" loading="lazy"></figure><div class="pt"><h3>D. Prabhakar</h3><p class="role">Founder &amp; Partner</p><p data-k="prabhakar_bio">Over 40 years of experience in the jewellery industry, with extensive knowledge, expertise and a deep understanding of the evolving jewellery market. He also serves as the <b>President of the Dharapuram Gold, Silver and Diamond Association</b>.</p></div></div>
-    <div class="person panel"><figure class="fp"><img src="img/kalpana.webp?v=3" alt="P. Kalpana, founder of Sree Laxme Jewellery" width="720" height="960" loading="lazy"></figure><div class="pt"><h3>P. Kalpana</h3><p class="role">Founder &amp; Partner</p><p data-k="kalpana_bio">Co-founded Sree Laxme Jewellery in 2008. Together with D. Prabhakar, she has nurtured the showroom into a trusted name, serving generations of customers with dedication and commitment.</p></div></div>
+    <div class="person panel rev"><figure class="fp"><img src="img/kalpana.webp?v=4" alt="P. Kalpana, founder of Sree Laxme Jewellery" width="720" height="960" loading="lazy"></figure><div class="pt"><h3>P. Kalpana</h3><p class="role">Founder &amp; Partner</p><p data-k="kalpana_bio">Co-founded Sree Laxme Jewellery in 2008. Together with D. Prabhakar, she has nurtured the showroom into a trusted name, serving generations of customers with dedication and commitment.</p></div></div>
   </div>
   <p data-k="founders_motto" class="motto">As we continue our journey, our commitment remains unchanged: to honour our heritage, maintain customer trust and bring timeless beauty to every generation.</p>
 </section>
