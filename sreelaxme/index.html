@@ -676,7 +676,7 @@ $('#rateBtn').href=wa("Hello Sree Laxme Jewellery! Please share today's gold and
   if(L&&L.length){const a=L[0],b=L[1]||{},n=v=>v==null?null:+v;R={updated:a.rate_date,gold24:n(a.gold24),gold22:n(a.gold22),gold18:n(a.gold18),silver:n(a.silver),prev:{gold24:n(b.gold24),gold22:n(b.gold22),gold18:n(b.gold18),silver:n(b.silver)}}}
   else{try{R=await fetch('rates.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.json())}catch(e){}}
   const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
-  const ITEMS=[['Gold 24K','gold24','g'],['Gold 22K · 916','gold22','g'],['Gold 18K','gold18','g'],['Silver','silver','s']];
+  const ITEMS=[['Gold 22K · 916','gold22','g'],['Silver','silver','s']];
   const TL=['A Timeless Tradition','Six Decades of Trust. Generations of Tradition.','Where Heritage Meets Elegance.','A Legacy of Trust, A Lifetime of Memories.'];
   const prev=R.prev||{};
   const rate=([lab,k,c])=>{const v=R[k],p=prev[k];let ch='';

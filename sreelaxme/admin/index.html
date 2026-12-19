@@ -132,9 +132,7 @@ h2{font-family:var(--serif);font-size:30px;margin:26px 0 4px}
       <p class="sub">Enter the rate per gram and tap <b>Save rate</b>. The website ticker updates straight away. Leave a box empty to show "Ask for today's rate".</p>
       <form id="rateForm" class="panel">
         <div class="rates">
-          <div class="rate"><b>Gold 24K</b><div class="in"><span>₹</span><input name="gold24" inputmode="decimal" type="number" step="0.01" min="0"></div><small>per gram</small></div>
           <div class="rate"><b>Gold 22K · 916</b><div class="in"><span>₹</span><input name="gold22" inputmode="decimal" type="number" step="0.01" min="0"></div><small>per gram</small></div>
-          <div class="rate"><b>Gold 18K</b><div class="in"><span>₹</span><input name="gold18" inputmode="decimal" type="number" step="0.01" min="0"></div><small>per gram</small></div>
           <div class="rate"><b>Silver</b><div class="in"><span>₹</span><input name="silver" inputmode="decimal" type="number" step="0.01" min="0"></div><small>per gram</small></div>
         </div>
         <div class="row" style="padding:0 20px 20px">
@@ -143,7 +141,7 @@ h2{font-family:var(--serif);font-size:30px;margin:26px 0 4px}
         </div>
       </form>
       <h2 style="font-size:22px">Recent rates</h2>
-      <div class="panel scroll"><table class="hist"><thead><tr><th>Date</th><th>24K</th><th>22K</th><th>18K</th><th>Silver</th><th></th></tr></thead><tbody id="hist"></tbody></table></div>
+      <div class="panel scroll"><table class="hist"><thead><tr><th>Date</th><th>Gold 22K · 916</th><th>Silver</th><th></th></tr></thead><tbody id="hist"></tbody></table></div>
     </section>
 
     <!-- ITEMS -->
@@ -225,12 +223,12 @@ async function loadRates(){
   $('#rd').value=today();
   const {data,error}=await sb.from('sl_rates').select('*').order('rate_date',{ascending:false}).order('id',{ascending:false}).limit(15);
   if(error)return fail(error);
-  const f=$('#rateForm');if(data[0])['gold24','gold22','gold18','silver'].forEach(k=>{if(!f[k].value)f[k].value=data[0][k]??''});
-  $('#hist').innerHTML=data.length?data.map(r=>`<tr><td>${new Date(r.rate_date+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}</td><td>${inr(r.gold24)}</td><td>${inr(r.gold22)}</td><td>${inr(r.gold18)}</td><td>${inr(r.silver)}</td><td><button class="btn sm danger" data-del="${r.id}" aria-label="Delete">✕</button></td></tr>`).join(''):'<tr><td colspan="6" style="text-align:left;color:var(--mut)">No rates saved yet.</td></tr>';
+  const f=$('#rateForm');if(data[0])['gold22','silver'].forEach(k=>{if(!f[k].value)f[k].value=data[0][k]??''});
+  $('#hist').innerHTML=data.length?data.map(r=>`<tr><td>${new Date(r.rate_date+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}</td><td>${inr(r.gold22)}</td><td>${inr(r.silver)}</td><td><button class="btn sm danger" data-del="${r.id}" aria-label="Delete">✕</button></td></tr>`).join(''):'<tr><td colspan="4" style="text-align:left;color:var(--mut)">No rates saved yet.</td></tr>';
 }
 $('#rateForm').onsubmit=async e=>{e.preventDefault();const f=e.target;const n=k=>f[k].value===''?null:+f[k].value;
-  const row={rate_date:f.rate_date.value,gold24:n('gold24'),gold22:n('gold22'),gold18:n('gold18'),silver:n('silver')};
-  if([row.gold24,row.gold22,row.gold18,row.silver].every(v=>v==null))return toast('Enter at least one rate.',true);
+  const row={rate_date:f.rate_date.value,gold22:n('gold22'),silver:n('silver')};
+  if([row.gold22,row.silver].every(v=>v==null))return toast('Enter at least one rate.',true);
   $('#rs').disabled=true;const {error}=await sb.from('sl_rates').insert(row);$('#rs').disabled=false;
   if(error)return fail(error);toast('✓ Rate saved. The website now shows it.');loadRates()};
 $('#hist').onclick=async e=>{const b=e.target.closest('[data-del]');if(!b||!confirm('Delete this rate entry?'))return;const {error}=await sb.from('sl_rates').delete().eq('id',b.dataset.del);if(error)return fail(error);toast('Deleted.');loadRates()};
