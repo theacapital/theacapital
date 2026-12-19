@@ -164,6 +164,8 @@ const OVR = {};
 if (SL.imgMap) SL.imgOverride(SL.imgMap);
 function img(slug) { if (!IMG[slug] && OVR[slug]) { const url = OVR[slug]; delete OVR[slug]; const t = texLoader.load(url); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; IMG[slug] = new THREE.MeshBasicMaterial({ map: t, toneMapped: false }); return IMG[slug]; }
   /* default render */  if (!IMG[slug]) { const t = texLoader.load(`img/${slug}.webp`); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; IMG[slug] = new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, toneMapped: false }); } return IMG[slug]; }
+/* real product photos for a zone (only items that have a photo) */
+function pics(z, n) { const r = []; for (const x of (SL.A && SL.A[z]) || []) { if (!x[6] || !(/^https?:/.test(x[6]) || x[6].includes('/p/'))) continue; const s = x[0].toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); if (!IMG[s] && !OVR[s]) OVR[s] = x[6]; r.push(s); } return n ? r.slice(0, n) : r; }
 function canvasTex(w, h, draw, rep = [1, 1]) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...rep); t.anisotropy = 8; return t; }
 // walnut grain
 const woodTex = canvasTex(512, 512, (x, w, h) => { x.fillStyle = '#5b3920'; x.fillRect(0, 0, w, h); for (let i = 0; i < 160; i++) { const y = Math.random() * h; x.strokeStyle = `rgba(${Math.random() < .5 ? '35,18,8' : '120,78,44'},${.12 + Math.random() * .18})`; x.lineWidth = .6 + Math.random() * 2.4; x.beginPath(); x.moveTo(0, y); for (let k = 0; k <= 8; k++) x.lineTo(k * w / 8, y + Math.sin(k * .9 + i) * 3 + (Math.random() - .5) * 2); x.stroke(); } }, [1, 1]);
@@ -248,16 +250,33 @@ function chair(x, z, ry) {
   for (let i = 0; i < n; i += 2) { const k = i / (n - 1); mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.9, 6), M.chrome, x - 0.46, 0.2 + k * (H - 0.35) + 0.45, z0 + (z1 - z0) * k, g); }
   mesh(BX(0.04, H, 0.04), M.chrome, x, H / 2, z0 + 0.3, g);
 }
-// pooja niche on the back wall (Lakshmi frames + garland + lamp glow)
+// certificate wall on the back wall (BIS hallmark, 916, award)
 {
   const g = new THREE.Group(); g.position.set(4.3, 1.75, -D / 2 + 0.08); room.add(g);
   mesh(RB(1.5, 1.1, 0.08, 0.02), M.lacquer, 0, 0, 0, g);
   mesh(BX(1.36, 0.96, 0.02), new THREE.MeshStandardMaterial({ color: 0xfff6e2, roughness: .6 }), 0, 0, 0.045, g);
-  const cols = [0xc0392b, 0x1f5fa8, 0xd68910];
-  [-0.42, 0, 0.42].forEach((x, i) => { mesh(BX(0.32, 0.42, 0.02), M.gold, x, 0.12, 0.06, g); mesh(BX(0.26, 0.36, 0.01), new THREE.MeshStandardMaterial({ color: cols[i], roughness: .5, emissive: cols[i], emissiveIntensity: 0.15 }), x, 0.12, 0.075, g); });
-  for (let i = 0; i < 18; i++) mesh(SPH(0.022), new THREE.MeshStandardMaterial({ color: i % 2 ? 0xf39c12 : 0xe74c3c, roughness: .6 }), -0.6 + i * 0.07, 0.4 - Math.sin(i / 17 * Math.PI) * 0.12, 0.09, g);
-  const lampG = new THREE.PointLight(0xffb347, 1.2, 1.6, 2); lampG.position.set(0, -0.3, 0.3); g.add(lampG);
-  const fl = mesh(new THREE.ConeGeometry(0.02, 0.06, 8), new THREE.MeshBasicMaterial({ color: hdr(0xffa630, 2.5) }), 0, -0.3, 0.12, g); fl.userData.flame = true;
+  // three framed certificates (no garland)
+  const certs = [['BIS', 'HALLMARK', 'Certified Jeweller'], ['916', '22 KARAT GOLD', 'Purity Assured'], ['50 YRS OF MGR', 'SILVER AWARD', 'Honoured']];
+  [-0.44, 0, 0.44].forEach((x, i) => {
+    const [a, b, c] = certs[i];
+    const tex = canvasTex(360, 480, (cx, w, h) => {
+      const gr = cx.createLinearGradient(0, 0, w, h); gr.addColorStop(0, '#fbf4e2'); gr.addColorStop(1, '#efe2c2'); cx.fillStyle = gr; cx.fillRect(0, 0, w, h);
+      cx.strokeStyle = '#b8892f'; cx.lineWidth = 10; cx.strokeRect(16, 16, w - 32, h - 32); cx.lineWidth = 2; cx.strokeRect(32, 32, w - 64, h - 64);
+      cx.fillStyle = '#6a4a10'; cx.textAlign = 'center'; cx.font = '700 24px Georgia, serif'; cx.fillText('CERTIFICATE', w / 2, 78);
+      cx.fillStyle = '#0f3524'; const big = a.length <= 3; cx.font = (big ? '700 104px' : '700 40px') + ' Georgia, serif'; cx.fillText(a, w / 2, big ? 200 : 170);
+      cx.fillStyle = '#5e420c'; cx.font = '700 34px Georgia, serif'; cx.fillText(b, w / 2, big ? 252 : 220);
+      cx.fillStyle = '#3f3626'; cx.font = 'italic 24px Georgia, serif'; cx.fillText(c, w / 2, big ? 290 : 262);
+      cx.beginPath(); cx.arc(w / 2, 372, 44, 0, Math.PI * 2); const sg = cx.createRadialGradient(w / 2 - 12, 360, 6, w / 2, 372, 46); sg.addColorStop(0, '#f6d77b'); sg.addColorStop(1, '#a8761f'); cx.fillStyle = sg; cx.fill();
+      cx.strokeStyle = '#fff3c4'; cx.lineWidth = 2; cx.beginPath(); cx.arc(w / 2, 372, 34, 0, Math.PI * 2); cx.stroke();
+      cx.fillStyle = '#5a3d0c'; cx.font = '700 18px Georgia, serif'; cx.fillText('SLJ', w / 2, 379);
+      cx.strokeStyle = '#8b7a58'; cx.lineWidth = 1.5; cx.beginPath(); cx.moveTo(60, 440); cx.lineTo(140, 440); cx.moveTo(w - 140, 440); cx.lineTo(w - 60, 440); cx.stroke();
+    });
+    tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+    mesh(BX(0.38, 0.5, 0.02), M.gold, x, 0.03, 0.06, g);
+    mesh(BX(0.345, 0.46, 0.01), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }), x, 0.03, 0.075, g);
+  });
+  const lampG = new THREE.PointLight(0xffb347, 0.45, 1.2, 2); lampG.position.set(0, -0.36, 0.3); g.add(lampG);
+  const fl = mesh(new THREE.ConeGeometry(0.02, 0.06, 8), new THREE.MeshBasicMaterial({ color: hdr(0xffa630, 2.5) }), 0, -0.38, 0.12, g); fl.userData.flame = true;
 }
 // cashier counter (right back, glass top), as in the shop
 {
@@ -344,16 +363,16 @@ function wallCab(id, w, h, place, fill, arch) {
   z.ledMat = ledMat;
   return g;
 }
-const N = ['ruby-addigai', 'emerald-necklace', 'gold-beads-necklace', 'pearl-necklace', 'diamond-necklace', 'lakshmi-kasu-malai', 'manga-malai'];
+const N = pics('necklace');
 // back wall: the long necklace wall of the real shop
 wallCab('necklace', 3.0, 1.45, ['back', -4.1, 0.95], (p, w, h) => boards(p, w, h, N, 5, 2));
-wallCab('bridal', 3.0, 1.65, ['back', -0.9, 0.85], (p, w, h) => boards(p, w, h, ['bridal-temple-set', 'lakshmi-kasu-malai', 'manga-malai', 'oddiyanam', 'bridal-jhumka', 'temple-haram'], 4, 2), true);
-wallCab('haram', 2.6, 1.45, ['back', 2.15, 0.95], (p, w, h) => boards(p, w, h, ['temple-haram', 'long-kasu-haram', 'pearl-haram', 'manga-malai'], 4, 2));
+wallCab('bridal', 3.0, 1.65, ['back', -0.9, 0.85], (p, w, h) => boards(p, w, h, pics('bridal'), 4, 2), true);
+wallCab('haram', 2.6, 1.45, ['back', 2.15, 0.95], (p, w, h) => boards(p, w, h, pics('haram'), 4, 2));
 // left wall: earring boards behind the staff counter
-wallCab('earrings', 3.4, 1.2, ['left', -2.3, 1.05], (p, w, h) => boards(p, w, h, ['temple-jhumka', 'chandbali', 'ruby-drops', 'gold-flower-studs', 'ruby-mookuthi', 'emerald-mookuthi', 'bridal-jhumka', 'diamond-studs'], 8, 3, 0.03));
-wallCab('bangles', 2.4, 1.2, ['left', 1.2, 1.05], (p, w, h) => boards(p, w, h, ['plain-gold-bangles', 'stone-bangles', 'broad-antique-bangles', 'gold-kada'], 4, 2));
+wallCab('earrings', 3.4, 1.2, ['left', -2.3, 1.05], (p, w, h) => boards(p, w, h, pics('earrings'), 8, 3, 0.03));
+wallCab('bangles', 2.4, 1.2, ['left', 1.2, 1.05], (p, w, h) => boards(p, w, h, pics('bangles'), 4, 2));
 // right wall, behind the stairs: silver articles
-wallCab('silverart', 2.4, 1.3, ['right', -2.9, 0.95], (p, w, h) => boards(p, w, h, ['kuthuvilakku', 'pooja-thattu', 'kumkum-box', 'tumbler-bowl-set', 'silver-bars', 'silver-coins'], 3, 2));
+wallCab('silverart', 2.4, 1.3, ['right', -2.9, 0.95], (p, w, h) => boards(p, w, h, pics('silverart'), 3, 2));
 
 /* glass-top showcase counter: walnut body, drawers, items laid on white trays */
 function counter(id, x, z, w, d, h, ry, slugs, style = {}) {
@@ -398,11 +417,11 @@ function counter(id, x, z, w, d, h, ry, slugs, style = {}) {
   return g;
 }
 // the long curved glass counter in the middle of the shop (three segments)
-counter('rings', -2.35, 0.55, 2.2, 0.72, 0.95, 0.38, ['ruby-stone-ring', 'navaratna-ring', 'gents-plate-ring', 'couple-bands', 'gold-link-bracelet', 'lakshmi-pendant', 'ruby-leaf-pendant']);
-counter('chains', 0.0, 0.05, 2.3, 0.72, 0.95, 0, ['rope-chain', 'box-chain', 'bold-curb-chain', 'thali-kodi', 'mangalsutra', 'gold-kolusu']);
-counter('silver', 2.35, 0.5, 2.0, 0.72, 0.95, -0.38, ['silver-rope-chain', 'silver-kolusu', 'silver-metti', 'silver-stone-ring', 'silver-bracelet', 'silver-bangles', 'silver-jhumka'], { silver: true, drawers: 2 });
+counter('rings', -2.35, 0.55, 2.2, 0.72, 0.95, 0.38, pics('rings'));
+counter('chains', 0.0, 0.05, 2.3, 0.72, 0.95, 0, pics('chains'));
+counter('silver', 2.35, 0.5, 2.0, 0.72, 0.95, -0.38, pics('silver'), { silver: true, drawers: 2 });
 // staff counter along the left wall
-counter('kids', -4.75, 1.3, 1.6, 0.62, 0.92, Math.PI / 2, ['baby-bangles', 'kids-heart-chain', 'karugamani-bracelet', 'kids-studs', 'baby-kolusu'], { drawers: 2 });
+counter('kids', -4.75, 1.3, 1.6, 0.62, 0.92, Math.PI / 2, pics('kids'), { drawers: 2 });
 
 /* diamond lounge: a futuristic glass podium near the entrance */
 {
@@ -420,7 +439,7 @@ counter('kids', -4.75, 1.3, 1.6, 0.62, 0.92, Math.PI / 2, ['baby-bangles', 'kids
   const dome = mesh(new THREE.SphereGeometry(0.36, 40, 20, 0, Math.PI * 2, 0, Math.PI / 2), M.glass, 0, 0.85, 0, g);
   // floating diamond cards (hologram ring)
   const ringG = new THREE.Group(); ringG.position.y = 1.35; g.add(ringG);
-  ['solitaire-ring', 'diamond-studs', 'diamond-necklace', 'diamond-pendant', 'diamond-bangle', 'tennis-bracelet'].forEach((s, i) => { const a = i / 6 * Math.PI * 2; const ph = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.3), img(s)); ph.position.set(Math.cos(a) * 0.62, 0, Math.sin(a) * 0.62); ph.lookAt(Math.cos(a) * 3, 0, Math.sin(a) * 3); ph.material = ph.material.clone(); ph.material.opacity = 0; ph.material.side = THREE.DoubleSide; ringG.add(ph); });
+  pics('diamond', 6).forEach((s, i) => { const a = i / 6 * Math.PI * 2; const ph = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.3), img(s)); ph.position.set(Math.cos(a) * 0.62, 0, Math.sin(a) * 0.62); ph.lookAt(Math.cos(a) * 3, 0, Math.sin(a) * 3); ph.material = ph.material.clone(); ph.material.opacity = 0; ph.material.side = THREE.DoubleSide; ringG.add(ph); });
   [-1, 1].forEach(s => chair(X + s * 0.95, Z + 0.5, -s * 0.7 + Math.PI));
   const z = register('diamond', g, 'podium', {
     apply(a) { dome.position.y = 0.85 + a * 0.55; gem.scale.set(1 + a * 0.8, 1.2 + a, 1 + a * 0.8); gem.position.y = 1.03 + a * 0.12; ledMat.color.copy(hdr(0xfff1c8, 1.5 + a * 1.5)); ringG.children.forEach(c => c.material.opacity = Math.min(1, a * 1.4)); ringG.position.y = 1.2 + a * 0.3; },

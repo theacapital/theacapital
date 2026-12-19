@@ -367,6 +367,20 @@ footer a{color:var(--gold)}
   .slj-logo .ls,.slj-logo .ll,.slj-logo .lj,.slj-logo .gem,.slj-logo .tagline{opacity:1}
   .slj-logo .name{clip-path:none}
 }
+.lb{position:fixed;inset:0;z-index:80;background:rgba(3,18,12,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);overflow-y:auto;overscroll-behavior:contain;opacity:0;transition:opacity .25s}
+.lb.show{opacity:1}.lb[hidden]{display:none}
+.lbIn{max-width:620px;margin:0 auto;padding:64px 16px 40px}
+.lbImg{margin:0;border-radius:20px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.8),0 0 0 1px rgba(227,189,98,.35);background:#0e2a1f;aspect-ratio:1;touch-action:pinch-zoom}
+.lbImg img{width:100%;height:100%;object-fit:contain;display:block;cursor:zoom-in;transition:transform .3s}
+.lbImg.zoom img{transform:scale(2);cursor:zoom-out}
+.lbCode{margin:18px 0 4px;font:500 11px/1.4 var(--mono,monospace);letter-spacing:.14em;text-transform:uppercase;color:#c9a95a}
+.lb h3{margin:0 0 12px;font:500 30px/1.15 'Cormorant Garamond',Georgia,serif;color:#f4e6c2}
+.lb dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0 0 14px;font-size:14px}.lb dt{font:500 11px/1.6 var(--mono,monospace);letter-spacing:.12em;text-transform:uppercase;color:#8fae9c}.lb dd{margin:0;color:#e9e2cf}
+.lbDesc{margin:0 0 20px;color:#cfd8cf;font-size:15px;line-height:1.65}
+.lbNav{display:flex;gap:10px;align-items:center}.lbNav .ask{flex:1;text-align:center}
+.lbNav button{background:rgba(255,255,255,.06);border:1px solid rgba(227,189,98,.35);color:#f4e6c2;border-radius:999px;padding:10px 14px;font:inherit;font-size:13px;cursor:pointer}
+.lbX{position:fixed;top:14px;right:14px;z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid rgba(227,189,98,.45);background:rgba(6,30,20,.8);color:#f4e6c2;font-size:26px;line-height:1;cursor:pointer}
+.card .ped{cursor:zoom-in}
 .art.photo{width:230px;height:230px}.art.photo img{object-fit:cover;border-radius:18px;box-shadow:0 18px 34px -14px rgba(0,0,0,.75),0 0 0 1px rgba(227,189,98,.35)}
 footer .admin-link{opacity:.55}footer .admin-link:hover{opacity:1}
 .track .empty{margin:auto;color:var(--mut);text-align:center;padding:40px 20px}
@@ -639,6 +653,16 @@ footer .admin-link{opacity:.55}footer .admin-link:hover{opacity:1}
   <svg viewBox="0 0 32 32" fill="#fff"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.6L3 29l7-2.1c1.8 1 3.9 1.5 6 1.5 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm0 23c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.2 1.2-4-.3-.4a10.4 10.4 0 0 1-1.6-5.5C5.4 9.9 10.2 5.2 16 5.2s10.6 4.7 10.6 10.4S21.8 26 16 26zm5.8-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 2.8 1.1 3.4.9 4 .8.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.3.2-1.5l-.5-.3z"/></svg>
 </a>
 
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-labelledby="lbT" hidden>
+  <button class="lbX" id="lbX" aria-label="Close">&times;</button>
+  <div class="lbIn">
+    <figure class="lbImg"><img id="lbI" alt=""></figure>
+    <p class="lbCode" id="lbC"></p><h3 id="lbT"></h3>
+    <dl id="lbD"></dl>
+    <p class="lbDesc" id="lbP"></p>
+    <div class="lbNav"><button id="lbPrev" aria-label="Previous design">&#8249; Prev</button><a class="ask" id="lbA" target="_blank" rel="noopener">Ask today's price</a><button id="lbNext" aria-label="Next design">Next &#8250;</button></div>
+  </div>
+</div>
 <div class="stage" id="stage" role="dialog" aria-modal="true" aria-labelledby="stEn">
   <div class="st-head">
     <div><p class="kick" id="stNo"></p><h2 id="stEn"></h2></div>
@@ -1072,14 +1096,57 @@ function sparks(x,y,n=34){
     const a=Math.random()*Math.PI*2,d=70+Math.random()*190,sc=.6+Math.random()*1.4;
     s.animate([{transform:'translate(0,0) scale(.3)',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d-40}px) scale(${sc}) rotate(180deg)`,opacity:0}],{duration:900+Math.random()*700,easing:'cubic-bezier(.1,.7,.3,1)'}).onfinish=()=>s.remove();}
 }
+const isPhoto=it=>!!it[6]&&(/^https?:/.test(it[6])||it[6].includes('/p/'));
+const DESC={
+ 'Bridal Jewellery':'A bridal piece made for weddings and family functions, with detailed temple-style work.',
+ 'Necklaces':'A necklace you can wear for functions and festivals, and pair with matching earrings.',
+ 'Haram':'A long haram that sits well over silk sarees, made for weddings and big occasions.',
+ 'Earrings':'A pair of earrings in a design that suits both daily wear and functions.',
+ 'Nose Pins':'A nose pin with a fine, delicate finish, light enough to wear every day.',
+ 'Bangles & Kada':'Bangles made to be worn as a set or on their own; ask us for your size.',
+ 'Rings':'A ring that can be made in your size; ask us about sizing in the showroom.',
+ 'Bracelets':'A bracelet for daily wear and gifting.',
+ 'Pendants':'A pendant you can wear on a chain of your choice.',
+ 'Chains':'A chain for daily wear, available in different lengths and weights.',
+ 'Thali & Mangalsutra':'A thali chain and mangalsutra made the traditional way.',
+ 'Anklets':'Anklets with a traditional finish, made to be worn every day.',
+ 'Baby Jewellery':'A light, comfortable piece for babies and children.',
+ 'Gold Coin 22 carat':'A 22K gold coin, a good choice for savings, festivals and gifting.'
+};
+function descOf(it){
+  const m=it[2]||'',c=it[5]||'';
+  let d=DESC[c]||(/^Diamond|Bridal Diamond/.test(c)?'A diamond piece set in 18K gold, made to stand out at special occasions.':/^Silver|Pooja|Metti/.test(c)?'A silver piece for daily use, pooja and gifting.':'A piece from our collection.');
+  if(/916/.test(m))d+=' Made in BIS hallmarked 22K (916) gold.';
+  return d+' Weight and design can vary; visit our Dharapuram showroom or ask on WhatsApp for the exact weight and today\'s price.';
+}
+const LB={list:[],z:null,i:0};
+function lbShow(i){
+  const L=LB.list;if(!L.length)return;LB.i=(i+L.length)%L.length;const it=L[LB.i],z=LB.z;
+  const code=`SLJ-${z.no}-${String(LB.i+1).padStart(2,'0')}`;
+  const im=$('#lbI'),src=it[6];im.onerror=null;
+  if(src.includes('/p/')){im.onerror=()=>{im.onerror=null;im.src=src};im.src=src.replace('/p/','/hd/')}else im.src=src;
+  im.alt=it[0];$('#lbImg')&&0;
+  $('#lbC').textContent=`${it[5]} · ${code}`;$('#lbT').textContent=it[0];
+  $('#lbD').innerHTML=`<dt>Metal</dt><dd>${esc(it[2])}</dd><dt>Category</dt><dd>${esc(it[5])}</dd>${it[3]?`<dt>Weight</dt><dd>${esc(it[3])}</dd>`:''}`;
+  $('#lbP').textContent=descOf(it);
+  $('#lbA').href=wa(`Hello Sree Laxme Jewellery! I'm interested in ${it[0]} (${it[5]}, design ${code}). Please share photos and today's price.`);
+  document.querySelector('.lbImg').classList.remove('zoom');
+}
+function lbOpen(i){const lb=$('#lb');lbShow(i);lb.hidden=false;requestAnimationFrame(()=>lb.classList.add('show'));lb.scrollTop=0;setTimeout(()=>$('#lbX').focus({preventScroll:true}),50)}
+function lbClose(){const lb=$('#lb');lb.classList.remove('show');setTimeout(()=>{lb.hidden=true},250);const c=track.querySelector(`[data-i="${LB.i}"] .ped`);c&&c.focus&&0}
+track.addEventListener('click',e=>{const p=e.target.closest('.ped');if(!p)return;const a=p.closest('.card');if(a)lbOpen(+a.dataset.i)});
+$('#lbX').onclick=lbClose;$('#lbPrev').onclick=()=>lbShow(LB.i-1);$('#lbNext').onclick=()=>lbShow(LB.i+1);
+$('#lb').addEventListener('click',e=>{if(e.target.id==='lb')lbClose()});
+document.querySelector('.lbImg').addEventListener('click',e=>e.currentTarget.classList.toggle('zoom'));
+addEventListener('keydown',e=>{if($('#lb').hidden)return;if(e.key==='Escape'){e.stopImmediatePropagation();lbClose()}else if(e.key==='ArrowRight')lbShow(LB.i+1);else if(e.key==='ArrowLeft')lbShow(LB.i-1)},true);
 function fillStage(id){
-  const z=ZM[id];
+  const z=ZM[id];const L=A[id].filter(isPhoto);LB.list=L;LB.z=z;
   $('#stNo').textContent=z.open;$('#stEn').textContent=z.en;
-  track.innerHTML=A[id].map((it,i)=>{const code=`SLJ-${z.no}-${String(i+1).padStart(2,'0')}`;return `<article class="card" data-cat="${esc(it[5])}" data-name="${esc(it[0])}"><div class="ped"><div class="art${it[6]&&(/^https?:/.test(it[6])||it[6].includes('/p/'))?' photo':''}"><img src="${esc(it[6]||'img/'+slug(it[0])+'.webp')}" alt="${esc(it[0])}" loading="lazy" decoding="async"></div><i class="ring"></i></div>
+  track.innerHTML=L.map((it,i)=>{const code=`SLJ-${z.no}-${String(i+1).padStart(2,'0')}`;return `<article class="card" data-i="${i}" data-cat="${esc(it[5])}" data-name="${esc(it[0])}"><div class="ped"><div class="art${it[6]&&(/^https?:/.test(it[6])||it[6].includes('/p/'))?' photo':''}"><img src="${esc(it[6]||'img/'+slug(it[0])+'.webp')}" alt="${esc(it[0])}" loading="lazy" decoding="async"></div><i class="ring"></i></div>
    <p class="code">${esc(it[5])} · ${code}</p><h3>${esc(it[0])}</h3>
    <dl><dt>Metal</dt><dd>${esc(it[2])}</dd>${it[3]?`<dt>Weight</dt><dd>${esc(it[3])}</dd>`:'<dt>Designs</dt><dd>Many more in store</dd>'}</dl>
    <a class="ask" target="_blank" rel="noopener" href="${wa(`Hello Sree Laxme Jewellery! I'm interested in ${it[0]} (${it[5]}, design ${code}). Please share photos and today's price.`)}">Ask today's price</a></article>`}).join('');
-  if(!A[id].length)track.innerHTML='<p class="empty">New designs arriving soon. Ask us on WhatsApp for the latest pieces.</p>';
+  if(!L.length)track.innerHTML='<p class="empty">New designs arriving soon. Ask us on WhatsApp for the latest pieces.</p>';
   track.scrollLeft=0;
   $('#stNav').innerHTML=ZONES.map(o=>`<button data-n="${o.id}" class="${o.id===id?'on':''}">${o.en}</button>`).join('');
 }
@@ -1122,7 +1189,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)closeStage()});
 })();
 </script>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
-<script type="module" src="./shop3d.js?v=7"></script>
+<script type="module" src="./shop3d.js?v=8"></script>
 <script>setTimeout(()=>{const m=document.getElementById('map');if(!m.classList.contains('ready'))m.classList.add('nogl')},12000)</script>
 </body>
 </html>
