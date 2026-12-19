@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#082f22">
+<title>Sree Laxme admin</title>
+<link rel="icon" href="../logo-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--v0:#05241a;--v1:#082f22;--v2:#0b3d2b;--v3:#0f4c36;--v4:#16624a;--gold:#e3bd62;--gold2:#f6dc95;--goldd:#a8802f;--ivory:#f6ecd2;--mint:#6fe3b9;--txt:#e8f0ea;--mut:#a7c2b4;--line:rgba(227,189,98,.32);--bad:#ff8f8f;--serif:'Cormorant Garamond',Georgia,serif}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:15px/1.5 Inter,system-ui,sans-serif;color:var(--txt);min-height:100vh;background:radial-gradient(1000px 600px at 85% -10%,rgba(111,227,185,.12),transparent 60%),radial-gradient(900px 700px at -10% 110%,rgba(227,189,98,.10),transparent 60%),linear-gradient(160deg,var(--v2),var(--v0));background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(227,189,98,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(227,189,98,.05) 1px,transparent 1px);background-size:44px 44px;mask:linear-gradient(#000,transparent 70%)}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--gold2)}
+.gtext{background:linear-gradient(100deg,var(--goldd),var(--gold2) 45%,var(--gold) 60%,var(--goldd));-webkit-background-clip:text;background-clip:text;color:transparent}
+.panel{background:linear-gradient(160deg,rgba(22,98,74,.42),rgba(8,47,34,.72));border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 40px -24px rgba(0,0,0,.7),inset 0 1px 0 rgba(246,220,149,.12)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.04);cursor:pointer;font-weight:600;text-decoration:none;color:var(--txt)}
+.btn:hover{border-color:var(--gold)}
+.btn.gold{background:linear-gradient(135deg,var(--gold2),var(--gold) 50%,var(--goldd));color:#1d1405;border-color:transparent}
+.btn.sm{min-height:36px;padding:6px 12px;font-size:13.5px;border-radius:10px}
+.btn.danger{color:var(--bad);border-color:rgba(255,143,143,.35)}
+.btn:disabled{opacity:.5;cursor:default}
+label{display:block;font-size:13px;color:var(--mut);margin:0 0 6px;font-weight:500}
+input,select,textarea{width:100%;background:rgba(3,25,17,.6);border:1px solid rgba(227,189,98,.25);border-radius:11px;padding:11px 13px;outline:none;min-height:44px}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(227,189,98,.15)}
+textarea{min-height:60px;overflow:hidden;resize:vertical;line-height:1.5}
+select option{background:var(--v1)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px 80px}
+/* login */
+.login{min-height:100vh;display:grid;place-items:center;padding:24px 16px}
+.login form{width:min(400px,100%);padding:30px 26px;display:grid;gap:16px}
+.login img{width:96px;margin:0 auto 4px;display:block}
+.login h1{font-family:var(--serif);font-size:30px;margin:0;text-align:center}
+.login p{margin:0;color:var(--mut);text-align:center;font-size:14px}
+.err{color:var(--bad);font-size:14px;min-height:20px;text-align:center}
+/* top */
+header.top{position:sticky;top:0;z-index:20;background:rgba(5,36,26,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .in{max-width:1100px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top img{height:38px}
+.top b{font-family:var(--serif);font-size:22px}
+.top .sp{flex:1}
+.tabs{display:flex;gap:6px;max-width:1100px;margin:0 auto;padding:0 16px 10px;overflow-x:auto}
+.tab{flex:none;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:none;cursor:pointer;font-weight:600;color:var(--mut)}
+.tab.on{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1d1405;border-color:transparent}
+h2{font-family:var(--serif);font-size:30px;margin:26px 0 4px}
+.sub{color:var(--mut);margin:0 0 18px}
+/* rates */
+.rates{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;padding:20px}
+.rate b{display:block;font-size:15px;margin-bottom:6px}
+.rate .in{position:relative}.rate .in span{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--gold)}
+.rate input{padding-left:28px;font-size:20px;font-weight:700}
+.rate small{display:block;color:var(--mut);margin-top:4px;font-size:12.5px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.hist{width:100%;border-collapse:collapse;font-size:14px}
+.hist th,.hist td{padding:9px 10px;border-bottom:1px solid rgba(227,189,98,.14);text-align:right;white-space:nowrap}
+.hist th:first-child,.hist td:first-child{text-align:left}
+.hist th{color:var(--mut);font-weight:500}
+.scroll{overflow-x:auto}
+/* items */
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.bar select{width:auto;min-width:240px;flex:1}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.item{padding:14px;display:grid;grid-template-columns:110px 1fr;gap:12px;position:relative}
+.item.hid{opacity:.55}
+.item .ph{width:110px;height:110px;border-radius:12px;background:radial-gradient(circle at 50% 40%,rgba(111,227,185,.15),rgba(0,0,0,.25));display:grid;place-items:center;overflow:hidden;border:1px solid rgba(227,189,98,.2)}
+.item .ph img{width:100%;height:100%;object-fit:contain}
+.item .ph img.photo{object-fit:cover}
+.item .f{display:grid;gap:8px}
+.item .f input,.item .f select{min-height:38px;padding:7px 10px;font-size:14px}
+.item .acts{grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap}
+.item .tag{position:absolute;top:10px;right:12px;font-size:11px;color:var(--mut)}
+.dirty{box-shadow:0 0 0 2px var(--gold) inset}
+/* content */
+.ct{display:grid;gap:14px}
+.ct .panel{padding:16px}
+.ct .hd{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:8px}
+.ct .hd b{font-size:14.5px}
+.ct .hd em{font-style:normal;font-size:12px;color:var(--mint)}
+.tip{font-size:13px;color:var(--mut);margin:0 0 14px}
+/* toast */
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);opacity:0;transition:.3s;background:var(--v1);border:1px solid var(--gold);color:var(--txt);padding:12px 18px;border-radius:12px;z-index:99;max-width:calc(100% - 32px);box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.toast.show{transform:translate(-50%,0);opacity:1}.toast.bad{border-color:var(--bad)}
+.hidden{display:none!important}
+.setup{max-width:560px;margin:12vh auto;padding:26px}
+@media (max-width:560px){.top img{height:30px}.top .in{gap:8px;flex-wrap:nowrap}.top .btn.sm{min-height:34px;padding:5px 10px;font-size:13px}.top b{white-space:nowrap}.item{grid-template-columns:86px 1fr}.item .ph{width:86px;height:86px}h2{font-size:26px}.top b{font-size:18px}.bar select{min-width:0;width:100%}}
+</style>
+<script src="../sl-config.js"></script>
+<script src="../vendor/supabase.min.js"></script>
+</head>
+<body>
+
+<div class="setup panel hidden" id="setup">
+  <h1 class="gtext" style="font-family:var(--serif);margin-top:0">Admin panel not connected yet</h1>
+  <p>The database for this admin panel hasn't been connected. Please contact Thea Capital.</p>
+  <p><a href="../">Back to the website</a></p>
+</div>
+
+<div class="login hidden" id="login">
+  <form class="panel" id="loginForm" autocomplete="on">
+    <img src="../logo-mark.svg" alt="">
+    <h1 class="gtext">Sree Laxme admin</h1>
+    <p>Sign in to update rates, jewellery and website text.</p>
+    <div><label for="lu">Mobile number</label><input id="lu" name="username" inputmode="tel" autocomplete="username" required placeholder="10-digit mobile"></div>
+    <div><label for="lp">Password</label><input id="lp" name="password" type="password" autocomplete="current-password" required></div>
+    <button class="btn gold" id="lb">Sign in</button>
+    <div class="err" id="lerr" role="alert"></div>
+    <p><a href="../">← Back to the website</a></p>
+  </form>
+</div>
+
+<div id="app" class="hidden">
+  <header class="top">
+    <div class="in"><img src="../logo-mark.svg" alt=""><b class="gtext">Sree Laxme admin</b><span class="sp"></span>
+      <a class="btn sm" href="../" target="_blank" rel="noopener">Website ↗</a><button class="btn sm" id="out">Sign out</button></div>
+    <nav class="tabs" role="tablist">
+      <button class="tab on" data-t="rates">💰 Today's rate</button>
+      <button class="tab" data-t="items">💍 Jewellery</button>
+      <button class="tab" data-t="text">📝 Website text</button>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <!-- RATES -->
+    <section id="t-rates">
+      <h2 class="gtext">Today's gold &amp; silver rate</h2>
+      <p class="sub">Enter the rate per gram and tap <b>Save rate</b>. The website ticker updates straight away. Leave a box empty to show "Ask for today's rate".</p>
+      <form id="rateForm" class="panel">
+        <div class="rates">
+          <div class="rate"><b>Gold 24K</b><div class="in"><span>₹</span><input name="gold24" inputmode="decimal" type="number" step="0.01" min="0"></div><small>per gram</small></div>
+          <div class="rate"><b>Gold 22K · 916</b><div class="in"><span>₹</span><input name="gold22" inputmode="decimal" type="number" step="0.01" min="0"></div><small>per gram</small></div>
+          <div class="rate"><b>Gold 18K</b><div class="in"><span>₹</span><input name="gold18" inputmode="decimal" type="number" step="0.01" min="0"></div><small>per gram</small></div>
+          <div class="rate"><b>Silver</b><div class="in"><span>₹</span><input name="silver" inputmode="decimal" type="number" step="0.01" min="0"></div><small>per gram</small></div>
+        </div>
+        <div class="row" style="padding:0 20px 20px">
+          <div style="width:200px"><label for="rd">Date</label><input type="date" id="rd" name="rate_date" required></div>
+          <button class="btn gold" id="rs">Save rate</button>
+        </div>
+      </form>
+      <h2 style="font-size:22px">Recent rates</h2>
+      <div class="panel scroll"><table class="hist"><thead><tr><th>Date</th><th>24K</th><th>22K</th><th>18K</th><th>Silver</th><th></th></tr></thead><tbody id="hist"></tbody></table></div>
+    </section>
+
+    <!-- ITEMS -->
+    <section id="t-items" class="hidden">
+      <h2 class="gtext">Jewellery</h2>
+      <p class="sub">Pick a showroom section. Change a photo, rename a piece, or edit its details, then tap <b>Save</b>. Hidden pieces don't show on the website.</p>
+      <div class="bar"><select id="zone" aria-label="Showroom section"></select><button class="btn gold" id="add">+ Add a piece</button></div>
+      <div class="items" id="items"></div>
+    </section>
+
+    <!-- TEXT -->
+    <section id="t-text" class="hidden">
+      <h2 class="gtext">Website text</h2>
+      <p class="sub">Edit any paragraph and tap <b>Save</b>. Put a word between <b>**two stars**</b> to make it bold. <b>Reset</b> brings back the original text.</p>
+      <div class="ct" id="ct"></div>
+    </section>
+  </main>
+</div>
+
+<input type="file" id="file" accept="image/*" class="hidden">
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(()=>{
+'use strict';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const CFG=window.SL_CFG||{};
+if(!CFG.url||!CFG.key||!window.supabase){$('#setup').classList.remove('hidden');return}
+const sb=supabase.createClient(CFG.url,CFG.key,{auth:{persistSession:true,autoRefreshToken:true}});
+const BUCKET='sl-images';
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let tt;const toast=(m,bad)=>{const t=$('#toast');t.textContent=m;t.classList.toggle('bad',!!bad);t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),3200)};
+const fail=(e)=>{console.error(e);toast('Could not save: '+(e&&e.message||e)+'. Check your internet and try again.',true)};
+
+const ZONES=[['bridal','01','Bridal Jewellery'],['necklace','02','Necklaces'],['haram','03','Haram'],['earrings','04','Earrings & Nose Pins'],['bangles','05','Bangles & Kada'],['silverart','06','Silver Articles'],['rings','07','Rings, Bracelets & Pendants'],['chains','08','Chains, Thali & Anklets'],['diamond','09','Diamond Lounge'],['silver','10','Silver Jewellery'],['vault','11','Gold Coins · 22 carat'],['kids','12','Baby Jewellery']];
+const CATS={Gold:['Necklaces','Haram','Chains','Earrings','Bangles & Kada','Rings','Bracelets','Pendants','Thali & Mangalsutra','Anklets','Nose Pins','Bridal Jewellery','Baby Jewellery'],Silver:['Silver Chains','Silver Anklets','Metti / Toe Rings','Silver Rings','Silver Bracelets','Silver Bangles','Silver Earrings'],Diamond:['Diamond Rings','Diamond Earrings','Diamond Necklaces','Diamond Pendants','Diamond Bangles','Diamond Bracelets','Diamond Chains','Bridal Diamond Sets','Diamond Nose Pins'],'Silver Articles':['Silver Coins','Silver Bars','Pooja Articles','Silver Gifts','Silver Utensils'],'Gold Coin · 22 carat':['1 g Gold Coin','2 g Gold Coin','4 g Gold Coin','8 g Gold Coin']};
+const METALS=['22K · 916 gold','18K gold','92.5 silver','999 silver','Diamond · 18K gold','Diamond · 18K white gold'];
+
+/* ---------- auth ---------- */
+const toEmail=u=>{u=u.trim();if(u.includes('@'))return u.toLowerCase();const d=u.replace(/\D/g,'').slice(-10);return 'sl'+d+'@theacapital.in'};
+async function boot(){
+  const {data:{session}}=await sb.auth.getSession();
+  if(!session){$('#login').classList.remove('hidden');$('#app').classList.add('hidden');return}
+  const {data:adm}=await sb.from('sl_admins').select('user_id').eq('user_id',session.user.id).maybeSingle();
+  if(!adm){await sb.auth.signOut();$('#login').classList.remove('hidden');$('#lerr').textContent='This account is not an admin.';return}
+  $('#login').classList.add('hidden');$('#app').classList.remove('hidden');
+  loadRates();
+}
+$('#loginForm').onsubmit=async e=>{e.preventDefault();$('#lerr').textContent='';$('#lb').disabled=true;$('#lb').textContent='Signing in…';
+  const {error}=await sb.auth.signInWithPassword({email:toEmail($('#lu').value),password:$('#lp').value});
+  $('#lb').disabled=false;$('#lb').textContent='Sign in';
+  if(error){$('#lerr').textContent=/invalid/i.test(error.message)?'Wrong mobile number or password.':error.message;return}
+  $('#lp').value='';boot()};
+$('#out').onclick=async()=>{await sb.auth.signOut();location.reload()};
+
+/* ---------- tabs ---------- */
+const loaded={};
+$$('.tab').forEach(b=>b.onclick=()=>{$$('.tab').forEach(x=>x.classList.toggle('on',x===b));const t=b.dataset.t;['rates','items','text'].forEach(k=>$('#t-'+k).classList.toggle('hidden',k!==t));
+  if(t==='items'&&!loaded.items){loaded.items=1;loadItems()}if(t==='text'&&!loaded.text){loaded.text=1;loadText()}});
+
+/* ---------- rates ---------- */
+const inr=v=>v==null?'—':'₹'+(+v).toLocaleString('en-IN',{maximumFractionDigits:2});
+const today=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+async function loadRates(){
+  $('#rd').value=today();
+  const {data,error}=await sb.from('sl_rates').select('*').order('rate_date',{ascending:false}).order('id',{ascending:false}).limit(15);
+  if(error)return fail(error);
+  const f=$('#rateForm');if(data[0])['gold24','gold22','gold18','silver'].forEach(k=>{if(!f[k].value)f[k].value=data[0][k]??''});
+  $('#hist').innerHTML=data.length?data.map(r=>`<tr><td>${new Date(r.rate_date+'T00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}</td><td>${inr(r.gold24)}</td><td>${inr(r.gold22)}</td><td>${inr(r.gold18)}</td><td>${inr(r.silver)}</td><td><button class="btn sm danger" data-del="${r.id}" aria-label="Delete">✕</button></td></tr>`).join(''):'<tr><td colspan="6" style="text-align:left;color:var(--mut)">No rates saved yet.</td></tr>';
+}
+$('#rateForm').onsubmit=async e=>{e.preventDefault();const f=e.target;const n=k=>f[k].value===''?null:+f[k].value;
+  const row={rate_date:f.rate_date.value,gold24:n('gold24'),gold22:n('gold22'),gold18:n('gold18'),silver:n('silver')};
+  if([row.gold24,row.gold22,row.gold18,row.silver].every(v=>v==null))return toast('Enter at least one rate.',true);
+  $('#rs').disabled=true;const {error}=await sb.from('sl_rates').insert(row);$('#rs').disabled=false;
+  if(error)return fail(error);toast('✓ Rate saved. The website now shows it.');loadRates()};
+$('#hist').onclick=async e=>{const b=e.target.closest('[data-del]');if(!b||!confirm('Delete this rate entry?'))return;const {error}=await sb.from('sl_rates').delete().eq('id',b.dataset.del);if(error)return fail(error);toast('Deleted.');loadRates()};
+
+/* ---------- jewellery ---------- */
+let ITEMS=[];
+$('#zone').innerHTML=ZONES.map(([id,no,n])=>`<option value="${id}">${no} · ${n}</option>`).join('');
+$('#zone').onchange=renderItems;
+const catOpts=sel=>Object.entries(CATS).map(([g,l])=>`<optgroup label="${esc(g)}">${l.map(c=>`<option${c===sel?' selected':''}>${esc(c)}</option>`).join('')}</optgroup>`).join('')+(Object.values(CATS).flat().includes(sel)||!sel?'':`<option selected>${esc(sel)}</option>`);
+const metOpts=sel=>METALS.concat(METALS.includes(sel)||!sel?[]:[sel]).map(m=>`<option${m===sel?' selected':''}>${esc(m)}</option>`).join('');
+const src=u=>!u?'':/^https?:/.test(u)?u:'../'+u;
+async function loadItems(){const {data,error}=await sb.from('sl_items').select('*').order('zone').order('position');if(error)return fail(error);ITEMS=data;renderItems()}
+function renderItems(){
+  const z=$('#zone').value;const L=ITEMS.filter(i=>i.zone===z).sort((a,b)=>a.position-b.position);
+  $('#items').innerHTML=L.length?L.map((it,k)=>`<article class="item panel${it.hidden?' hid':''}" data-id="${it.id}">
+    <span class="tag">${it.hidden?'Hidden':'#'+(k+1)}</span>
+    <div class="ph">${it.image_url?`<img src="${esc(src(it.image_url))}" alt="" class="${/^https?:/.test(it.image_url)?'photo':''}">`:'<span style="color:var(--mut);font-size:12px">No photo</span>'}</div>
+    <div class="f">
+      <div><label>Name</label><input data-f="name" value="${esc(it.name)}" maxlength="80"></div>
+      <div><label>Weight / details</label><input data-f="weight" value="${esc(it.weight)}" maxlength="60" placeholder="e.g. approx. 12 g"></div>
+    </div>
+    <div class="f" style="grid-column:1/-1;grid-template-columns:1fr 1fr">
+      <div><label>Collection</label><select data-f="category">${catOpts(it.category)}</select></div>
+      <div><label>Metal</label><select data-f="metal">${metOpts(it.metal)}</select></div>
+    </div>
+    <div class="acts">
+      <button class="btn sm gold" data-a="save">Save</button>
+      <button class="btn sm" data-a="photo">📷 Change photo</button>
+      <button class="btn sm" data-a="up" ${k?'':'disabled'} aria-label="Move up">↑</button>
+      <button class="btn sm" data-a="down" ${k<L.length-1?'':'disabled'} aria-label="Move down">↓</button>
+      <button class="btn sm" data-a="hide">${it.hidden?'Show':'Hide'}</button>
+      <button class="btn sm danger" data-a="del">Delete</button>
+    </div></article>`).join(''):'<p class="sub">No pieces in this section yet. Tap <b>+ Add a piece</b>.</p>';
+}
+$('#items').addEventListener('input',e=>{const c=e.target.closest('.item');c&&c.classList.add('dirty')});
+let photoFor=null;
+$('#items').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;const card=b.closest('.item');const it=ITEMS.find(x=>x.id===card.dataset.id);const a=b.dataset.a;
+  if(a==='save'){const up={updated_at:new Date().toISOString()};card.querySelectorAll('[data-f]').forEach(i=>up[i.dataset.f]=i.value.trim());if(!up.name)return toast('Please enter a name.',true);
+    b.disabled=true;const {error}=await sb.from('sl_items').update(up).eq('id',it.id);b.disabled=false;if(error)return fail(error);Object.assign(it,up);card.classList.remove('dirty');toast('✓ Saved.')}
+  if(a==='photo'){photoFor=it;$('#file').value='';$('#file').click()}
+  if(a==='hide'){const {error}=await sb.from('sl_items').update({hidden:!it.hidden}).eq('id',it.id);if(error)return fail(error);it.hidden=!it.hidden;renderItems();toast(it.hidden?'Hidden from the website.':'Showing on the website.')}
+  if(a==='del'){if(!confirm(`Delete "${it.name}" permanently?`))return;const {error}=await sb.from('sl_items').delete().eq('id',it.id);if(error)return fail(error);ITEMS=ITEMS.filter(x=>x!==it);renderItems();toast('Deleted.')}
+  if(a==='up'||a==='down'){const L=ITEMS.filter(i=>i.zone===it.zone).sort((x,y)=>x.position-y.position);const i=L.indexOf(it),j=a==='up'?i-1:i+1;if(j<0||j>=L.length)return;
+    [L[i],L[j]]=[L[j],L[i]];L.forEach((x,k)=>x.position=k);
+    const res=await Promise.all(L.map(x=>sb.from('sl_items').update({position:x.position}).eq('id',x.id)));const er=res.find(r=>r.error);if(er)return fail(er.error);renderItems()}
+});
+$('#add').onclick=async()=>{const z=$('#zone').value;const L=ITEMS.filter(i=>i.zone===z);const first=L[0]||{};
+  const row={zone:z,position:L.length?Math.max(...L.map(i=>i.position))+1:0,name:'New piece',category:first.category||'Necklaces',metal:first.metal||'22K · 916 gold',weight:'',image_url:''};
+  const {data,error}=await sb.from('sl_items').insert(row).select().single();if(error)return fail(error);ITEMS.push(data);renderItems();
+  const c=$(`.item[data-id="${data.id}"]`);c&&c.scrollIntoView({behavior:'smooth',block:'center'});c&&c.querySelector('[data-f=name]').select();toast('Added. Rename it, add a photo, then tap Save.')};
+
+/* photo: shrink on the phone, upload, link */
+function shrink(file,max=1200){return new Promise((res,rej)=>{const u=URL.createObjectURL(file);const im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(new Error('Could not read this photo')),'image/webp',.85)};im.onerror=()=>rej(new Error('Could not read this photo'));im.src=u})}
+$('#file').onchange=async()=>{const f=$('#file').files[0],it=photoFor;if(!f||!it)return;
+  try{toast('Uploading photo…');const blob=await shrink(f);const path=`items/${it.id}-${Date.now()}.webp`;
+    const {error:ue}=await sb.storage.from(BUCKET).upload(path,blob,{contentType:'image/webp',upsert:false});if(ue)throw ue;
+    const url=sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+    const old=it.image_url;const {error}=await sb.from('sl_items').update({image_url:url,updated_at:new Date().toISOString()}).eq('id',it.id);if(error)throw error;
+    it.image_url=url;renderItems();toast('✓ Photo changed.');
+    const m=old&&old.match(new RegExp('/'+BUCKET+'/(.+)$'));if(m)sb.storage.from(BUCKET).remove([m[1]]);
+  }catch(e){fail(e)}};
+
+/* ---------- website text ---------- */
+const LABELS={about_title:'About us · heading',about_p1:'About us · paragraph 1',about_p2:'About us · paragraph 2',about_p3:'About us · paragraph 3',quote:'Quote',legacy_title:'Our legacy · heading',legacy_intro:'Our legacy · intro',tl1_title:'Legacy step 1 · title',tl1_text:'Legacy step 1 · text',tl2_title:'Legacy step 2 · title',tl2_text:'Legacy step 2 · text',tl3_title:'Legacy step 3 · title',tl3_text:'Legacy step 3 · text',tl4_title:'Legacy step 4 · title',tl4_text:'Legacy step 4 · text',legacy_motto:'Our legacy · closing line',founders_title:'Founders · heading',prabhakar_bio:'D. Prabhakar · about',kalpana_bio:'P. Kalpana · about',founders_motto:'Founders · closing line',address:'Visit us · address',hours:'Visit us · opening hours'};
+const toPlain=h=>h.replace(/<br\s*\/?>/gi,'\n').replace(/<b>(.*?)<\/b>/gi,'**$1**').replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/&nbsp;/g,' ').replace(/&#39;|&apos;/g,"'").replace(/&quot;/g,'"').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/[ \t]+/g,' ').trim();
+let DEF={},CUR={};
+async function loadText(){
+  try{const html=await fetch('../index.html?v='+Date.now(),{cache:'no-store'}).then(r=>r.text());const doc=new DOMParser().parseFromString(html,'text/html');
+    doc.querySelectorAll('[data-k]').forEach(el=>{DEF[el.dataset.k]=toPlain(el.innerHTML)})}catch(e){}
+  const {data,error}=await sb.from('sl_content').select('key,value');if(error)return fail(error);CUR=Object.fromEntries(data.map(r=>[r.key,r.value]));
+  const keys=Object.keys(LABELS).filter(k=>k in DEF||k in CUR);
+  $('#ct').innerHTML=keys.map(k=>`<div class="panel" data-k="${k}"><div class="hd"><b>${esc(LABELS[k])}</b>${k in CUR?'<em>Edited</em>':''}</div>
+    <textarea rows="${(CUR[k]||DEF[k]||'').length>160?5:/title|hours/.test(k)?2:3}">${esc(CUR[k]??DEF[k]??'')}</textarea>
+    <div class="row" style="margin-top:10px"><button class="btn sm gold" data-a="save">Save</button>${k in CUR?'<button class="btn sm" data-a="reset">Reset to original</button>':''}</div></div>`).join('');
+  $$('#ct textarea').forEach(fit);
+}
+$('#ct').addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const p=b.closest('[data-k]'),k=p.dataset.k;
+  if(b.dataset.a==='save'){const v=p.querySelector('textarea').value.trim();if(!v)return toast('Text cannot be empty. Use Reset to go back to the original.',true);
+    const {error}=await sb.from('sl_content').upsert({key:k,value:v,updated_at:new Date().toISOString()});if(error)return fail(error);toast('✓ Saved. Refresh the website to see it.')}
+  else{if(!confirm('Bring back the original text?'))return;const {error}=await sb.from('sl_content').delete().eq('key',k);if(error)return fail(error);toast('Original text restored.')}
+  loadText()});
+$('#ct').addEventListener('input',e=>{if(e.target.tagName==='TEXTAREA')fit(e.target)});
+const fit=t=>{t.style.height='auto';t.style.height=(t.scrollHeight+2)+'px'};
+
+boot();
+})();
+</script>
+</body>
+</html>

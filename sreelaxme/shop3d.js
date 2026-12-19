@@ -159,7 +159,11 @@ const room = new THREE.Group(); scene.add(room);
 /* textures */
 const texLoader = new THREE.TextureLoader();
 const IMG = {};
-function img(slug) { if (!IMG[slug]) { const t = texLoader.load(`img/${slug}.webp`); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; IMG[slug] = new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, toneMapped: false }); } return IMG[slug]; }
+SL.imgOverride = map => { for (const [slug, url] of Object.entries(map || {})) { const m = IMG[slug]; if (!m) { IMG[slug] = null; OVR[slug] = url; continue; } texLoader.load(url, t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; m.map = t; m.transparent = false; m.needsUpdate = true; }); } };
+const OVR = {};
+if (SL.imgMap) SL.imgOverride(SL.imgMap);
+function img(slug) { if (!IMG[slug] && OVR[slug]) { const url = OVR[slug]; delete OVR[slug]; const t = texLoader.load(url); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; IMG[slug] = new THREE.MeshBasicMaterial({ map: t, toneMapped: false }); return IMG[slug]; }
+  /* default render */  if (!IMG[slug]) { const t = texLoader.load(`img/${slug}.webp`); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; IMG[slug] = new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, toneMapped: false }); } return IMG[slug]; }
 function canvasTex(w, h, draw, rep = [1, 1]) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...rep); t.anisotropy = 8; return t; }
 // walnut grain
 const woodTex = canvasTex(512, 512, (x, w, h) => { x.fillStyle = '#5b3920'; x.fillRect(0, 0, w, h); for (let i = 0; i < 160; i++) { const y = Math.random() * h; x.strokeStyle = `rgba(${Math.random() < .5 ? '35,18,8' : '120,78,44'},${.12 + Math.random() * .18})`; x.lineWidth = .6 + Math.random() * 2.4; x.beginPath(); x.moveTo(0, y); for (let k = 0; k <= 8; k++) x.lineTo(k * w / 8, y + Math.sin(k * .9 + i) * 3 + (Math.random() - .5) * 2); x.stroke(); } }, [1, 1]);
