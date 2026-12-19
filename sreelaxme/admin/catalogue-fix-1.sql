@@ -19,3 +19,4 @@ update public.sl_items set name='Emerald-cut Halo Ring' where zone='diamond' and
 update public.sl_items set name='Pear Diamond Necklace' where zone='diamond' and name='Diamond Necklace';
 update public.sl_items set name='Floral Pearl Necklace & Nethi Chutti' where zone='bridal' and name='Floral Pearl Necklace & Tikka';
 update public.sl_items set name='Emerald Necklace & Nethi Chutti' where zone='bridal' and name='Emerald Necklace & Tikka';
+update public.sl_items set zone='bridal', position=(select coalesce(max(position),0)+1 from public.sl_items where zone='bridal') where zone='chains' and category='Thali & Mangalsutra';

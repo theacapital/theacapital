@@ -120,6 +120,7 @@ h2{font-family:var(--serif);font-size:30px;margin:26px 0 4px}
     <nav class="tabs" role="tablist">
       <button class="tab on" data-t="rates">💰 Today's rate</button>
       <button class="tab" data-t="items">💍 Jewellery</button>
+      <button class="tab" data-t="req">🎨 Custom requests</button>
       <button class="tab" data-t="text">📝 Website text</button>
       <button class="tab" data-t="pass">🔑 Password</button>
     </nav>
@@ -150,6 +151,13 @@ h2{font-family:var(--serif);font-size:30px;margin:26px 0 4px}
       <p class="sub">Pick a showroom section. Change a photo, rename a piece, or edit its details, then tap <b>Save</b>. Hidden pieces don't show on the website.</p>
       <div class="bar"><select id="zone" aria-label="Showroom section"></select><button class="btn gold" id="add">+ Add a piece</button></div>
       <div class="items" id="items"></div>
+    </section>
+
+    <!-- CUSTOM DESIGN REQUESTS -->
+    <section id="t-req" class="hidden">
+      <h2 class="gtext">Custom design requests</h2>
+      <p class="sub">Designs customers sent from the website. Tap <b>WhatsApp</b> to reply with the possibility and quote, then mark it <b>Replied</b> or <b>Done</b>.</p>
+      <div id="reqs"></div>
     </section>
 
     <!-- TEXT -->
@@ -190,7 +198,7 @@ const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 let tt;const toast=(m,bad)=>{const t=$('#toast');t.textContent=m;t.classList.toggle('bad',!!bad);t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),3200)};
 const fail=(e)=>{console.error(e);toast('Could not save: '+(e&&e.message||e)+'. Check your internet and try again.',true)};
 
-const ZONES=[['bridal','01','Bridal Jewellery'],['necklace','02','Necklaces'],['haram','03','Haram'],['earrings','04','Earrings & Nose Pins'],['bangles','05','Bangles & Kada'],['silverart','06','Silver Articles'],['rings','07','Rings, Bracelets & Pendants'],['chains','08','Chains, Thali & Anklets'],['diamond','09','Diamond Lounge'],['silver','10','Silver Jewellery'],['vault','11','Gold Coins · 22 carat'],['kids','12','Baby Jewellery']];
+const ZONES=[['bridal','01','Bridal Jewellery'],['necklace','02','Necklaces'],['haram','03','Haram'],['earrings','04','Earrings & Nose Pins'],['bangles','05','Bangles & Kada'],['silverart','06','Silver Articles'],['rings','07','Rings, Bracelets & Pendants'],['chains','08','Chains & Anklets'],['diamond','09','Diamond Lounge'],['silver','10','Silver Jewellery'],['vault','11','Gold Coins · 22 carat'],['kids','12','Baby Jewellery']];
 const CATS={Gold:['Necklaces','Haram','Chains','Earrings','Bangles & Kada','Rings','Bracelets','Pendants','Thali & Mangalsutra','Anklets','Nose Pins','Bridal Jewellery','Baby Jewellery'],Silver:['Silver Chains','Silver Anklets','Metti / Toe Rings','Silver Rings','Silver Bracelets','Silver Bangles','Silver Earrings'],Diamond:['Diamond Rings','Diamond Earrings','Diamond Necklaces','Diamond Pendants','Diamond Bangles','Diamond Bracelets','Diamond Chains','Bridal Diamond Sets','Diamond Nose Pins'],'Silver Articles':['Silver Coins','Silver Bars','Pooja Articles','Silver Gifts','Silver Utensils'],'Gold Coin · 22 carat':['1 g Gold Coin','2 g Gold Coin','4 g Gold Coin','8 g Gold Coin']};
 const METALS=['22K · 916 gold','18K gold','92.5 silver','999 silver','Diamond · 18K gold','Diamond · 18K white gold'];
 
@@ -213,8 +221,8 @@ $('#out').onclick=async()=>{await sb.auth.signOut();location.reload()};
 
 /* ---------- tabs ---------- */
 const loaded={};
-$$('.tab').forEach(b=>b.onclick=()=>{$$('.tab').forEach(x=>x.classList.toggle('on',x===b));const t=b.dataset.t;['rates','items','text','pass'].forEach(k=>$('#t-'+k).classList.toggle('hidden',k!==t));
-  if(t==='items'&&!loaded.items){loaded.items=1;loadItems()}if(t==='text'&&!loaded.text){loaded.text=1;loadText()}});
+$$('.tab').forEach(b=>b.onclick=()=>{$$('.tab').forEach(x=>x.classList.toggle('on',x===b));const t=b.dataset.t;['rates','items','req','text','pass'].forEach(k=>$('#t-'+k).classList.toggle('hidden',k!==t));
+  if(t==='items'&&!loaded.items){loaded.items=1;loadItems()}if(t==='text'&&!loaded.text){loaded.text=1;loadText()}if(t==='req')loadReqs();});
 
 /* ---------- rates ---------- */
 const inr=v=>v==null?'—':'₹'+(+v).toLocaleString('en-IN',{maximumFractionDigits:2});
@@ -291,6 +299,34 @@ $('#file').onchange=async()=>{const f=$('#file').files[0],it=photoFor;if(!f||!it
     it.image_url=url;renderItems();toast('✓ Photo changed.');
     const m=old&&old.match(new RegExp('/'+BUCKET+'/(.+)$'));if(m)sb.storage.from(BUCKET).remove([m[1]]);
   }catch(e){fail(e)}};
+
+/* ---------- custom design requests ---------- */
+let REQS=[];
+const RB='sl-requests';
+async function loadReqs(){$('#reqs').innerHTML='<p class="sub">Loading…</p>';
+  const {data,error}=await sb.from('sl_requests').select('*').order('created_at',{ascending:false}).limit(200);
+  if(error){$('#reqs').innerHTML=`<p class="sub">Could not load requests (${esc(error.message)}). If this is new, run custom-design.sql in Supabase first.</p>`;return}
+  REQS=data;renderReqs()}
+function renderReqs(){
+  if(!REQS.length){$('#reqs').innerHTML='<p class="sub">No requests yet.</p>';return}
+  const wa=(p,t)=>'https://wa.me/'+(p.replace(/\D/g,'').length===10?'91':'')+p.replace(/\D/g,'')+'?text='+encodeURIComponent(t);
+  $('#reqs').innerHTML=REQS.map(r=>`<article class="panel req" data-id="${r.id}" style="padding:14px;margin-bottom:12px">
+    <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>${esc(r.name||'Customer')} · ${esc(r.kind||'')}</b><span class="sub" style="margin:0">${new Date(r.created_at).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'})}</span></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0">${(r.images||[]).map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="Design photo" style="width:96px;height:96px;object-fit:cover;border-radius:10px;border:1px solid rgba(227,189,98,.35)"></a>`).join('')}</div>
+    <p style="margin:4px 0">Metal: ${esc(r.metal||'—')}${r.budget?' · Budget/weight: '+esc(r.budget):''}</p>
+    ${r.note?`<p style="margin:4px 0;white-space:pre-wrap">${esc(r.note)}</p>`:''}
+    <p style="margin:4px 0">Phone: <a href="tel:${esc(r.phone)}">${esc(r.phone)}</a></p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center">
+      <a class="btn sm gold" target="_blank" rel="noopener" href="${wa(r.phone,`Hello ${r.name||''}, thank you for sending your ${r.kind||'jewellery'} design to Sree Laxme Jewellery. `)}">WhatsApp</a>
+      <select data-st aria-label="Status" style="width:auto">${['new','replied','done'].map(x=>`<option value="${x}" ${r.status===x?'selected':''}>${x==='new'?'New':x==='replied'?'Replied':'Done'}</option>`).join('')}</select>
+      <button class="btn sm" data-delreq>Delete</button></div></article>`).join('')}
+$('#reqs').addEventListener('change',async e=>{const sel=e.target.closest('[data-st]');if(!sel)return;const id=+sel.closest('.req').dataset.id;
+  const {error}=await sb.from('sl_requests').update({status:sel.value}).eq('id',id);if(error)return fail(error);REQS.find(r=>r.id===id).status=sel.value;toast('✓ Status saved.')});
+$('#reqs').addEventListener('click',async e=>{const b=e.target.closest('[data-delreq]');if(!b)return;const id=+b.closest('.req').dataset.id;const r=REQS.find(x=>x.id===id);
+  if(!confirm('Delete this request and its photos?'))return;
+  const {error}=await sb.from('sl_requests').delete().eq('id',id);if(error)return fail(error);
+  const paths=(r.images||[]).map(u=>(u.match(new RegExp('/'+RB+'/(.+)$'))||[])[1]).filter(Boolean);if(paths.length)sb.storage.from(RB).remove(paths);
+  REQS=REQS.filter(x=>x.id!==id);renderReqs();toast('Request deleted.')});
 
 /* ---------- website text ---------- */
 const LABELS={about_title:'About us · heading',about_p1:'About us · paragraph 1',about_p2:'About us · paragraph 2',about_p3:'About us · paragraph 3',quote:'Quote',bis_title:'BIS hallmark · heading',bis_intro:'BIS hallmark · intro',bis_verify:'BIS hallmark · verify line',legacy_title:'Our legacy · heading',legacy_intro:'Our legacy · intro',tl1_title:'Legacy step 1 · title',tl1_text:'Legacy step 1 · text',tl2_title:'Legacy step 2 · title',tl2_text:'Legacy step 2 · text',tl3_title:'Legacy step 3 · title',tl3_text:'Legacy step 3 · text',tl4_title:'Legacy step 4 · title',tl4_text:'Legacy step 4 · text',legacy_motto:'Our legacy · closing line',founders_title:'Founders · heading',prabhakar_bio:'D. Prabhakar · about',kalpana_bio:'P. Kalpana · about',founders_motto:'Founders · closing line',address:'Visit us · address',hours:'Visit us · opening hours'};

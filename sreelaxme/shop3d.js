@@ -159,10 +159,11 @@ const room = new THREE.Group(); scene.add(room);
 /* textures */
 const texLoader = new THREE.TextureLoader();
 const IMG = {};
-SL.imgOverride = map => { for (const [slug, url] of Object.entries(map || {})) { const m = IMG[slug]; if (!m) { IMG[slug] = null; OVR[slug] = url; continue; } texLoader.load(url, t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; m.map = t; m.transparent = false; m.needsUpdate = true; }); } };
+const TH = u => typeof u === 'string' && u.includes('img/p/') ? u.replace('img/p/', 'img/t/') : u; // light 320px textures for the 3D boards
+SL.imgOverride = map => { for (const [slug, url] of Object.entries(map || {})) { const m = IMG[slug]; if (!m) { IMG[slug] = null; OVR[slug] = url; continue; } texLoader.load(TH(url), t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; m.map = t; m.transparent = false; m.needsUpdate = true; }); } };
 const OVR = {};
 if (SL.imgMap) SL.imgOverride(SL.imgMap);
-function img(slug) { if (!IMG[slug] && OVR[slug]) { const url = OVR[slug]; delete OVR[slug]; const t = texLoader.load(url); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; IMG[slug] = new THREE.MeshBasicMaterial({ map: t, toneMapped: false }); return IMG[slug]; }
+function img(slug) { if (!IMG[slug] && OVR[slug]) { const url = TH(OVR[slug]); delete OVR[slug]; const t = texLoader.load(url); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; IMG[slug] = new THREE.MeshBasicMaterial({ map: t, toneMapped: false }); return IMG[slug]; }
   /* default render */  if (!IMG[slug]) { const t = texLoader.load(`img/${slug}.webp`); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; IMG[slug] = new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, toneMapped: false }); } return IMG[slug]; }
 /* real product photos for a zone (only items that have a photo) */
 function pics(z, n) { const r = []; for (const x of (SL.A && SL.A[z]) || []) { if (!x[6] || !(/^https?:/.test(x[6]) || x[6].includes('/p/'))) continue; const s = x[0].toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); if (!IMG[s] && !OVR[s]) OVR[s] = x[6]; r.push(s); } return n ? r.slice(0, n) : r; }
@@ -278,13 +279,35 @@ function chair(x, z, ry) {
   const lampG = new THREE.PointLight(0xffb347, 0.45, 1.2, 2); lampG.position.set(0, -0.36, 0.3); g.add(lampG);
   const fl = mesh(new THREE.ConeGeometry(0.02, 0.06, 8), new THREE.MeshBasicMaterial({ color: hdr(0xffa630, 2.5) }), 0, -0.38, 0.12, g); fl.userData.flame = true;
 }
+let regCustom = null;
 // cashier counter (right back, glass top), as in the shop
 {
   const g = new THREE.Group(); g.position.set(3.6, 0, -2.4); room.add(g);
   mesh(RB(2.0, 0.9, 0.7, 0.04), M.lacquer, 0, 0.45, 0, g);
   mesh(BX(1.96, 0.2, 0.66), M.glass, 0, 1.0, 0, g);
   mesh(BX(1.9, 0.015, 0.6), M.velvet, 0, 0.91, 0, g);
-  mesh(RB(0.45, 0.3, 0.05, 0.01), new THREE.MeshStandardMaterial({ color: 0x1b1f22, roughness: .4 }), -0.5, 1.25, -0.2, g).rotation.x = -0.2;
+  // "Custom design" monitor: customers click it to send a design photo for a quote
+  const mon = new THREE.Group(); mon.position.set(-0.45, 1.02, -0.12); mon.rotation.y = -0.35; g.add(mon);
+  mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.2, 12), M.steel, 0, 0.1, -0.03, mon);
+  mesh(RB(0.22, 0.015, 0.14, 0.005), M.steel, 0, 0.008, -0.03, mon);
+  const scr = new THREE.Group(); scr.position.set(0, 0.42, 0); scr.rotation.x = -0.08; mon.add(scr);
+  mesh(RB(0.66, 0.42, 0.035, 0.012), new THREE.MeshStandardMaterial({ color: 0x15191b, roughness: .35, metalness: .3 }), 0, 0, 0, scr);
+  const cv = document.createElement('canvas'); cv.width = 512; cv.height = 320; const cx = cv.getContext('2d');
+  const gr = cx.createLinearGradient(0, 0, 512, 320); gr.addColorStop(0, '#0f5c43'); gr.addColorStop(1, '#04241a'); cx.fillStyle = gr; cx.fillRect(0, 0, 512, 320);
+  cx.strokeStyle = '#e3bd62'; cx.lineWidth = 3; cx.setLineDash([12, 10]); cx.strokeRect(22, 22, 468, 276); cx.setLineDash([]);
+  cx.lineWidth = 6; cx.lineJoin = 'round'; cx.beginPath(); cx.moveTo(256, 70); cx.lineTo(296, 116); cx.lineTo(256, 176); cx.lineTo(216, 116); cx.closePath(); cx.stroke();
+  cx.beginPath(); cx.moveTo(216, 116); cx.lineTo(296, 116); cx.stroke();
+  cx.fillStyle = '#f6dc95'; cx.textAlign = 'center'; cx.font = '600 44px Georgia, serif'; cx.fillText('Custom Design', 256, 230);
+  cx.font = '500 22px Arial, sans-serif'; cx.fillStyle = '#e9e1c8'; cx.fillText('Send your design · get a quote', 256, 268);
+  const sTex = new THREE.CanvasTexture(cv); sTex.colorSpace = THREE.SRGBColorSpace; sTex.anisotropy = 4;
+  const sMat = new THREE.MeshBasicMaterial({ map: sTex, toneMapped: false });
+  const face = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.38), sMat); face.position.z = 0.019; scr.add(face);
+  const sGlow = new THREE.PointLight(0x7fe0b5, 0.25, 1.4, 2); sGlow.position.set(0, 0, 0.3); scr.add(sGlow);
+  regCustom = () => register('custom', mon, 'custom', {
+    apply(a) { const h = this.hot ? 1 : 0; sMat.color.setScalar(1 + a * 0.6 + h * 0.25); sGlow.intensity = 0.25 + a * 1.2 + h * 0.4; },
+    view() { const c = scr.localToWorld(new THREE.Vector3(0, 0, 0)); const n = new THREE.Vector3(0, 0, 1).applyQuaternion(scr.getWorldQuaternion(new THREE.Quaternion())); return { pos: c.clone().addScaledVector(n, 1.5).add(new THREE.Vector3(0, 0.25, 0)), tgt: c }; },
+    anchor: () => scr.localToWorld(new THREE.Vector3(0, 0.42, 0))
+  });
   chair(3.2, -1.6, Math.PI);
 }
 // glass vitrine near the front-left window
@@ -304,6 +327,7 @@ function register(id, group, kind, opts = {}) {
   zones[id] = Object.assign({ id, group, kind, a: 0, target: 0, apply: () => {} }, opts);
   return zones[id];
 }
+regCustom && regCustom();
 /* display board: white card with a jewellery photo */
 function boards(p, w, h, slugs, cols, rows, pad = 0.04) {
   const bw = (w - pad * (cols + 1)) / cols, bh = (h - pad * (rows + 1)) / rows; let k = 0;
@@ -482,6 +506,10 @@ SL.ZONES.forEach(zd => {
   b.addEventListener('mouseenter', () => hover(zd.id)); b.addEventListener('mouseleave', () => hover(null));
   labelsEl.appendChild(b); tags[zd.id] = b;
 });
+{ const b = document.createElement('button'); b.className = 'tag tag-cd'; b.dataset.z = 'custom';
+  b.innerHTML = '<b></b><span>Custom Design</span>'; b.title = 'Custom design: send your design for a quote'; b.setAttribute('aria-label', 'Custom design: send your design for a quote');
+  b.addEventListener('click', () => go('custom')); b.addEventListener('mouseenter', () => hover('custom')); b.addEventListener('mouseleave', () => hover(null));
+  labelsEl.appendChild(b); tags.custom = b; }
 const gate = document.createElement('div'); gate.className = 'tag gate'; gate.innerHTML = '<b>IN</b><span>Entrance</span>'; labelsEl.appendChild(gate);
 const gateP = new THREE.Vector3(0, 2.7, D / 2);
 
