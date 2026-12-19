@@ -6,171 +6,188 @@
 <title>Sree Laxme Jewellery · Dharapuram</title>
 <meta name="description" content="Step inside Sree Laxme Jewellery, Dharapuram. Gold, diamond and silver jewellery since 2008. Tap any section of our showroom map to see the collection.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#07060a">
+<meta name="theme-color" content="#f8fbf9">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Tamil:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#07060a;--bg2:#100c12;--gold:#f2c75c;--gold2:#ffe3a1;--goldd:#a8782a;
-  --line:rgba(242,199,92,.55);--soft:rgba(242,199,92,.14);--txt:#f5ecdc;--mut:#b7a98f;
-  --holo:#8ff3ff;--ruby:#e0284f;--wa:#25D366;
+  --bg:#f8fbf9;--paper:#ffffff;--mint:#eaf4ee;--mint2:#d5e9dd;
+  --green:#1e6b50;--green2:#2f8a67;--deep:#123f30;--sheen:#7fc4a3;
+  --gold:#1e6b50;--gold2:#123f30;--goldd:#2f8a67;--jewel:#b8892e;
+  --line:rgba(30,107,80,.28);--soft:rgba(30,107,80,.1);--txt:#1a2b24;--mut:#5b6f66;
+  --holo:#14a38b;--wa:#25D366;
   --serif:'Cormorant Garamond',Georgia,serif;--sans:'Space Grotesk',system-ui,sans-serif;
-  --mono:'JetBrains Mono',ui-monospace,monospace;--ta:'Noto Sans Tamil',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
 }
 *{box-sizing:border-box;margin:0}
 html,body{overflow-x:clip}
 body{font-family:var(--sans);color:var(--txt);background:
-  radial-gradient(70% 50% at 50% 0%,rgba(242,199,92,.13),transparent 70%),
-  radial-gradient(40% 40% at 90% 60%,rgba(143,243,255,.05),transparent 70%),var(--bg);
+  radial-gradient(60% 40% at 50% 0%,rgba(127,196,163,.28),transparent 70%),
+  radial-gradient(40% 40% at 95% 55%,rgba(20,163,139,.08),transparent 70%),var(--bg);
   -webkit-font-smoothing:antialiased}
 a{color:inherit}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
-.ta{font-family:var(--ta)}
 .mono{font-family:var(--mono)}
-.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
 
-/* ---------- hero ---------- */
-.hero{text-align:center;padding:34px 16px 6px;position:relative}
-.logo{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;
-  border:1px solid var(--line);box-shadow:0 0 30px rgba(242,199,92,.25),inset 0 0 20px rgba(242,199,92,.15);
-  font-family:var(--serif);font-size:30px;font-weight:700;color:var(--gold2);margin-bottom:12px}
-.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(38px,7vw,72px);line-height:1;letter-spacing:.02em;
-  background:linear-gradient(180deg,#fff4d1,#f2c75c 55%,#b8812a);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero .sub{font-family:var(--mono);font-size:12px;letter-spacing:.28em;color:var(--gold);margin-top:10px;text-transform:uppercase}
-.hero .tname{font-size:15px;color:var(--mut);margin-top:6px}
+/* ---------- hero + animated logo ---------- */
+.hero{text-align:center;padding:30px 16px 6px;position:relative}
+.brand{position:relative;display:inline-grid;place-items:center;width:clamp(150px,22vw,200px);aspect-ratio:1;margin-bottom:8px}
+.brand svg.orbit{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.orbit .r1{fill:none;stroke:var(--green);stroke-width:.8;stroke-dasharray:377;stroke-dashoffset:377;animation:draw 1.8s .2s cubic-bezier(.6,0,.2,1) forwards}
+.orbit .r2{fill:none;stroke:var(--sheen);stroke-width:.5;stroke-dasharray:2 5;transform-origin:60px 60px;animation:spinr 26s linear infinite}
+.orbit .r3{fill:none;stroke:rgba(30,107,80,.18);stroke-width:.4}
+.orbit .sat{transform-origin:60px 60px;animation:spinr 6s linear infinite}
+.orbit .sat circle{fill:var(--holo);filter:drop-shadow(0 0 3px var(--holo))}
+.orbit .tick{stroke:var(--green);stroke-width:.6;opacity:.5}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes spinr{to{transform:rotate(360deg)}}
+.mark{position:relative;width:64%;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff,var(--mint) 70%);box-shadow:0 14px 40px rgba(30,107,80,.18),inset 0 0 0 1px rgba(30,107,80,.15);
+  overflow:hidden;animation:rise 1.1s .3s cubic-bezier(.2,.8,.2,1) backwards}
+.mark img{width:84%;height:84%;object-fit:contain;image-rendering:auto}
+.mark img+.mono-fb{display:none}
+.mark .mono-fb{font-family:var(--serif);font-weight:700;font-size:clamp(40px,6vw,56px);color:var(--green);letter-spacing:.02em}
+.mark::after{content:"";position:absolute;inset:-20%;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.9) 50%,transparent 60%);
+  transform:translateX(-120%);animation:shine 4.5s 1.6s ease-in-out infinite}
+@keyframes shine{0%{transform:translateX(-120%)}35%,100%{transform:translateX(120%)}}
+@keyframes rise{from{opacity:0;transform:scale(.7);filter:blur(6px)}}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(38px,7vw,70px);line-height:1;letter-spacing:.03em;
+  background:linear-gradient(100deg,var(--deep) 20%,var(--green2) 45%,#9fd8bd 50%,var(--green2) 55%,var(--deep) 80%);background-size:250% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:wordshine 6s 1s ease-in-out infinite}
+@keyframes wordshine{0%{background-position:100% 0}50%,100%{background-position:0 0}}
+.hero .sub{font-family:var(--mono);font-size:12px;letter-spacing:.28em;color:var(--green);margin-top:12px;text-transform:uppercase}
 .hero .lead{max-width:560px;margin:16px auto 0;color:var(--mut);font-size:15px;line-height:1.55}
-.hero .lead b{color:var(--gold2);font-weight:500}
+.hero .lead b{color:var(--deep);font-weight:600}
 
 /* ---------- map ---------- */
 .mapbox{position:relative;max-width:1180px;margin:10px auto 0;padding:0 8px}
 .hud{display:flex;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;
-  color:var(--gold);opacity:.85;padding:0 8px 6px;text-transform:uppercase}
-.hud .live::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#4dff9a;
-  box-shadow:0 0 8px #4dff9a;margin-right:7px;animation:blink 1.6s infinite}
+  color:var(--green);padding:0 8px 6px;text-transform:uppercase}
+.hud .live::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#18c07a;
+  box-shadow:0 0 8px #18c07a;margin-right:7px;animation:blink 1.6s infinite}
 @keyframes blink{50%{opacity:.25}}
-.map{position:relative;width:100%;height:clamp(460px,74vh,780px);overflow:hidden;border-radius:20px;
-  border:1px solid rgba(242,199,92,.22);background:#07060a;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.map{position:relative;width:100%;height:clamp(460px,74vh,780px);overflow:hidden;border-radius:22px;
+  border:1px solid var(--line);background:#f4f9f6;box-shadow:0 30px 70px rgba(30,107,80,.16)}
 .map canvas{display:block;width:100%;height:100%;touch-action:none;outline:none}
 #labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .tag{position:absolute;transform:translate(-50%,-100%);display:flex;align-items:center;gap:6px;white-space:nowrap;pointer-events:auto;
-  padding:4px 9px 4px 4px;border-radius:999px;font-size:11.5px;line-height:1.1;text-align:left;
-  background:rgba(12,10,14,.78);border:1px solid rgba(242,199,92,.45);backdrop-filter:blur(6px);
-  box-shadow:0 0 14px rgba(242,199,92,.18);transition:opacity .4s,border-color .25s,box-shadow .25s}
-.tag::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:14px;background:linear-gradient(rgba(242,199,92,.7),transparent)}
-.tag b{font-family:var(--mono);font-weight:500;font-size:10.5px;color:#0b0907;background:var(--gold);border-radius:999px;padding:3px 6px}
-.tag small{display:block;font-family:var(--ta);font-size:10px;color:var(--mut);margin-top:2px}
-.tag:hover,.tag.hot{border-color:var(--gold2);box-shadow:0 0 24px rgba(242,199,92,.45)}
+  padding:4px 10px 4px 4px;border-radius:999px;font-size:12px;font-weight:500;line-height:1.1;text-align:left;color:var(--deep);
+  background:rgba(255,255,255,.88);border:1px solid var(--line);backdrop-filter:blur(6px);
+  box-shadow:0 6px 18px rgba(30,107,80,.16);transition:opacity .4s,border-color .25s,box-shadow .25s}
+.tag::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:14px;background:linear-gradient(var(--green),transparent)}
+.tag b{font-family:var(--mono);font-weight:500;font-size:10.5px;color:#fff;background:var(--green);border-radius:999px;padding:3px 6px}
+.tag:hover,.tag.hot{border-color:var(--green);box-shadow:0 0 0 3px rgba(30,107,80,.15),0 8px 22px rgba(30,107,80,.22)}
 .tag.dim,.map.focus .tag.gate{opacity:0;pointer-events:none}
-.tag.gate{border-color:rgba(77,255,154,.5);pointer-events:none}
-.tag.gate b{background:#4dff9a}
+.tag.gate{border-color:rgba(24,192,122,.5);pointer-events:none}
+.tag.gate b{background:#18c07a}
 .ctrl{position:absolute;left:12px;bottom:12px;display:flex;gap:6px;flex-wrap:wrap;transition:opacity .4s}
-.ctrl button{font-family:var(--mono);font-size:11px;letter-spacing:.06em;padding:8px 11px;border-radius:999px;color:var(--gold2);
-  background:rgba(10,8,12,.75);border:1px solid rgba(242,199,92,.3);backdrop-filter:blur(6px)}
-.ctrl button.on{background:var(--gold);color:#120c05;border-color:var(--gold)}
+.ctrl button{font-family:var(--mono);font-size:11px;letter-spacing:.06em;padding:8px 11px;border-radius:999px;color:var(--deep);
+  background:rgba(255,255,255,.9);border:1px solid var(--line);backdrop-filter:blur(6px)}
+.ctrl button.on{background:var(--green);color:#fff;border-color:var(--green)}
 .map.focus .ctrl{opacity:0;pointer-events:none}
 .hint{position:absolute;right:12px;bottom:14px;font-family:var(--mono);font-size:11px;
-  letter-spacing:.12em;color:var(--gold2);background:rgba(10,8,12,.75);border:1px solid var(--soft);
+  letter-spacing:.12em;color:var(--deep);background:rgba(255,255,255,.9);border:1px solid var(--line);
   padding:7px 12px;border-radius:999px;pointer-events:none;transition:opacity .5s;white-space:nowrap}
 .load{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;font-family:var(--mono);font-size:12px;
-  letter-spacing:.2em;color:var(--gold);text-transform:uppercase;background:#07060a;transition:opacity .8s}
-.load i{width:46px;height:46px;border-radius:50%;border:2px solid rgba(242,199,92,.2);border-top-color:var(--gold);animation:spin 1s linear infinite}
+  letter-spacing:.2em;color:var(--green);text-transform:uppercase;background:#f4f9f6;transition:opacity .8s}
+.load i{width:46px;height:46px;border-radius:50%;border:2px solid rgba(30,107,80,.15);border-top-color:var(--green);animation:spin 1s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .load.gone{opacity:0;pointer-events:none}
 .nogl-msg{display:none;position:absolute;inset:0;place-content:center;text-align:center;padding:24px;color:var(--mut)}
 .map.nogl canvas,.map.nogl .load,.map.nogl .ctrl,.map.nogl .hint{display:none}
 .map.nogl .nogl-msg{display:grid}
+
 /* ---------- directory ---------- */
-.dir{max-width:1180px;margin:26px auto 0;padding:0 16px}
-.dir h2,.sec h2{font-family:var(--serif);font-weight:600;font-size:clamp(28px,4vw,40px);color:var(--gold2)}
-.kick{font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--gold);text-transform:uppercase;margin-bottom:6px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:14px}
-.dz{display:flex;gap:10px;align-items:center;text-align:left;padding:12px;border-radius:14px;
-  background:linear-gradient(135deg,rgba(242,199,92,.07),rgba(255,255,255,.02));border:1px solid rgba(242,199,92,.18);
-  transition:border-color .25s,transform .25s,background .25s}
-.dz:hover,.dz:focus-visible{border-color:var(--gold);transform:translateY(-2px);background:linear-gradient(135deg,rgba(242,199,92,.14),rgba(255,255,255,.03))}
-.dz b{font-family:var(--mono);font-size:12px;color:var(--gold);border:1px solid var(--line);border-radius:8px;padding:6px 7px}
-.dz span{font-size:14.5px;font-weight:500}
-.dz small{display:block;font-family:var(--ta);font-size:12px;color:var(--mut);font-weight:400;margin-top:2px}
-.dz em{display:block;font-style:normal;font-size:11.5px;color:var(--mut);margin-top:2px}
+.dir{max-width:1180px;margin:30px auto 0;padding:0 16px}
+.dir h2,.sec h2{font-family:var(--serif);font-weight:600;font-size:clamp(30px,4vw,42px);color:var(--deep)}
+.kick{font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--green);text-transform:uppercase;margin-bottom:6px}
+.dirlead{color:var(--mut);font-size:14.5px;margin-top:8px}
+.depts{columns:3 300px;column-gap:16px;margin-top:16px}
+.dept{break-inside:avoid;margin-bottom:16px;border:1px solid var(--line);border-radius:18px;padding:14px;background:var(--paper);box-shadow:0 10px 30px rgba(30,107,80,.07)}
+.dept h3{font-family:var(--serif);font-size:28px;font-weight:600;color:var(--deep);margin:2px 4px 8px;padding-bottom:8px;border-bottom:1px solid var(--soft)}
+.cats{display:grid;gap:2px}
+.dc{display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;padding:9px 10px;border-radius:10px;border:1px solid transparent;transition:background .2s,border-color .2s}
+.dc:hover,.dc:focus-visible{background:var(--mint);border-color:var(--line)}
+.dc span{font-size:14.5px;font-weight:500}
+.dc b{font-family:var(--mono);font-size:11px;font-weight:500;color:var(--green);border:1px solid var(--line);border-radius:7px;padding:4px 6px;flex:none}
 
 /* ---------- stage ---------- */
 .stage{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;opacity:0;pointer-events:none;
   transition:opacity .4s;background:
-   radial-gradient(60% 45% at 50% 55%,rgba(242,199,92,.16),transparent 70%),
-   repeating-linear-gradient(0deg,rgba(242,199,92,.05) 0 1px,transparent 1px 38px),
-   repeating-linear-gradient(90deg,rgba(242,199,92,.05) 0 1px,transparent 1px 38px),
-   rgba(6,5,8,.94);backdrop-filter:blur(8px)}
+   radial-gradient(60% 45% at 50% 55%,rgba(127,196,163,.3),transparent 70%),
+   repeating-linear-gradient(0deg,rgba(30,107,80,.06) 0 1px,transparent 1px 38px),
+   repeating-linear-gradient(90deg,rgba(30,107,80,.06) 0 1px,transparent 1px 38px),
+   rgba(248,251,249,.96);backdrop-filter:blur(8px)}
 .stage.show{opacity:1;pointer-events:auto}
 .st-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:18px 18px 4px;max-width:1180px;width:100%;margin:0 auto}
-.st-head h2{font-family:var(--serif);font-weight:600;font-size:clamp(28px,5vw,46px);color:var(--gold2);line-height:1.05}
-.st-head .ta{color:var(--mut);font-size:14px;margin-top:4px}
-.st-x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);font-size:18px;color:var(--gold2);flex:none;
-  background:rgba(12,10,14,.8)}
-.st-x:hover{background:var(--gold);color:#120c05}
+.st-head h2{font-family:var(--serif);font-weight:600;font-size:clamp(30px,5vw,48px);color:var(--deep);line-height:1.05}
+.st-x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);font-size:18px;color:var(--deep);flex:none;background:#fff;box-shadow:0 6px 16px rgba(30,107,80,.15)}
+.st-x:hover{background:var(--green);color:#fff}
 .track{flex:1;display:flex;gap:18px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;align-items:center;
-  padding:10px max(18px,calc(50% - 560px));justify-content:safe center;scrollbar-width:thin;scrollbar-color:var(--goldd) transparent}
-.card{flex:none;width:250px;scroll-snap-align:center;border-radius:20px;padding:14px 14px 16px;position:relative;
-  background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.015));border:1px solid rgba(242,199,92,.3);
-  box-shadow:0 20px 50px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08);overflow:hidden}
-.card::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(143,243,255,.10) 48%,rgba(255,255,255,.18) 50%,transparent 62%);
+  padding:10px max(18px,calc(50% - 560px));justify-content:safe center;scrollbar-width:thin;scrollbar-color:var(--sheen) transparent}
+.card{flex:none;width:250px;scroll-snap-align:center;border-radius:22px;padding:14px 14px 16px;position:relative;
+  background:linear-gradient(170deg,#fff,#f3f9f5);border:1px solid var(--line);
+  box-shadow:0 22px 50px rgba(30,107,80,.16);overflow:hidden}
+.card::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(20,163,139,.08) 46%,rgba(255,255,255,.9) 50%,transparent 60%);
   transform:translateX(-100%);animation:sheen 4.5s ease-in-out infinite;pointer-events:none}
 .card:nth-child(2n)::before{animation-delay:1.4s}
 @keyframes sheen{0%,55%{transform:translateX(-100%)}85%,100%{transform:translateX(100%)}}
-.ped{position:relative;height:190px;display:grid;place-items:center}
-.ped::after{content:"";position:absolute;bottom:4px;left:18%;right:18%;height:22px;border-radius:50%;
-  background:radial-gradient(closest-side,rgba(242,199,92,.55),rgba(242,199,92,.08) 70%,transparent);filter:blur(1px)}
-.ped .ring{position:absolute;bottom:6px;left:14%;right:14%;height:26px;border-radius:50%;border:1px solid rgba(143,243,255,.35);
+.card.pick{border-color:var(--green);box-shadow:0 0 0 3px rgba(30,107,80,.25),0 22px 50px rgba(30,107,80,.2)}
+.ped{position:relative;height:190px;display:grid;place-items:center;border-radius:16px;background:radial-gradient(70% 60% at 50% 45%,#fff,var(--mint) 80%)}
+.ped::after{content:"";position:absolute;bottom:6px;left:18%;right:18%;height:20px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(30,107,80,.25),transparent);filter:blur(1px)}
+.ped .ring{position:absolute;bottom:8px;left:14%;right:14%;height:24px;border-radius:50%;border:1px solid rgba(20,163,139,.45);
   animation:pulse 2.6s ease-in-out infinite}
 @keyframes pulse{50%{transform:scale(1.12);opacity:.35}}
-.art{width:176px;height:176px;position:relative;z-index:1;animation:float 4s ease-in-out infinite;filter:drop-shadow(0 10px 14px rgba(0,0,0,.6)) drop-shadow(0 0 10px rgba(242,199,92,.25))}
+.art{width:176px;height:176px;position:relative;z-index:1;animation:float 4s ease-in-out infinite;filter:drop-shadow(0 10px 10px rgba(30,60,45,.22))}
 .card:nth-child(3n+1) .art{animation-delay:-1.3s}.card:nth-child(3n+2) .art{animation-delay:-2.6s}
 @keyframes float{50%{transform:translateY(-7px)}}
 .art svg{width:100%;height:100%}
-.code{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--holo);opacity:.8;margin-top:6px}
-.card h3{font-family:var(--serif);font-weight:600;font-size:24px;line-height:1.1;color:var(--gold2);margin-top:3px}
-.card .ta{font-size:13px;color:var(--mut);margin-top:3px}
-.card dl{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:12.5px;margin-top:10px;padding-top:10px;border-top:1px dashed rgba(242,199,92,.25)}
+.code{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--holo);margin-top:10px;text-transform:uppercase}
+.card h3{font-family:var(--serif);font-weight:600;font-size:25px;line-height:1.1;color:var(--deep);margin-top:3px}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:12.5px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
 .card dt{color:var(--mut);font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding-top:2px}
 .card dd{margin:0}
 .ask{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;padding:10px;border-radius:12px;
-  background:var(--wa);color:#05210f;font-weight:600;font-size:14px;text-decoration:none}
-.ask:hover{filter:brightness(1.08)}
+  background:var(--green);color:#fff;font-weight:600;font-size:14px;text-decoration:none}
+.ask:hover{background:var(--green2)}
 .st-nav{display:flex;gap:8px;overflow-x:auto;padding:8px 18px;max-width:1180px;width:100%;margin:0 auto;scrollbar-width:none}
-.st-nav button{flex:none;font-size:12px;padding:7px 11px;border-radius:999px;border:1px solid rgba(242,199,92,.25);color:var(--mut)}
-.st-nav button b{font-family:var(--mono);font-weight:500;color:var(--gold);margin-right:5px}
-.st-nav button.on{border-color:var(--gold);color:var(--gold2);background:rgba(242,199,92,.1)}
+.st-nav button{flex:none;font-size:12px;padding:7px 11px;border-radius:999px;border:1px solid var(--line);color:var(--mut);background:#fff}
+.st-nav button b{font-family:var(--mono);font-weight:500;color:var(--green);margin-right:5px}
+.st-nav button.on{border-color:var(--green);color:#fff;background:var(--green)}
+.st-nav button.on b{color:#d5f0e2}
 .st-note{text-align:center;font-size:11.5px;color:var(--mut);padding:0 16px calc(14px + env(safe-area-inset-bottom))}
 .spark{position:fixed;width:10px;height:10px;z-index:70;pointer-events:none;
-  background:radial-gradient(circle,#fff,#ffe08a 40%,transparent 70%);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+  background:radial-gradient(circle,#fff,#7fe0bd 40%,transparent 70%);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
 
 /* ---------- sections ---------- */
 .sec{max-width:1180px;margin:64px auto 0;padding:0 16px}
 .two{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:start}
 .sec p{color:var(--mut);line-height:1.65;font-size:15.5px;margin-top:12px}
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.stat{border:1px solid rgba(242,199,92,.22);border-radius:16px;padding:16px;background:rgba(255,255,255,.02)}
-.stat b{display:block;font-family:var(--serif);font-size:38px;color:var(--gold2);line-height:1}
+.stat{border:1px solid var(--line);border-radius:16px;padding:16px;background:#fff;box-shadow:0 10px 26px rgba(30,107,80,.07)}
+.stat b{display:block;font-family:var(--serif);font-size:40px;color:var(--green);line-height:1}
 .stat span{font-size:13px;color:var(--mut)}
 .people{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:18px}
-.person{border:1px solid rgba(242,199,92,.22);border-radius:18px;padding:20px;background:linear-gradient(160deg,rgba(242,199,92,.06),transparent)}
+.person{border:1px solid var(--line);border-radius:18px;padding:20px;background:linear-gradient(160deg,#fff,var(--mint))}
 .person .av{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-size:22px;
-  color:#120c05;background:linear-gradient(135deg,#ffe3a1,#c48b2c);margin-bottom:12px}
-.person h3{font-family:var(--serif);font-size:26px;color:var(--gold2);font-weight:600}
+  color:#fff;background:linear-gradient(135deg,var(--green2),var(--deep));margin-bottom:12px}
+.person h3{font-family:var(--serif);font-size:27px;color:var(--deep);font-weight:600}
 .person p{margin-top:4px;font-size:14px}
-.visit{border:1px solid rgba(242,199,92,.25);border-radius:22px;padding:22px;background:linear-gradient(160deg,rgba(242,199,92,.07),rgba(255,255,255,.01))}
+.visit{border:1px solid var(--line);border-radius:22px;padding:22px;background:linear-gradient(160deg,#fff,var(--mint));box-shadow:0 14px 40px rgba(30,107,80,.1)}
 .visit dl{display:grid;grid-template-columns:110px 1fr;gap:12px;margin-top:14px;font-size:15px}
-.visit dt{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--gold);text-transform:uppercase;padding-top:3px}
+.visit dt{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--green);text-transform:uppercase;padding-top:3px}
 .visit dd{margin:0;line-height:1.5}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 16px;border-radius:12px;text-decoration:none;font-weight:600;font-size:14.5px;
-  border:1px solid var(--line);color:var(--gold2)}
+  border:1px solid var(--line);color:var(--deep);background:#fff}
 .btn.wa{background:var(--wa);border-color:var(--wa);color:#05210f}
-.btn.gold{background:linear-gradient(135deg,#ffe3a1,#d09a3b);border:0;color:#140d04}
-footer{margin-top:70px;border-top:1px solid rgba(242,199,92,.15);padding:24px 16px calc(90px + env(safe-area-inset-bottom));text-align:center;font-size:13px;color:var(--mut)}
-footer a{color:var(--gold)}
+.btn.gold{background:var(--green);border-color:var(--green);color:#fff}
+footer{margin-top:70px;border-top:1px solid var(--soft);padding:24px 16px calc(90px + env(safe-area-inset-bottom));text-align:center;font-size:13px;color:var(--mut)}
+footer a{color:var(--green)}
 .fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:50;width:56px;height:56px;border-radius:50%;
-  display:grid;place-items:center;background:var(--wa);box-shadow:0 10px 25px rgba(0,0,0,.45),0 0 0 6px rgba(37,211,102,.18)}
+  display:grid;place-items:center;background:var(--wa);box-shadow:0 10px 25px rgba(30,107,80,.3),0 0 0 6px rgba(37,211,102,.18)}
 .fab svg{width:28px;height:28px}
 
 @media (max-width:760px){
@@ -191,6 +208,7 @@ footer a{color:var(--gold)}
 @media (max-height:640px){.ped{height:140px}.art{width:132px;height:132px}.card h3{font-size:20px}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+  .orbit .r1{stroke-dashoffset:0}
 }
 </style>
 </head>
@@ -210,10 +228,14 @@ footer a{color:var(--gold)}
 </defs></svg>
 
 <header class="hero">
-  <div class="logo" aria-hidden="true">SL</div>
+  <div class="brand" aria-hidden="true">
+    <svg class="orbit" viewBox="0 0 120 120"><circle class="r3" cx="60" cy="60" r="58"/><circle class="r1" cx="60" cy="60" r="56" transform="rotate(-90 60 60)"/><circle class="r2" cx="60" cy="60" r="51"/>
+      <g class="tick"><line x1="60" y1="0" x2="60" y2="5"/><line x1="60" y1="115" x2="60" y2="120"/><line x1="0" y1="60" x2="5" y2="60"/><line x1="115" y1="60" x2="120" y2="60"/></g>
+      <g class="sat"><circle cx="60" cy="4" r="2.2"/></g></svg>
+    <div class="mark"><img src="logo.png" alt="" onerror="this.remove()"><span class="mono-fb">SL</span></div>
+  </div>
   <h1>Sree Laxme</h1>
   <p class="sub">Jewellery · Dharapuram · Since 2008</p>
-  <p class="tname ta">ஸ்ரீ லக்ஷ்மி ஜுவல்லரி · தாராபுரம்</p>
   <p class="lead">Step inside our showroom. <b>Walk around it in 3D, then tap any section</b> and the collection comes out to meet you.</p>
 </header>
 
@@ -230,9 +252,10 @@ footer a{color:var(--gold)}
 </section>
 
 <section class="dir" aria-labelledby="dirh">
-  <p class="kick">Store directory</p>
-  <h2 id="dirh">Where everything is</h2>
-  <div class="grid" id="dir"></div>
+  <p class="kick">Store directory · 35 collections</p>
+  <h2 id="dirh">Every collection, and where to find it</h2>
+  <p class="dirlead">Tap a collection to walk to it in the showroom. The number is its section on the 3D map.</p>
+  <div class="depts" id="dir"></div>
 </section>
 
 <section class="sec two" id="about">
@@ -245,7 +268,7 @@ footer a{color:var(--gold)}
   <div class="stats">
     <div class="stat"><b>2008</b><span>Showroom founded</span></div>
     <div class="stat"><b>60</b><span>Years of family craft</span></div>
-    <div class="stat"><b>12</b><span>Sections in the showroom</span></div>
+    <div class="stat"><b>35</b><span>Collections in the showroom</span></div>
     <div class="stat"><b>3</b><span>Gold · Diamond · Silver</span></div>
   </div>
 </section>
@@ -288,7 +311,7 @@ footer a{color:var(--gold)}
 
 <div class="stage" id="stage" role="dialog" aria-modal="true" aria-labelledby="stEn">
   <div class="st-head">
-    <div><p class="kick" id="stNo"></p><h2 id="stEn"></h2><p class="ta" id="stTa"></p></div>
+    <div><p class="kick" id="stNo"></p><h2 id="stEn"></h2></div>
     <button class="st-x" id="stX" aria-label="Close">✕</button>
   </div>
   <div class="track" id="track"></div>
@@ -338,7 +361,7 @@ function necklace(t){
   else if(t==='emerald'){const P=UC(118);s+=chain(P,1.6);along(P,17,.06,.94).forEach(p=>{s+=p.i%2?stone(p.x,p.y,3,'em'):ball(p.x,p.y,3.6)});s+=stone(100,124,6,'em')+tear(100,131,10,'em')}
   return s;
 }
-const BUST=`<path d="M80 0V40Q80 58 38 72Q10 82 6 118V200H194V118Q190 82 162 72Q120 58 120 40V0Z" fill="#1a0a10" opacity=".85"/><path d="M80 40Q100 50 120 40" stroke="rgba(255,255,255,.08)" fill="none"/>`;
+const BUST=`<path d="M80 0V40Q80 58 38 72Q10 82 6 118V200H194V118Q190 82 162 72Q120 58 120 40V0Z" fill="#dcebe2" stroke="#b9d6c6"/><path d="M80 40Q100 50 120 40" stroke="rgba(255,255,255,.08)" fill="none"/>`;
 const onBust=t=>`<g transform="translate(-40 -32) scale(1.4)">${BUST}${necklace(t)}</g>`;
 function earring(t){
   let e='';
@@ -399,7 +422,7 @@ function coin(w,silver){
   let s=C(100,100,74,m,dk,1.2)+C(100,100,64,'none',dk,1.2);
   for(let k=0;k<8;k++){s+=`<path d="M100 100C92 86 94 74 100 64C106 74 108 86 100 100Z" fill="${m}" stroke="${dk}" stroke-width=".9" transform="rotate(${k*45} 100 100)"/>`}
   s+=C(100,100,9,m,dk,1);
-  s+=`<text x="100" y="52" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="${dk}">${silver?'999 SILVER':'24K · 999'}</text><text x="100" y="158" text-anchor="middle" font-family="Cormorant Garamond,serif" font-weight="700" font-size="22" fill="${dk}">${w}</text>`;
+  s+=`<text x="100" y="52" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="${dk}">${silver?'999 SILVER':'22K · 916'}</text><text x="100" y="158" text-anchor="middle" font-family="Cormorant Garamond,serif" font-weight="700" font-size="22" fill="${dk}">${w}</text>`;
   return s+`<ellipse cx="72" cy="66" rx="20" ry="9" fill="#fff" opacity=".25" transform="rotate(-35 72 66)"/>`;
 }
 function oddiyanam(){
@@ -407,81 +430,121 @@ function oddiyanam(){
   for(let k=0;k<9;k++){const t=(k+.5)/9;const x=12+176*t;const y=104+40*4*t*(1-t)*.5;if(k!==4)s+=stone(x,y,3,k%2?'ruby':'em')}
   return s+medal(100,96,20);
 }
+const SILV=s=>s.replace(/url\(#aGold2?\)/g,'url(#aSilver)').replace(/#6b450c|#7d520f|#a8721c|#c78a22|#8a5a12/g,'#7d868f');
+const GOLDZ=s=>s.replace(/url\(#aSilver\)/g,'url(#aGold)').replace(/#6c747e|#9aa3ad/g,'#7d520f');
+const DIAZ=s=>SILV(s).replace(/url\(#a(Ruby|Em|Sap)\)/g,'url(#aDia)');
+const bustOf=inner=>`<g transform="translate(-40 -32) scale(1.4)">${BUST}${inner}</g>`;
+function nosepin(g,set){return flower(100,92,26,g,set)+`<path d="M100 118Q100 150 76 162" fill="none" stroke="${set}" stroke-width="3" stroke-linecap="round"/>`+ball(74,163,4,set)}
+function extra(t){
+  let s='';
+  if(t==='mangalsutra'){const P=UC(132);s+=chain(P,1.2,'#333');along(P,28,.04,.96).forEach(p=>{s+=p.i%4===0?ball(p.x,p.y,3.4):C(p.x,p.y,2.8,'#1b1b1f','#000',.4)+HL(p.x,p.y,2.6)});s+=C(88,150,10,G.gold)+stone(88,150,3.4,'ruby')+C(112,150,10,G.gold)+stone(112,150,3.4,'ruby')}
+  if(t==='lakshmiPendant'){const P=UC(104,22,46,30);s+=chain(P,1.6)+medal(100,106,18)}
+  if(t==='bar'){s+=`<path d="M52 88H148L162 112H38Z" fill="${G.silver}" stroke="#6c747e"/><rect x="38" y="112" width="124" height="34" rx="3" fill="${G.silver}" stroke="#6c747e"/><text x="100" y="105" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#5b636d">999 FINE SILVER</text><text x="100" y="135" text-anchor="middle" font-family="Cormorant Garamond,serif" font-weight="700" font-size="18" fill="#5b636d">100 g</text>`}
+  if(t==='gift'){s+=`<ellipse cx="100" cy="150" rx="52" ry="12" fill="${G.silver}" stroke="#6c747e"/><rect x="48" y="104" width="104" height="46" fill="${G.silver}" stroke="#6c747e"/><ellipse cx="100" cy="104" rx="52" ry="12" fill="${G.silver}" stroke="#6c747e"/><path d="M50 100Q100 50 150 100" fill="${G.silver}" stroke="#6c747e"/><path d="M92 66C92 52 108 52 108 66Z" fill="${G.silver}" stroke="#6c747e"/>`+stone(100,128,5,'ruby',G.silver)+stone(70,128,3,'em',G.silver)+stone(130,128,3,'em',G.silver)}
+  if(t==='utensils'){s+=`<path d="M40 70H90L84 160H46Z" fill="${G.silver}" stroke="#6c747e"/><ellipse cx="65" cy="70" rx="25" ry="6" fill="#dfe4ea" stroke="#6c747e"/><path d="M98 128Q130 176 162 128Z" fill="${G.silver}" stroke="#6c747e"/><ellipse cx="130" cy="128" rx="32" ry="8" fill="#dfe4ea" stroke="#6c747e"/><path d="M150 60L120 118" stroke="${G.silver}" stroke-width="5" stroke-linecap="round"/><ellipse cx="152" cy="56" rx="8" ry="11" fill="${G.silver}" stroke="#6c747e" transform="rotate(28 152 56)"/>`}
+  if(t==='tennis'){for(let k=0;k<26;k++){const a=k/26*Math.PI*2;s+=stone(100+Math.cos(a)*66,100+Math.sin(a)*30,3.6,'dia',G.silver)}}
+  if(t==='diachain'){const P=UC(140,24,46,40);s+=chain(P,1.4,G.silver);along(P,7,.15,.85).forEach(p=>{s+=stone(p.x,p.y,3.6,'dia',G.silver)})}
+  return s;
+}
+const GOLD='22K · 916 gold',DIA='18K gold · diamonds',SIL='Silver';
 const A={
-  bridal:[['Bridal Temple Set','மணப்பெண் கோயில் செட்','22K · 916 gold','approx. 96 g',()=>`<g transform="translate(-30 -24) scale(1.3)">${BUST}${necklace('choker')}${necklace('temple')}</g>`],
-          ['Lakshmi Kasu Malai','லட்சுமி காசு மாலை','22K · 916 gold','approx. 48 g',()=>onBust('kasu')],
-          ['Manga Malai','மாங்காய் மாலை','22K · 916 gold','approx. 56 g',()=>onBust('manga')],
-          ['Oddiyanam','ஒட்டியாணம்','22K · 916 gold','approx. 110 g',()=>oddiyanam()],
-          ['Bridal Jhumka','மணப்பெண் ஜிமிக்கி','22K · 916 gold','approx. 14 g (pair)',()=>earring('jhumka')]],
-  necklace:[['Ruby Addigai','அட்டிகை','22K · 916 gold','approx. 32 g',()=>onBust('choker')],
-          ['Emerald Necklace','மரகத நெக்லஸ்','22K · 916 gold','approx. 30 g',()=>onBust('emerald')],
-          ['Gold Beads Necklace','தங்க மணி நெக்லஸ்','22K · 916 gold','approx. 26 g',()=>onBust('beads')],
-          ['Diamond Necklace','வைர நெக்லஸ்','18K gold · diamonds','approx. 22 g',()=>onBust('diamond')]],
-  haram:[['Temple Haram','கோயில் ஆரம்','22K · 916 gold','approx. 64 g',()=>onBust('temple')],
-          ['Pearl Haram','முத்து ஆரம்','22K gold · pearls','approx. 38 g',()=>onBust('pearl')],
-          ['Long Kasu Haram','நீள காசு ஆரம்','22K · 916 gold','approx. 72 g',()=>onBust('kasuLong')],
-          ['Long Rope Chain','நீள கயிறு சங்கிலி','22K · 916 gold','approx. 24 g',()=>chainArt('rope')]],
-  earrings:[['Temple Jhumka','ஜிமிக்கி','22K · 916 gold','approx. 12 g (pair)',()=>earring('jhumka')],
-          ['Chandbali','சாந்த்பாலி','22K · 916 gold','approx. 14 g (pair)',()=>earring('chandbali')],
-          ['Ruby Drops','சிவப்புக்கல் தொங்கட்டான்','22K · 916 gold','approx. 6 g (pair)',()=>earring('drops')],
-          ['Gold Flower Studs','தங்கத் தோடு','22K · 916 gold','approx. 4 g (pair)',()=>earring('goldstud')]],
-  bangles:[['Plain Gold Bangles','தங்க வளையல்','22K · 916 gold','approx. 40 g (set of 4)',()=>bangle('plain')],
-          ['Stone Bangles','கல் வளையல்','22K · 916 gold','approx. 32 g (pair)',()=>bangle('stone')],
-          ['Broad Antique Bangles','அகல வளையல்','22K · 916 gold','approx. 46 g (pair)',()=>bangle('broad')],
-          ['Diamond Bangle','வைர வளையல்','18K gold · diamonds','approx. 18 g',()=>bangle('diamond')]],
-  gents:[['Gents Kada','ஆண்கள் காப்பு','22K · 916 gold','approx. 30 g',()=>bangle('kada')],
-          ['Bold Curb Chain','ஆண்கள் சங்கிலி','22K · 916 gold','approx. 32 g',()=>chainArt('curb')],
-          ['Gents Bracelet','பிரேஸ்லெட்','22K · 916 gold','approx. 20 g',()=>chainArt('bracelet')],
-          ['Gents Plate Ring','ஆண்கள் மோதிரம்','22K · 916 gold','approx. 8 g',()=>ring('gents')]],
-  rings:[['Ruby Stone Ring','கல் மோதிரம்','22K · 916 gold','approx. 5 g',()=>ring('stone')],
-          ['Navaratna Ring','நவரத்ன மோதிரம்','22K · 916 gold','approx. 6 g',()=>ring('navaratna')],
-          ['Emerald Cluster Ring','மரகத மோதிரம்','18K gold · emerald, diamonds','approx. 4 g',()=>ring('emerald')],
-          ['Couple Bands','ஜோடி மோதிரம்','22K · 916 gold','approx. 7 g (pair)',()=>ring('couple')]],
-  chains:[['Rope Chain','கயிறு சங்கிலி','22K · 916 gold','approx. 16 g',()=>chainArt('rope')],
-          ['Box Chain','பெட்டி சங்கிலி','22K · 916 gold','approx. 12 g',()=>chainArt('box')],
-          ['Thali Kodi','தாலிக் கொடி','22K · 916 gold','approx. 40 g',()=>chainArt('thali')]],
-  diamond:[['Solitaire Ring','வைர மோதிரம்','18K gold · diamond','approx. 3 g',()=>ring('solitaire')],
-          ['Diamond Studs','வைரத் தோடு','18K gold · diamonds','approx. 3 g (pair)',()=>earring('studs')],
-          ['Diamond Pendant','வைர டாலர்','18K gold · diamonds','approx. 4 g',()=>chainArt('pendant')],
-          ['Diamond Necklace','வைர நெக்லஸ்','18K gold · diamonds','approx. 22 g',()=>onBust('diamond')],
-          ['Diamond Bangle','வைர வளையல்','18K gold · diamonds','approx. 18 g',()=>bangle('diamond')]],
-  silver:[['Silver Kolusu','வெள்ளி கொலுசு','Silver','approx. 60 g (pair)',()=>silverArt('kolusu')],
-          ['Silver Metti','வெள்ளி மெட்டி','Silver','approx. 8 g (pair)',()=>silverArt('metti')],
-          ['Kuthuvilakku','குத்துவிளக்கு','Silver','approx. 250 g',()=>silverArt('lamp')],
-          ['Pooja Thattu','பூஜை தட்டு','Silver','approx. 180 g',()=>silverArt('plate')]],
-  vault:[['1 g Lakshmi Coin','1 கிராம் நாணயம்','24K · 999 gold','1 g',()=>coin('1 g')],
-          ['2 g Lakshmi Coin','2 கிராம் நாணயம்','24K · 999 gold','2 g',()=>coin('2 g')],
-          ['4 g Lakshmi Coin','4 கிராம் நாணயம்','24K · 999 gold','4 g',()=>coin('4 g')],
-          ['8 g Lakshmi Coin','8 கிராம் நாணயம்','24K · 999 gold','8 g',()=>coin('8 g')],
-          ['10 g Silver Coin','10 கிராம் வெள்ளி நாணயம்','999 silver','10 g',()=>coin('10 g',1)]],
-  kids:[['Baby Bangles','குழந்தை வளையல்','22K · 916 gold','approx. 8 g (pair)',()=>bangle('baby')],
-          ['Kids Heart Chain','குழந்தை சங்கிலி','22K · 916 gold','approx. 4 g',()=>chainArt('kids')],
-          ['Karugamani Bracelet','கருகமணி','22K gold · black beads','approx. 3 g',()=>chainArt('karugamani')],
-          ['Baby Kolusu','குழந்தை கொலுசு','Silver','approx. 20 g (pair)',()=>silverArt('babykolusu')],
-          ['Kids Studs','குழந்தை தோடு','22K · 916 gold','approx. 1.5 g (pair)',()=>earring('kidstud')]]
+  bridal:[['Bridal Temple Set','',GOLD,'approx. 96 g',()=>`<g transform="translate(-30 -24) scale(1.3)">${BUST}${necklace('choker')}${necklace('temple')}</g>`,'Bridal Jewellery'],
+          ['Lakshmi Kasu Malai','',GOLD,'approx. 48 g',()=>onBust('kasu'),'Bridal Jewellery'],
+          ['Manga Malai','',GOLD,'approx. 56 g',()=>onBust('manga'),'Bridal Jewellery'],
+          ['Oddiyanam','',GOLD,'approx. 110 g',()=>oddiyanam(),'Bridal Jewellery'],
+          ['Bridal Jhumka','',GOLD,'approx. 14 g (pair)',()=>earring('jhumka'),'Bridal Jewellery']],
+  necklace:[['Ruby Addigai','',GOLD,'approx. 32 g',()=>onBust('choker'),'Necklaces'],
+          ['Emerald Necklace','',GOLD,'approx. 30 g',()=>onBust('emerald'),'Necklaces'],
+          ['Gold Beads Necklace','',GOLD,'approx. 26 g',()=>onBust('beads'),'Necklaces'],
+          ['Pearl Necklace','','22K gold · pearls','approx. 24 g',()=>onBust('pearl'),'Necklaces']],
+  haram:[['Temple Haram','',GOLD,'approx. 64 g',()=>onBust('temple'),'Haram'],
+          ['Long Kasu Haram','',GOLD,'approx. 72 g',()=>onBust('kasuLong'),'Haram'],
+          ['Pearl Haram','','22K gold · pearls','approx. 38 g',()=>onBust('pearl'),'Haram']],
+  earrings:[['Temple Jhumka','',GOLD,'approx. 12 g (pair)',()=>earring('jhumka'),'Earrings'],
+          ['Chandbali','',GOLD,'approx. 14 g (pair)',()=>earring('chandbali'),'Earrings'],
+          ['Ruby Drops','',GOLD,'approx. 6 g (pair)',()=>earring('drops'),'Earrings'],
+          ['Gold Flower Studs','',GOLD,'approx. 4 g (pair)',()=>earring('goldstud'),'Earrings'],
+          ['Ruby Mookuthi','',GOLD,'approx. 0.5 g',()=>nosepin('ruby',G.gold),'Nose Pins'],
+          ['Emerald Mookuthi','',GOLD,'approx. 0.5 g',()=>nosepin('em',G.gold),'Nose Pins']],
+  bangles:[['Plain Gold Bangles','',GOLD,'approx. 40 g (set of 4)',()=>bangle('plain'),'Bangles & Kada'],
+          ['Stone Bangles','',GOLD,'approx. 32 g (pair)',()=>bangle('stone'),'Bangles & Kada'],
+          ['Broad Antique Bangles','',GOLD,'approx. 46 g (pair)',()=>bangle('broad'),'Bangles & Kada'],
+          ['Gold Kada','',GOLD,'approx. 30 g',()=>bangle('kada'),'Bangles & Kada']],
+  silverart:[['Silver Coins','','999 silver','10 g, 20 g, 50 g',()=>coin('10 g',1),'Silver Coins'],
+          ['Silver Bars','','999 silver','100 g and up',()=>extra('bar'),'Silver Bars'],
+          ['Kuthuvilakku','',SIL,'',()=>silverArt('lamp'),'Pooja Articles'],
+          ['Pooja Thattu','',SIL,'',()=>silverArt('plate'),'Pooja Articles'],
+          ['Kumkum Box','',SIL,'',()=>extra('gift'),'Silver Gifts'],
+          ['Tumbler & Bowl Set','',SIL,'',()=>extra('utensils'),'Silver Utensils']],
+  rings:[['Ruby Stone Ring','',GOLD,'approx. 5 g',()=>ring('stone'),'Rings'],
+          ['Navaratna Ring','',GOLD,'approx. 6 g',()=>ring('navaratna'),'Rings'],
+          ['Gents Plate Ring','',GOLD,'approx. 8 g',()=>ring('gents'),'Rings'],
+          ['Couple Bands','',GOLD,'approx. 7 g (pair)',()=>ring('couple'),'Rings'],
+          ['Gold Link Bracelet','',GOLD,'approx. 14 g',()=>chainArt('bracelet'),'Bracelets'],
+          ['Lakshmi Pendant','',GOLD,'approx. 6 g',()=>extra('lakshmiPendant'),'Pendants'],
+          ['Ruby Leaf Pendant','',GOLD,'approx. 4 g',()=>GOLDZ(chainArt('pendant')).replace(/url\(#aDia\)/g,'url(#aRuby)'),'Pendants']],
+  chains:[['Rope Chain','',GOLD,'approx. 16 g',()=>chainArt('rope'),'Chains'],
+          ['Box Chain','',GOLD,'approx. 12 g',()=>chainArt('box'),'Chains'],
+          ['Bold Curb Chain','',GOLD,'approx. 32 g',()=>chainArt('curb'),'Chains'],
+          ['Thali Kodi','',GOLD,'approx. 40 g',()=>chainArt('thali'),'Thali & Mangalsutra'],
+          ['Mangalsutra','','22K gold · black beads','approx. 12 g',()=>extra('mangalsutra'),'Thali & Mangalsutra'],
+          ['Gold Kolusu','',GOLD,'approx. 30 g (pair)',()=>GOLDZ(silverArt('kolusu')),'Anklets']],
+  diamond:[['Solitaire Ring','',DIA,'',()=>ring('solitaire'),'Diamond Rings'],
+          ['Diamond Studs','',DIA,'',()=>earring('studs'),'Diamond Earrings'],
+          ['Diamond Necklace','',DIA,'',()=>onBust('diamond'),'Diamond Necklaces'],
+          ['Diamond Pendant','',DIA,'',()=>chainArt('pendant'),'Diamond Pendants'],
+          ['Diamond Bangle','',DIA,'',()=>bangle('diamond'),'Diamond Bangles'],
+          ['Tennis Bracelet','',DIA,'',()=>extra('tennis'),'Diamond Bracelets'],
+          ['Diamond Station Chain','',DIA,'',()=>extra('diachain'),'Diamond Chains'],
+          ['Bridal Diamond Set','',DIA,'',()=>bustOf(DIAZ(necklace('choker'))+necklace('diamond')),'Bridal Diamond Sets'],
+          ['Diamond Mookuthi','',DIA,'',()=>nosepin('dia',G.silver),'Diamond Nose Pins']],
+  silver:[['Silver Rope Chain','',SIL,'',()=>SILV(chainArt('rope')),'Silver Chains'],
+          ['Silver Kolusu','',SIL,'approx. 60 g (pair)',()=>silverArt('kolusu'),'Silver Anklets'],
+          ['Silver Metti','',SIL,'approx. 8 g (pair)',()=>silverArt('metti'),'Metti / Toe Rings'],
+          ['Silver Stone Ring','',SIL,'',()=>SILV(ring('emerald')),'Silver Rings'],
+          ['Silver Bracelet','',SIL,'',()=>SILV(chainArt('bracelet')),'Silver Bracelets'],
+          ['Silver Bangles','',SIL,'',()=>SILV(bangle('plain')),'Silver Bangles'],
+          ['Silver Jhumka','',SIL,'',()=>SILV(earring('jhumka')),'Silver Earrings']],
+  vault:[['1 g Gold Coin','',GOLD,'1 g',()=>coin('1 g'),'Gold Coin 22 carat'],
+          ['2 g Gold Coin','',GOLD,'2 g',()=>coin('2 g'),'Gold Coin 22 carat'],
+          ['4 g Gold Coin','',GOLD,'4 g',()=>coin('4 g'),'Gold Coin 22 carat'],
+          ['8 g Gold Coin','',GOLD,'8 g',()=>coin('8 g'),'Gold Coin 22 carat']],
+  kids:[['Baby Bangles','',GOLD,'approx. 8 g (pair)',()=>bangle('baby'),'Baby Jewellery'],
+          ['Kids Heart Chain','',GOLD,'approx. 4 g',()=>chainArt('kids'),'Baby Jewellery'],
+          ['Karugamani Bracelet','','22K gold · black beads','approx. 3 g',()=>chainArt('karugamani'),'Baby Jewellery'],
+          ['Kids Studs','',GOLD,'approx. 1.5 g (pair)',()=>earring('kidstud'),'Baby Jewellery'],
+          ['Baby Kolusu','',SIL,'approx. 20 g (pair)',()=>silverArt('babykolusu'),'Baby Jewellery']]
 };
 
 /* ================= sections ================= */
 const ZONES=[
- {id:'bridal',no:'01',en:'Bridal Collection',ta:'மணப்பெண் நகைகள்',open:'Back wall · arched showcase'},
- {id:'necklace',no:'02',en:'Necklace Wall',ta:'நெக்லஸ்',open:'Back wall · left'},
- {id:'haram',no:'03',en:'Harams & Long Chains',ta:'ஆரம்',open:'Back wall · right'},
- {id:'earrings',no:'04',en:'Earring Tower',ta:'கம்மல் & ஜிமிக்கி',open:'Left wall'},
- {id:'bangles',no:'05',en:'Bangle Bar',ta:'வளையல்',open:'Left wall'},
- {id:'gents',no:'06',en:"Gents' Corner",ta:'ஆண்கள் நகைகள்',open:'Right wall'},
- {id:'rings',no:'07',en:'Ring Counter',ta:'மோதிரம்',open:'Centre counter · drawer'},
- {id:'chains',no:'08',en:'Chain Counter',ta:'சங்கிலி',open:'Centre counter · drawer'},
- {id:'diamond',no:'09',en:'Diamond Lounge',ta:'வைரம்',open:'Glass dome podium'},
- {id:'silver',no:'10',en:'Silver Corner',ta:'வெள்ளி',open:'Island showcase'},
- {id:'vault',no:'11',en:'Gold Coin Vault',ta:'தங்க நாணயம்',open:'Vault door spins open'},
- {id:'kids',no:'12',en:"Kids' Corner",ta:'குழந்தைகள்',open:'Near the entrance'}
+ {id:'bridal',no:'01',en:'Bridal Jewellery',ta:'',open:'Gold · back wall, arched cabinet'},
+ {id:'necklace',no:'02',en:'Necklaces',ta:'',open:'Gold · back wall, left cabinet'},
+ {id:'haram',no:'03',en:'Haram',ta:'',open:'Gold · back wall, right cabinet'},
+ {id:'earrings',no:'04',en:'Earrings & Nose Pins',ta:'',open:'Gold · left wall cabinet'},
+ {id:'bangles',no:'05',en:'Bangles & Kada',ta:'',open:'Gold · left wall cabinet'},
+ {id:'silverart',no:'06',en:'Silver Articles',ta:'',open:'Silver · right wall cabinet'},
+ {id:'rings',no:'07',en:'Rings, Bracelets & Pendants',ta:'',open:'Gold · centre counter'},
+ {id:'chains',no:'08',en:'Chains, Thali & Anklets',ta:'',open:'Gold · centre counter'},
+ {id:'diamond',no:'09',en:'Diamond Lounge',ta:'',open:'Diamond · glass dome podium'},
+ {id:'silver',no:'10',en:'Silver Jewellery',ta:'',open:'Silver · island counter'},
+ {id:'vault',no:'11',en:'Gold Coins · 22 carat',ta:'',open:'Gold · coin vault'},
+ {id:'kids',no:'12',en:'Baby Jewellery',ta:'',open:'Gold · near the entrance'}
+];
+const DEPTS=[
+ ['Gold','',[['Necklaces',''],['Haram',''],['Chains',''],['Earrings',''],['Bangles & Kada',''],['Rings',''],['Bracelets',''],['Pendants',''],['Thali & Mangalsutra',''],['Anklets',''],['Nose Pins',''],['Bridal Jewellery',''],['Baby Jewellery','']]],
+ ['Silver','',[['Silver Chains',''],['Silver Anklets',''],['Metti / Toe Rings',''],['Silver Rings',''],['Silver Bracelets',''],['Silver Bangles',''],['Silver Earrings','']]],
+ ['Diamond','',[['Diamond Rings',''],['Diamond Earrings',''],['Diamond Necklaces',''],['Diamond Pendants',''],['Diamond Bangles',''],['Diamond Bracelets',''],['Diamond Chains',''],['Bridal Diamond Sets',''],['Diamond Nose Pins','']]],
+ ['Silver Articles','',[['Silver Coins',''],['Silver Bars',''],['Pooja Articles',''],['Silver Gifts',''],['Silver Utensils','']]],
+ ['Gold Coin · 22 carat','',[['1 gm','','1 g Gold Coin'],['2 gm','','2 g Gold Coin'],['4 gm','','4 g Gold Coin'],['8 gm','','8 g Gold Coin']]]
 ];
 const ZM=Object.fromEntries(ZONES.map(z=>[z.id,z]));
+const where=key=>{for(const z of ZONES){const i=A[z.id].findIndex(it=>it[5]===key||it[0]===key);if(i>=0)return[z,i]}return[null,-1]};
 const SL=window.SL={ZONES,ZM,A};
-$('#dir').innerHTML=ZONES.map(z=>`<button class="dz" data-z="${z.id}"><b>${z.no}</b><span>${z.en}<small>${z.ta}</small><em>${z.open} · ${A[z.id].length} designs</em></span></button>`).join('');
-$('#dir').addEventListener('click',e=>{const b=e.target.closest('.dz');if(!b)return;const id=b.dataset.z;
-  if(SL.go&&!$('#map').classList.contains('nogl')){$('#map').scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});setTimeout(()=>SL.go(id),RM?0:650)}
-  else SL.openStage(id,innerWidth/2,innerHeight/2)});
+$('#dir').innerHTML=DEPTS.map(([en,ta,cats])=>`<div class="dept"><h3>${en}</h3><div class="cats">${cats.map(c=>{const[z]=where(c[2]||c[0]);return z?`<button class="dc" data-z="${z.id}" data-c="${c[2]||c[0]}"><span>${c[0]}</span><b>${z.no}</b></button>`:''}).join('')}</div></div>`).join('');
+$('#dir').addEventListener('click',e=>{const b=e.target.closest('.dc');if(!b)return;const id=b.dataset.z,c=b.dataset.c;
+  if(SL.go&&!$('#map').classList.contains('nogl')){$('#map').scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});setTimeout(()=>SL.go(id,c),RM?0:650)}
+  else SL.openStage(id,innerWidth/2,innerHeight/2,c)});
 
 /* ================= stage ================= */
 const stage=$('#stage'),track=$('#track');
@@ -494,11 +557,11 @@ function sparks(x,y,n=34){
 }
 function fillStage(id){
   const z=ZM[id];
-  $('#stNo').textContent=`Section ${z.no} · ${z.open}`;$('#stEn').textContent=z.en;$('#stTa').textContent=z.ta;
-  track.innerHTML=A[id].map((it,i)=>{const code=`SLJ-${z.no}-${String(i+1).padStart(2,'0')}`;return `<article class="card"><div class="ped"><div class="art">${sv(it[4]())}</div><i class="ring"></i></div>
-   <p class="code">${code}</p><h3>${it[0]}</h3><p class="ta">${it[1]}</p>
-   <dl><dt>Metal</dt><dd>${it[2]}</dd><dt>Weight</dt><dd>${it[3]}</dd></dl>
-   <a class="ask" target="_blank" rel="noopener" href="${wa(`Hello Sree Laxme Jewellery! I'm interested in ${it[0]} (${z.en}, design ${code}). Please share photos and today's price.`)}">Ask today's price</a></article>`}).join('');
+  $('#stNo').textContent=`Section ${z.no} · ${z.open}`;$('#stEn').textContent=z.en;
+  track.innerHTML=A[id].map((it,i)=>{const code=`SLJ-${z.no}-${String(i+1).padStart(2,'0')}`;return `<article class="card" data-cat="${it[5]}" data-name="${it[0]}"><div class="ped"><div class="art">${sv(it[4]())}</div><i class="ring"></i></div>
+   <p class="code">${it[5]} · ${code}</p><h3>${it[0]}</h3>
+   <dl><dt>Metal</dt><dd>${it[2]}</dd>${it[3]?`<dt>Weight</dt><dd>${it[3]}</dd>`:'<dt>Designs</dt><dd>Many more in store</dd>'}</dl>
+   <a class="ask" target="_blank" rel="noopener" href="${wa(`Hello Sree Laxme Jewellery! I'm interested in ${it[0]} (${it[5]}, design ${code}). Please share photos and today's price.`)}">Ask today's price</a></article>`}).join('');
   track.scrollLeft=0;
   $('#stNav').innerHTML=ZONES.map(o=>`<button data-n="${o.id}" class="${o.id===id?'on':''}"><b>${o.no}</b>${o.en}</button>`).join('');
 }
@@ -511,8 +574,9 @@ function flyIn(ox,oy){
       {transform:'none',opacity:1,filter:'none'}],{duration:RM?200:950,delay:RM?0:100+i*110,easing:'cubic-bezier(.2,.75,.2,1)',fill:'backwards'});
   });
 }
-SL.openStage=(id,ox,oy)=>{
+SL.openStage=(id,ox,oy,cat)=>{
   cur=id;orig=[ox,oy];lastFocus=document.activeElement;fillStage(id);
+  if(cat){const c=[...track.children].find(x=>x.dataset.cat===cat||x.dataset.name===cat);if(c){track.scrollLeft=c.offsetLeft-track.clientWidth/2+c.clientWidth/2;c.classList.add('pick')}}
   stage.classList.add('show');document.documentElement.style.overflow='hidden';
   flyIn(ox,oy);sparks(ox,oy);
   setTimeout(()=>$('#stX').focus({preventScroll:true}),RM?0:400);
