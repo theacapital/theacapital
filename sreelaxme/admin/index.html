@@ -121,6 +121,7 @@ h2{font-family:var(--serif);font-size:30px;margin:26px 0 4px}
       <button class="tab on" data-t="rates">💰 Today's rate</button>
       <button class="tab" data-t="items">💍 Jewellery</button>
       <button class="tab" data-t="text">📝 Website text</button>
+      <button class="tab" data-t="pass">🔑 Password</button>
     </nav>
   </header>
 
@@ -158,6 +159,20 @@ h2{font-family:var(--serif);font-size:30px;margin:26px 0 4px}
       <h2 class="gtext">Website text</h2>
       <p class="sub">Edit any paragraph and tap <b>Save</b>. Put a word between <b>**two stars**</b> to make it bold. <b>Reset</b> brings back the original text.</p>
       <div class="ct" id="ct"></div>
+    </section>
+
+    <!-- PASSWORD -->
+    <section id="t-pass" class="hidden">
+      <h2 class="gtext">Change password</h2>
+      <p class="sub">Type your current password, then the new one twice. Use at least 8 characters. Next time, sign in with the new password.</p>
+      <form id="pwForm" class="panel" style="padding:20px;max-width:440px" autocomplete="on">
+        <input type="text" name="username" autocomplete="username" class="hidden" id="pwUser">
+        <label for="pw0">Current password</label><input type="password" id="pw0" autocomplete="current-password" required>
+        <label for="pw1" style="margin-top:12px">New password</label><input type="password" id="pw1" autocomplete="new-password" minlength="8" required>
+        <label for="pw2" style="margin-top:12px">New password again</label><input type="password" id="pw2" autocomplete="new-password" minlength="8" required>
+        <label style="display:flex;gap:8px;align-items:center;margin-top:12px;font-weight:400"><input type="checkbox" id="pwShow" style="width:auto"> Show passwords</label>
+        <button class="btn gold" id="pwBtn" style="margin-top:16px">Change password</button>
+      </form>
     </section>
   </main>
 </div>
@@ -200,7 +215,7 @@ $('#out').onclick=async()=>{await sb.auth.signOut();location.reload()};
 
 /* ---------- tabs ---------- */
 const loaded={};
-$$('.tab').forEach(b=>b.onclick=()=>{$$('.tab').forEach(x=>x.classList.toggle('on',x===b));const t=b.dataset.t;['rates','items','text'].forEach(k=>$('#t-'+k).classList.toggle('hidden',k!==t));
+$$('.tab').forEach(b=>b.onclick=()=>{$$('.tab').forEach(x=>x.classList.toggle('on',x===b));const t=b.dataset.t;['rates','items','text','pass'].forEach(k=>$('#t-'+k).classList.toggle('hidden',k!==t));
   if(t==='items'&&!loaded.items){loaded.items=1;loadItems()}if(t==='text'&&!loaded.text){loaded.text=1;loadText()}});
 
 /* ---------- rates ---------- */
@@ -302,6 +317,20 @@ $('#ct').addEventListener('input',e=>{if(e.target.tagName==='TEXTAREA')fit(e.tar
 const fit=t=>{t.style.height='auto';t.style.height=(t.scrollHeight+2)+'px'};
 
 boot();
+
+// change password
+$('#pwShow').onchange=e=>['#pw0','#pw1','#pw2'].forEach(i=>$(i).type=e.target.checked?'text':'password');
+$('#pwForm').onsubmit=async e=>{e.preventDefault();const p0=$('#pw0').value,p1=$('#pw1').value,p2=$('#pw2').value;
+  if(p1.length<8)return toast('New password must be at least 8 characters.',true);
+  if(p1!==p2)return toast('The two new passwords do not match.',true);
+  if(p1===p0)return toast('The new password is the same as the current one.',true);
+  const b=$('#pwBtn');b.disabled=true;
+  try{const {data:{user}}=await sb.auth.getUser();if(!user)throw new Error('Please sign in again');
+    const chk=await sb.auth.signInWithPassword({email:user.email,password:p0});
+    if(chk.error){b.disabled=false;return toast('Current password is wrong.',true)}
+    const {error}=await sb.auth.updateUser({password:p1});if(error)throw error;
+    $('#pwForm').reset();toast('✓ Password changed. Use the new one next time you sign in.');
+  }catch(err){fail(err)}finally{b.disabled=false}};
 })();
 </script>
 </body>
