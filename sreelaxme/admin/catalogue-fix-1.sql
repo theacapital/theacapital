@@ -1,0 +1,21 @@
+-- Sree Laxme: catalogue clean-up (renames, moves, made to order)
+update public.sl_items set name='Lotus Disc Nose Pin' where zone='earrings' and name='Lakshmi Coin Nose Pin';
+update public.sl_items set name='Shatkona Pendant' where zone='rings' and name='Two-Tone Geometric Pendant';
+update public.sl_items set name='Diamond Tiara', weight='Made to order' where zone='diamond' and name='Diamond Tiara';
+update public.sl_items set name='Jhumka Kaleere', weight='Made to order' where zone='bridal' and name='Jhumka Kaleere';
+update public.sl_items set name='Pearl Jhumka Kaleere', category='Bridal Jewellery', weight='Made to order', zone='bridal', position=(select coalesce(max(position),0)+1 from public.sl_items where zone='bridal') where zone='earrings' and name='Pearl Cluster Jhumkas';
+update public.sl_items set name='Filigree Haath Phool', weight='Made to order' where zone='bridal' and name='Filigree Haath Phool';
+update public.sl_items set name='Lotus Pearl Haath Phool', weight='Made to order' where zone='bridal' and name='Lotus Pearl Haath Phool';
+update public.sl_items set name='Bridal Nath with Chain', weight='Made to order' where zone='earrings' and name='Bridal Nath with Chain';
+update public.sl_items set name='Ruby Pearl Nath', weight='Made to order' where zone='earrings' and name='Ruby Pearl Nath';
+update public.sl_items set name='Lotus Nath with Chain', weight='Made to order' where zone='earrings' and name='Lotus Nath with Chain';
+update public.sl_items set name='Lotus Nethi Chutti' where zone='bridal' and name='Lotus Maang Tikka';
+update public.sl_items set name='Filigree Tassel Necklace' where zone='bridal' and name='Filigree Tassel Collar';
+update public.sl_items set name='Crescent & Star Pendant' where zone='rings' and name='Crescent Star Pendant';
+update public.sl_items set name='Solitaire Ring' where zone='diamond' and name='Solitaire Ring';
+update public.sl_items set name='Solitaire Diamond Studs' where zone='diamond' and name='Diamond Studs';
+update public.sl_items set name='Cushion Halo Ring' where zone='diamond' and name='Cushion Halo Ring';
+update public.sl_items set name='Emerald-cut Halo Ring' where zone='diamond' and name='Emerald-cut Halo Ring';
+update public.sl_items set name='Pear Diamond Necklace' where zone='diamond' and name='Diamond Necklace';
+update public.sl_items set name='Floral Pearl Necklace & Nethi Chutti' where zone='bridal' and name='Floral Pearl Necklace & Tikka';
+update public.sl_items set name='Emerald Necklace & Nethi Chutti' where zone='bridal' and name='Emerald Necklace & Tikka';
