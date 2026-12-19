@@ -458,13 +458,36 @@ counter('kids', -4.75, 1.3, 1.6, 0.62, 0.92, Math.PI / 2, ['baby-bangles', 'kids
 const tags = {};
 SL.ZONES.forEach(zd => {
   const b = document.createElement('button'); b.className = 'tag'; b.dataset.z = zd.id;
-  b.innerHTML = `<b>${zd.no}</b><span>${zd.en}</span>`;
+  b.innerHTML = `<b></b><span>${zd.sh || zd.en}</span>`; b.title = zd.en; b.setAttribute('aria-label', zd.en);
   b.addEventListener('click', () => go(zd.id));
   b.addEventListener('mouseenter', () => hover(zd.id)); b.addEventListener('mouseleave', () => hover(null));
   labelsEl.appendChild(b); tags[zd.id] = b;
 });
 const gate = document.createElement('div'); gate.className = 'tag gate'; gate.innerHTML = '<b>IN</b><span>Entrance</span>'; labelsEl.appendChild(gate);
 const gateP = new THREE.Vector3(0, 2.7, D / 2);
+
+/* keep labels from overlapping: lower labels stay, upper ones lift with a longer leader line */
+function declutter() {
+  const els = [gate, ...Object.values(tags)].filter(e => e.style.display !== 'none' && !e.classList.contains('dim'));
+  const L = els.map(e => { if (!e._w) { e._w = e.offsetWidth; e._h = e.offsetHeight; } return { e, x: parseFloat(e.style.left), y: parseFloat(e.style.top), w: e._w + 6, h: e._h + 4, lift: 0 }; });
+  const W = labelsEl.clientWidth;
+  L.forEach(a => { const x = Math.min(W - a.w / 2 - 2, Math.max(a.w / 2 + 2, a.x)); a.dx = x - a.x; a.x = x; a.e.style.left = x.toFixed(1) + 'px'; a.e.style.setProperty('--dx', (-a.dx).toFixed(0) + 'px'); });
+  L.sort((a, b) => (a.e === gate ? -1 : b.e === gate ? 1 : b.y - a.y));
+  const done = [];
+  L.forEach(a => {
+    for (let k = 0; k < 12; k++) {
+      const top = a.y - a.lift - a.h, hit = done.find(b => Math.abs(a.x - b.x) < (a.w + b.w) / 2 && top < b.y - b.lift && top + a.h > b.y - b.lift - b.h);
+      if (!hit) break;
+      a.lift = a.y - (hit.y - hit.lift - hit.h);
+    }
+    const hide = a.lift > 120;
+    a.e.style.visibility = hide ? 'hidden' : '';
+    a.e.style.top = (a.y - a.lift).toFixed(1) + 'px'; a.e.style.setProperty('--lift', a.lift.toFixed(0) + 'px');
+    if (!hide) done.push(a);
+  });
+}
+addEventListener('resize', () => [gate, ...Object.values(tags)].forEach(e => { e._w = 0; }));
+document.fonts && document.fonts.ready.then(() => [gate, ...Object.values(tags)].forEach(e => { e._w = 0; }));
 
 /* ---------------- interaction ---------------- */
 const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
@@ -583,6 +606,7 @@ function frame() {
   const place = (el, v) => { const p = v.clone().project(camera); const ok = p.z < 1 && Math.abs(p.x) < 1.05 && Math.abs(p.y) < 1.05; el.style.display = ok ? '' : 'none'; if (ok) { el.style.left = ((p.x + 1) / 2 * r.width).toFixed(1) + 'px'; el.style.top = ((1 - p.y) / 2 * r.height).toFixed(1) + 'px'; } };
   Object.values(zones).forEach(z => place(tags[z.id], z.anchor()));
   place(gate, gateP);
+  declutter();
   if (first) { first = false; document.getElementById('load').classList.add('gone'); if (!RM) fly(VIEWS.orbit().pos, VIEWS.orbit().tgt, 2.2).then(() => { controls.enabled = true; }); else camera.position.copy(defaultPos()); }
 }
 controls.enabled = false;

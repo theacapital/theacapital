@@ -209,12 +209,14 @@ html{scroll-padding-top:calc(var(--tbh) + 12px)}
 .tag{position:absolute;transform:translate(-50%,-100%);display:flex;align-items:center;gap:6px;white-space:nowrap;pointer-events:auto;
   padding:4px 10px 4px 4px;border-radius:999px;font-size:12px;font-weight:500;line-height:1.1;text-align:left;color:var(--ivory);
   background:rgba(6,36,26,.78);border:1px solid var(--line);backdrop-filter:blur(6px);box-shadow:0 6px 18px rgba(0,0,0,.35);transition:opacity .4s,border-color .25s,box-shadow .25s}
-.tag::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:14px;background:linear-gradient(var(--gold),transparent)}
-.tag b{font-family:var(--mono);font-weight:600;font-size:10.5px;color:var(--v0);background:linear-gradient(135deg,var(--gold2),var(--gold));border-radius:999px;padding:3px 6px}
+.tag::after{content:"";position:absolute;left:calc(50% + var(--dx,0px));top:100%;width:1px;height:calc(14px + var(--lift,0px));background:linear-gradient(var(--gold),transparent)}
+.tag b{width:7px;height:7px;flex:none;border-radius:50%;background:linear-gradient(135deg,var(--gold2),var(--gold));box-shadow:0 0 8px rgba(227,189,98,.7)}
+.tag{padding:5px 11px 5px 9px}
 .tag:hover,.tag.hot{border-color:var(--gold2);box-shadow:0 0 0 3px rgba(227,189,98,.2),0 0 22px rgba(227,189,98,.35)}
 .tag.dim,.map.focus .tag.gate{opacity:0;pointer-events:none}
 .tag.gate{border-color:rgba(95,224,180,.5);pointer-events:none}
-.tag.gate b{background:var(--holo)}
+.tag.gate b{background:var(--holo);width:auto;height:auto;font-family:var(--mono);font-size:10px;font-weight:600;color:var(--v0);padding:2px 6px;box-shadow:none}
+.tag.gate{padding:4px 10px 4px 4px}
 .ctrl{position:absolute;left:12px;bottom:12px;display:flex;gap:6px;flex-wrap:wrap;transition:opacity .4s}
 .ctrl button{font-family:var(--mono);font-size:11px;letter-spacing:.06em;padding:8px 11px;border-radius:999px;color:var(--ivory);background:rgba(6,36,26,.8);border:1px solid var(--line);backdrop-filter:blur(6px)}
 .ctrl button.on{background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--v0);border-color:var(--gold)}
@@ -343,10 +345,9 @@ footer a{color:var(--gold)}
 @media (max-width:900px){.tl{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.tl{grid-template-columns:1fr}}
 @media (max-width:760px){
-  .tag{padding:3px;font-size:0;gap:0}
-  .tag span{display:none}
-  .tag b{font-size:10px;padding:3px 5px}
-  .tag.gate span{display:block;font-size:10px;padding:0 6px 0 4px}
+  .tag{padding:3px 8px 3px 6px;font-size:10.5px;gap:5px}
+  .tag b{width:5px;height:5px}
+  .tag.gate{padding:3px 8px 3px 3px}.tag.gate b{font-size:9px;padding:2px 5px}
   .map{height:68svh;min-height:420px}
   .ctrl{left:8px;right:8px;bottom:8px;justify-content:center}
   .hint{right:auto;left:50%;bottom:auto;top:10px;transform:translateX(-50%);font-size:10px;letter-spacing:.06em}
@@ -967,18 +968,18 @@ const A={
 const slug=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 /* ================= sections ================= */
 const ZONES=[
- {id:'bridal',no:'01',en:'Bridal Jewellery',ta:'',open:'Gold · back wall, centre'},
- {id:'necklace',no:'02',en:'Necklaces',ta:'',open:'Gold · back wall, necklace boards'},
- {id:'haram',no:'03',en:'Haram',ta:'',open:'Gold · back wall, right'},
- {id:'earrings',no:'04',en:'Earrings & Nose Pins',ta:'',open:'Gold · left wall, earring boards'},
- {id:'bangles',no:'05',en:'Bangles & Kada',ta:'',open:'Gold · left wall cabinet'},
- {id:'silverart',no:'06',en:'Silver Articles',ta:'',open:'Silver · right wall, beside the stairs'},
- {id:'rings',no:'07',en:'Rings, Bracelets & Pendants',ta:'',open:'Gold · curved centre counter'},
- {id:'chains',no:'08',en:'Chains, Thali & Anklets',ta:'',open:'Gold · curved centre counter'},
- {id:'diamond',no:'09',en:'Diamond Lounge',ta:'',open:'Diamond · glass podium near the entrance'},
- {id:'silver',no:'10',en:'Silver Jewellery',ta:'',open:'Silver · curved centre counter'},
- {id:'vault',no:'11',en:'Gold Coins · 22 carat',ta:'',open:'Gold · coin vault beside the cashier'},
- {id:'kids',no:'12',en:'Baby Jewellery',ta:'',open:'Gold · left wall counter'}
+ {id:'bridal',sh:'Bridal',no:'01',en:'Bridal Jewellery',ta:'',open:'Gold · back wall, centre'},
+ {id:'necklace',sh:'Necklaces',no:'02',en:'Necklaces',ta:'',open:'Gold · back wall, necklace boards'},
+ {id:'haram',sh:'Haram',no:'03',en:'Haram',ta:'',open:'Gold · back wall, right'},
+ {id:'earrings',sh:'Earrings',no:'04',en:'Earrings & Nose Pins',ta:'',open:'Gold · left wall, earring boards'},
+ {id:'bangles',sh:'Bangles & Kada',no:'05',en:'Bangles & Kada',ta:'',open:'Gold · left wall cabinet'},
+ {id:'silverart',sh:'Silver Articles',no:'06',en:'Silver Articles',ta:'',open:'Silver · right wall, beside the stairs'},
+ {id:'rings',sh:'Rings',no:'07',en:'Rings, Bracelets & Pendants',ta:'',open:'Gold · curved centre counter'},
+ {id:'chains',sh:'Chains & Anklets',no:'08',en:'Chains, Thali & Anklets',ta:'',open:'Gold · curved centre counter'},
+ {id:'diamond',sh:'Diamond',no:'09',en:'Diamond Lounge',ta:'',open:'Diamond · glass podium near the entrance'},
+ {id:'silver',sh:'Silver',no:'10',en:'Silver Jewellery',ta:'',open:'Silver · curved centre counter'},
+ {id:'vault',sh:'Gold Coins',no:'11',en:'Gold Coins · 22 carat',ta:'',open:'Gold · coin vault beside the cashier'},
+ {id:'kids',sh:'Baby Jewellery',no:'12',en:'Baby Jewellery',ta:'',open:'Gold · left wall counter'}
 ];
 const DEPTS=[
  ['Gold','',[['Necklaces',''],['Haram',''],['Chains',''],['Earrings',''],['Bangles & Kada',''],['Rings',''],['Bracelets',''],['Pendants',''],['Thali & Mangalsutra',''],['Anklets',''],['Nose Pins',''],['Bridal Jewellery',''],['Baby Jewellery','']]],
@@ -1016,14 +1017,14 @@ function sparks(x,y,n=34){
 }
 function fillStage(id){
   const z=ZM[id];
-  $('#stNo').textContent=`Section ${z.no} · ${z.open}`;$('#stEn').textContent=z.en;
+  $('#stNo').textContent=z.open;$('#stEn').textContent=z.en;
   track.innerHTML=A[id].map((it,i)=>{const code=`SLJ-${z.no}-${String(i+1).padStart(2,'0')}`;return `<article class="card" data-cat="${esc(it[5])}" data-name="${esc(it[0])}"><div class="ped"><div class="art${it[6]&&(/^https?:/.test(it[6])||it[6].includes('/p/'))?' photo':''}"><img src="${esc(it[6]||'img/'+slug(it[0])+'.webp')}" alt="${esc(it[0])}" loading="lazy" decoding="async"></div><i class="ring"></i></div>
    <p class="code">${esc(it[5])} · ${code}</p><h3>${esc(it[0])}</h3>
    <dl><dt>Metal</dt><dd>${esc(it[2])}</dd>${it[3]?`<dt>Weight</dt><dd>${esc(it[3])}</dd>`:'<dt>Designs</dt><dd>Many more in store</dd>'}</dl>
    <a class="ask" target="_blank" rel="noopener" href="${wa(`Hello Sree Laxme Jewellery! I'm interested in ${it[0]} (${it[5]}, design ${code}). Please share photos and today's price.`)}">Ask today's price</a></article>`}).join('');
   if(!A[id].length)track.innerHTML='<p class="empty">New designs arriving soon. Ask us on WhatsApp for the latest pieces.</p>';
   track.scrollLeft=0;
-  $('#stNav').innerHTML=ZONES.map(o=>`<button data-n="${o.id}" class="${o.id===id?'on':''}"><b>${o.no}</b>${o.en}</button>`).join('');
+  $('#stNav').innerHTML=ZONES.map(o=>`<button data-n="${o.id}" class="${o.id===id?'on':''}">${o.en}</button>`).join('');
 }
 function flyIn(ox,oy){
   [...track.children].forEach((c,i)=>{
@@ -1064,7 +1065,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)closeStage()});
 })();
 </script>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
-<script type="module" src="./shop3d.js"></script>
+<script type="module" src="./shop3d.js?v=6"></script>
 <script>setTimeout(()=>{const m=document.getElementById('map');if(!m.classList.contains('ready'))m.classList.add('nogl')},12000)</script>
 </body>
 </html>
