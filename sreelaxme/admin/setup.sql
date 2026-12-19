@@ -72,6 +72,13 @@ create policy "admin delete sl images" on storage.objects for delete to authenti
   using (bucket_id = 'sl-images' and public.sl_is_admin());
 
 -- starting jewellery list (the 66 pieces on the site today)
+-- table privileges (new Supabase projects don't grant these automatically; RLS policies above still decide who can do what)
+grant usage on schema public to anon, authenticated;
+grant select on public.sl_items, public.sl_rates, public.sl_content to anon, authenticated;
+grant insert, update, delete on public.sl_items, public.sl_rates, public.sl_content to authenticated;
+grant select on public.sl_admins to authenticated;
+grant usage, select on all sequences in schema public to authenticated;
+
 insert into public.sl_items (zone,position,name,category,metal,weight,image_url,seed_slug) values
 ('bridal',0,'Filigree Panel Bridal Necklace','Bridal Jewellery','22K · 916 gold','','img/p/filigree-panel-bridal-necklace.webp','bridal-temple-set'),
 ('bridal',1,'Lakshmi Kasu Malai','Bridal Jewellery','22K · 916 gold','','img/p/lakshmi-kasu-malai.webp','lakshmi-kasu-malai'),
