@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sree Laxme Jewellery · Dharapuram</title>
+<meta name="description" content="Step inside Sree Laxme Jewellery, Dharapuram. Gold, diamond and silver jewellery since 2008. Tap any section of our showroom map to see the collection.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#07060a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Tamil:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07060a;--bg2:#100c12;--gold:#f2c75c;--gold2:#ffe3a1;--goldd:#a8782a;
+  --line:rgba(242,199,92,.55);--soft:rgba(242,199,92,.14);--txt:#f5ecdc;--mut:#b7a98f;
+  --holo:#8ff3ff;--ruby:#e0284f;--wa:#25D366;
+  --serif:'Cormorant Garamond',Georgia,serif;--sans:'Space Grotesk',system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;--ta:'Noto Sans Tamil',sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html,body{overflow-x:clip}
+body{font-family:var(--sans);color:var(--txt);background:
+  radial-gradient(70% 50% at 50% 0%,rgba(242,199,92,.13),transparent 70%),
+  radial-gradient(40% 40% at 90% 60%,rgba(143,243,255,.05),transparent 70%),var(--bg);
+  -webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+.ta{font-family:var(--ta)}
+.mono{font-family:var(--mono)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+
+/* ---------- hero ---------- */
+.hero{text-align:center;padding:34px 16px 6px;position:relative}
+.logo{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;
+  border:1px solid var(--line);box-shadow:0 0 30px rgba(242,199,92,.25),inset 0 0 20px rgba(242,199,92,.15);
+  font-family:var(--serif);font-size:30px;font-weight:700;color:var(--gold2);margin-bottom:12px}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(38px,7vw,72px);line-height:1;letter-spacing:.02em;
+  background:linear-gradient(180deg,#fff4d1,#f2c75c 55%,#b8812a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{font-family:var(--mono);font-size:12px;letter-spacing:.28em;color:var(--gold);margin-top:10px;text-transform:uppercase}
+.hero .tname{font-size:15px;color:var(--mut);margin-top:6px}
+.hero .lead{max-width:560px;margin:16px auto 0;color:var(--mut);font-size:15px;line-height:1.55}
+.hero .lead b{color:var(--gold2);font-weight:500}
+
+/* ---------- map ---------- */
+.mapbox{position:relative;max-width:1180px;margin:10px auto 0;padding:0 8px}
+.hud{display:flex;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;
+  color:var(--gold);opacity:.85;padding:0 8px 6px;text-transform:uppercase}
+.hud .live::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#4dff9a;
+  box-shadow:0 0 8px #4dff9a;margin-right:7px;animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+.map{position:relative;width:100%;overflow:hidden;border-radius:20px;
+  border:1px solid rgba(242,199,92,.22);
+  background:radial-gradient(60% 60% at 50% 45%,rgba(242,199,92,.08),transparent 70%),linear-gradient(#0c0a10,#060509);
+  box-shadow:0 30px 80px rgba(0,0,0,.6),inset 0 0 60px rgba(242,199,92,.05)}
+.map::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(transparent 0,rgba(143,243,255,.07) 50%,transparent 100%);height:22%;
+  animation:scan 6s linear infinite;mix-blend-mode:screen}
+@keyframes scan{from{transform:translateY(-30%)}to{transform:translateY(560%)}}
+.cam{position:relative;transform-origin:0 0;transition:transform .95s cubic-bezier(.65,0,.2,1)}
+.cam svg{display:block;width:100%;height:auto}
+.zone{cursor:pointer;transition:opacity .5s,filter .3s;outline:none}
+.zone:focus-visible .edge{stroke:#fff}
+.zone .edge{fill:none;stroke:var(--line);stroke-width:1.1;stroke-linejoin:round}
+.zone .ft{fill:url(#fTop)}
+.zone .fy{fill:url(#fY)}
+.zone .fx{fill:url(#fX)}
+.zone .mo{fill:none;stroke:#ffd77a;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;filter:url(#glow);opacity:.85;transition:opacity .4s}
+.zone.silver .mo,.zone.silver .edge{stroke:#dfe9f5}
+.zone.diamond .mo{stroke:#c9f6ff}
+.zone:hover .edge,.zone:focus .edge,.zone.hot .edge{stroke:var(--gold2);stroke-width:1.8;filter:url(#glow)}
+.zone:hover .mo,.zone.hot .mo{opacity:1}
+.zone:hover .ft,.zone.hot .ft{fill:url(#fTopHot)}
+.lid,.dw,.door,.beam{transition:transform .7s cubic-bezier(.3,.7,.2,1),opacity .6s;transform-box:fill-box}
+.beam{opacity:0;transform:scaleY(0);transform-origin:50% 100%;fill:url(#beam);pointer-events:none}
+.zone.open .lid{transform:translateY(-16px)}
+.zone.open .beam{opacity:1;transform:scaleY(1)}
+.zone.open .dw.m{transform:translate(var(--dx),var(--dy))}
+.door{transform-origin:50% 50%}
+.zone.open .door{transform:rotate(220deg) scale(.15);opacity:0}
+.zone.open .mo{opacity:1}
+.cam.focus .zone:not(.open){opacity:.25}
+.cam.focus .tag{opacity:0;pointer-events:none}
+
+.tag{position:absolute;transform:translate(-50%,-100%);display:flex;align-items:center;gap:6px;white-space:nowrap;
+  padding:4px 9px 4px 4px;border-radius:999px;font-size:11.5px;line-height:1.1;text-align:left;
+  background:rgba(12,10,14,.82);border:1px solid rgba(242,199,92,.45);backdrop-filter:blur(6px);
+  box-shadow:0 0 14px rgba(242,199,92,.18);transition:opacity .4s,transform .25s,border-color .25s}
+.tag b{font-family:var(--mono);font-weight:500;font-size:10.5px;color:#0b0907;background:var(--gold);
+  border-radius:999px;padding:3px 6px}
+.tag small{display:block;font-family:var(--ta);font-size:10px;color:var(--mut);margin-top:2px}
+.tag:hover,.tag.hot{border-color:var(--gold2);transform:translate(-50%,-112%);box-shadow:0 0 22px rgba(242,199,92,.4)}
+.tag.gate{border-color:rgba(77,255,154,.5);transform:translate(-50%,0)}
+.tag.gate b{background:#4dff9a}
+.hint{position:absolute;left:50%;top:12px;transform:translateX(-50%);font-family:var(--mono);font-size:11px;
+  letter-spacing:.12em;color:var(--gold2);background:rgba(10,8,12,.75);border:1px solid var(--soft);
+  padding:7px 12px;border-radius:999px;pointer-events:none;transition:opacity .5s;white-space:nowrap}
+.hint i{display:inline-block;animation:tap 1.4s infinite;font-style:normal}
+@keyframes tap{50%{transform:translateY(-3px)}}
+
+/* ---------- directory ---------- */
+.dir{max-width:1180px;margin:26px auto 0;padding:0 16px}
+.dir h2,.sec h2{font-family:var(--serif);font-weight:600;font-size:clamp(28px,4vw,40px);color:var(--gold2)}
+.kick{font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--gold);text-transform:uppercase;margin-bottom:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:14px}
+.dz{display:flex;gap:10px;align-items:center;text-align:left;padding:12px;border-radius:14px;
+  background:linear-gradient(135deg,rgba(242,199,92,.07),rgba(255,255,255,.02));border:1px solid rgba(242,199,92,.18);
+  transition:border-color .25s,transform .25s,background .25s}
+.dz:hover,.dz:focus-visible{border-color:var(--gold);transform:translateY(-2px);background:linear-gradient(135deg,rgba(242,199,92,.14),rgba(255,255,255,.03))}
+.dz b{font-family:var(--mono);font-size:12px;color:var(--gold);border:1px solid var(--line);border-radius:8px;padding:6px 7px}
+.dz span{font-size:14.5px;font-weight:500}
+.dz small{display:block;font-family:var(--ta);font-size:12px;color:var(--mut);font-weight:400;margin-top:2px}
+.dz em{display:block;font-style:normal;font-size:11.5px;color:var(--mut);margin-top:2px}
+
+/* ---------- stage ---------- */
+.stage{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;opacity:0;pointer-events:none;
+  transition:opacity .4s;background:
+   radial-gradient(60% 45% at 50% 55%,rgba(242,199,92,.16),transparent 70%),
+   repeating-linear-gradient(0deg,rgba(242,199,92,.05) 0 1px,transparent 1px 38px),
+   repeating-linear-gradient(90deg,rgba(242,199,92,.05) 0 1px,transparent 1px 38px),
+   rgba(6,5,8,.94);backdrop-filter:blur(8px)}
+.stage.show{opacity:1;pointer-events:auto}
+.st-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:18px 18px 4px;max-width:1180px;width:100%;margin:0 auto}
+.st-head h2{font-family:var(--serif);font-weight:600;font-size:clamp(28px,5vw,46px);color:var(--gold2);line-height:1.05}
+.st-head .ta{color:var(--mut);font-size:14px;margin-top:4px}
+.st-x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);font-size:18px;color:var(--gold2);flex:none;
+  background:rgba(12,10,14,.8)}
+.st-x:hover{background:var(--gold);color:#120c05}
+.track{flex:1;display:flex;gap:18px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;align-items:center;
+  padding:10px max(18px,calc(50% - 560px));justify-content:safe center;scrollbar-width:thin;scrollbar-color:var(--goldd) transparent}
+.card{flex:none;width:250px;scroll-snap-align:center;border-radius:20px;padding:14px 14px 16px;position:relative;
+  background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.015));border:1px solid rgba(242,199,92,.3);
+  box-shadow:0 20px 50px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08);overflow:hidden}
+.card::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(143,243,255,.10) 48%,rgba(255,255,255,.18) 50%,transparent 62%);
+  transform:translateX(-100%);animation:sheen 4.5s ease-in-out infinite;pointer-events:none}
+.card:nth-child(2n)::before{animation-delay:1.4s}
+@keyframes sheen{0%,55%{transform:translateX(-100%)}85%,100%{transform:translateX(100%)}}
+.ped{position:relative;height:190px;display:grid;place-items:center}
+.ped::after{content:"";position:absolute;bottom:4px;left:18%;right:18%;height:22px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(242,199,92,.55),rgba(242,199,92,.08) 70%,transparent);filter:blur(1px)}
+.ped .ring{position:absolute;bottom:6px;left:14%;right:14%;height:26px;border-radius:50%;border:1px solid rgba(143,243,255,.35);
+  animation:pulse 2.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.12);opacity:.35}}
+.art{width:176px;height:176px;position:relative;z-index:1;animation:float 4s ease-in-out infinite;filter:drop-shadow(0 10px 14px rgba(0,0,0,.6)) drop-shadow(0 0 10px rgba(242,199,92,.25))}
+.card:nth-child(3n+1) .art{animation-delay:-1.3s}.card:nth-child(3n+2) .art{animation-delay:-2.6s}
+@keyframes float{50%{transform:translateY(-7px)}}
+.art svg{width:100%;height:100%}
+.code{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--holo);opacity:.8;margin-top:6px}
+.card h3{font-family:var(--serif);font-weight:600;font-size:24px;line-height:1.1;color:var(--gold2);margin-top:3px}
+.card .ta{font-size:13px;color:var(--mut);margin-top:3px}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:12.5px;margin-top:10px;padding-top:10px;border-top:1px dashed rgba(242,199,92,.25)}
+.card dt{color:var(--mut);font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding-top:2px}
+.card dd{margin:0}
+.ask{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;padding:10px;border-radius:12px;
+  background:var(--wa);color:#05210f;font-weight:600;font-size:14px;text-decoration:none}
+.ask:hover{filter:brightness(1.08)}
+.st-nav{display:flex;gap:8px;overflow-x:auto;padding:8px 18px;max-width:1180px;width:100%;margin:0 auto;scrollbar-width:none}
+.st-nav button{flex:none;font-size:12px;padding:7px 11px;border-radius:999px;border:1px solid rgba(242,199,92,.25);color:var(--mut)}
+.st-nav button b{font-family:var(--mono);font-weight:500;color:var(--gold);margin-right:5px}
+.st-nav button.on{border-color:var(--gold);color:var(--gold2);background:rgba(242,199,92,.1)}
+.st-note{text-align:center;font-size:11.5px;color:var(--mut);padding:0 16px calc(14px + env(safe-area-inset-bottom))}
+.spark{position:fixed;width:10px;height:10px;z-index:70;pointer-events:none;
+  background:radial-gradient(circle,#fff,#ffe08a 40%,transparent 70%);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+
+/* ---------- sections ---------- */
+.sec{max-width:1180px;margin:64px auto 0;padding:0 16px}
+.two{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:start}
+.sec p{color:var(--mut);line-height:1.65;font-size:15.5px;margin-top:12px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{border:1px solid rgba(242,199,92,.22);border-radius:16px;padding:16px;background:rgba(255,255,255,.02)}
+.stat b{display:block;font-family:var(--serif);font-size:38px;color:var(--gold2);line-height:1}
+.stat span{font-size:13px;color:var(--mut)}
+.people{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:18px}
+.person{border:1px solid rgba(242,199,92,.22);border-radius:18px;padding:20px;background:linear-gradient(160deg,rgba(242,199,92,.06),transparent)}
+.person .av{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-size:22px;
+  color:#120c05;background:linear-gradient(135deg,#ffe3a1,#c48b2c);margin-bottom:12px}
+.person h3{font-family:var(--serif);font-size:26px;color:var(--gold2);font-weight:600}
+.person p{margin-top:4px;font-size:14px}
+.visit{border:1px solid rgba(242,199,92,.25);border-radius:22px;padding:22px;background:linear-gradient(160deg,rgba(242,199,92,.07),rgba(255,255,255,.01))}
+.visit dl{display:grid;grid-template-columns:110px 1fr;gap:12px;margin-top:14px;font-size:15px}
+.visit dt{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--gold);text-transform:uppercase;padding-top:3px}
+.visit dd{margin:0;line-height:1.5}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 16px;border-radius:12px;text-decoration:none;font-weight:600;font-size:14.5px;
+  border:1px solid var(--line);color:var(--gold2)}
+.btn.wa{background:var(--wa);border-color:var(--wa);color:#05210f}
+.btn.gold{background:linear-gradient(135deg,#ffe3a1,#d09a3b);border:0;color:#140d04}
+footer{margin-top:70px;border-top:1px solid rgba(242,199,92,.15);padding:24px 16px calc(90px + env(safe-area-inset-bottom));text-align:center;font-size:13px;color:var(--mut)}
+footer a{color:var(--gold)}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:50;width:56px;height:56px;border-radius:50%;
+  display:grid;place-items:center;background:var(--wa);box-shadow:0 10px 25px rgba(0,0,0,.45),0 0 0 6px rgba(37,211,102,.18)}
+.fab svg{width:28px;height:28px}
+
+@media (max-width:760px){
+  .tag{padding:3px;font-size:0;gap:0}
+  .tag span{display:none}
+  .tag b{font-size:10px;padding:3px 5px}
+  .tag.gate span{display:block;font-size:10px;padding:0 6px 0 4px}
+  .two{grid-template-columns:1fr}
+  .card{width:min(78vw,270px)}
+  .ped{height:170px}.art{width:160px;height:160px}
+  .hud .r{display:none}
+  .visit dl{grid-template-columns:1fr;gap:2px}
+  .visit dd{margin-bottom:10px}
+}
+@media (max-height:640px){.ped{height:140px}.art{width:132px;height:132px}.card h3{font-size:20px}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<!-- shared jewellery gradients -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <linearGradient id="aGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6cf"/><stop offset=".3" stop-color="#f2c94c"/><stop offset=".65" stop-color="#c78a22"/><stop offset="1" stop-color="#7d520f"/></linearGradient>
+  <linearGradient id="aGold2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a6"/><stop offset="1" stop-color="#a8721c"/></linearGradient>
+  <linearGradient id="aSilver" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#e3e7ec"/><stop offset=".7" stop-color="#a7afb8"/><stop offset="1" stop-color="#6c747e"/></linearGradient>
+  <radialGradient id="aRuby" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#ff9aac"/><stop offset=".45" stop-color="#d0123a"/><stop offset="1" stop-color="#5c0013"/></radialGradient>
+  <radialGradient id="aEm" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#a6f7cc"/><stop offset=".45" stop-color="#12a05c"/><stop offset="1" stop-color="#043d24"/></radialGradient>
+  <radialGradient id="aDia" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#e4f6ff"/><stop offset="1" stop-color="#8fbfe0"/></radialGradient>
+  <radialGradient id="aPearl" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#f6f0e4"/><stop offset="1" stop-color="#c7b99c"/></radialGradient>
+  <radialGradient id="aSap" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#a9c6ff"/><stop offset=".45" stop-color="#1d4fd0"/><stop offset="1" stop-color="#0a1f5c"/></radialGradient>
+  <radialGradient id="aFlame" cx=".5" cy=".7" r=".7"><stop offset="0" stop-color="#fff7c2"/><stop offset=".5" stop-color="#ffb02e"/><stop offset="1" stop-color="#e2461b"/></radialGradient>
+</defs></svg>
+
+<header class="hero">
+  <div class="logo" aria-hidden="true">SL</div>
+  <h1>Sree Laxme</h1>
+  <p class="sub">Jewellery · Dharapuram · Since 2008</p>
+  <p class="tname ta">ஸ்ரீ லக்ஷ்மி ஜுவல்லரி · தாராபுரம்</p>
+  <p class="lead">Step inside our showroom. <b>Tap any section on the map</b> and the collection comes out to meet you.</p>
+</header>
+
+<section class="mapbox" aria-label="Showroom map">
+  <div class="hud"><span class="live">Live showroom map</span><span class="r">12 zones · gold · diamond · silver</span></div>
+  <div class="map" id="map">
+    <div class="cam" id="cam"></div>
+    <div class="hint" id="hint"><i>☝</i> Tap a section to open it</div>
+  </div>
+</section>
+
+<section class="dir" aria-labelledby="dirh">
+  <p class="kick">Store directory</p>
+  <h2 id="dirh">Where everything is</h2>
+  <div class="grid" id="dir"></div>
+</section>
+
+<section class="sec two" id="about">
+  <div>
+    <p class="kick">The house</p>
+    <h2>A name Dharapuram trusts</h2>
+    <p>Sree Laxme Jewellery opened its doors in 2008, built on a family that has been in the jewellery trade for sixty years. Gold, diamond and silver, from a child's first chain to a full bridal set, chosen with the same care for every family that walks in.</p>
+    <p>Every piece is weighed in front of you and explained clearly: the metal, the purity and the weight. Ask us for today's rate any time on WhatsApp.</p>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>2008</b><span>Showroom founded</span></div>
+    <div class="stat"><b>60</b><span>Years of family craft</span></div>
+    <div class="stat"><b>12</b><span>Sections in the showroom</span></div>
+    <div class="stat"><b>3</b><span>Gold · Diamond · Silver</span></div>
+  </div>
+</section>
+
+<section class="sec" id="people">
+  <p class="kick">The partnership</p>
+  <h2>The people behind the counter</h2>
+  <div class="people">
+    <div class="person"><div class="av">DP</div><h3>D. Prabhakar</h3><p>Partner. President, Dharapuram Gold, Silver and Diamond Association.</p></div>
+    <div class="person"><div class="av">PK</div><h3>P. Kalpana</h3><p>Partner. Leads the showroom and the bridal collection.</p></div>
+  </div>
+</section>
+
+<section class="sec" id="visit">
+  <div class="visit">
+    <p class="kick">Visit us</p>
+    <h2>Come see it in person</h2>
+    <dl>
+      <dt>Address</dt><dd>104, Vasantha Road, M.S.P. Nagar,<br>Dharapuram, Tamil Nadu 638656</dd>
+      <dt>Phone</dt><dd><a href="tel:+919443031387">094430 31387</a> (call or WhatsApp)</dd>
+      <dt>Hours</dt><dd>Open every day from 10 AM</dd>
+      <dt>Instagram</dt><dd><a href="https://www.instagram.com/sree_laxme_jewellery/" target="_blank" rel="noopener">@sree_laxme_jewellery</a></dd>
+    </dl>
+    <div class="btns">
+      <a class="btn wa" id="rateBtn" target="_blank" rel="noopener">WhatsApp: today's rate</a>
+      <a class="btn gold" href="tel:+919443031387">Call the showroom</a>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Sree+Laxme+Jewellery+Vasantha+Road+Dharapuram" target="_blank" rel="noopener">Get directions</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © Sree Laxme Jewellery, Dharapuram · Jewellery shown on this page is illustrated; visit or message us for photos of real pieces.<br>
+  Website by <a href="https://theacapital.in/" target="_blank" rel="noopener">Thea Capital</a>
+</footer>
+
+<a class="fab" id="fab" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 32 32" fill="#fff"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.6L3 29l7-2.1c1.8 1 3.9 1.5 6 1.5 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm0 23c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.2 1.2-4-.3-.4a10.4 10.4 0 0 1-1.6-5.5C5.4 9.9 10.2 5.2 16 5.2s10.6 4.7 10.6 10.4S21.8 26 16 26zm5.8-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 2.8 1.1 3.4.9 4 .8.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.3.2-1.5l-.5-.3z"/></svg>
+</a>
+
+<div class="stage" id="stage" role="dialog" aria-modal="true" aria-labelledby="stEn">
+  <div class="st-head">
+    <div><p class="kick" id="stNo"></p><h2 id="stEn"></h2><p class="ta" id="stTa"></p></div>
+    <button class="st-x" id="stX" aria-label="Close">✕</button>
+  </div>
+  <div class="track" id="track"></div>
+  <nav class="st-nav" id="stNav" aria-label="Other sections"></nav>
+  <p class="st-note">Illustrated designs · Ask on WhatsApp for photos of real pieces, exact weight and today's rate</p>
+</div>
+
+<script>
+(()=>{
+'use strict';
+const WA='919443031387';
+const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=s=>document.querySelector(s);
+const wait=ms=>new Promise(r=>setTimeout(r,RM?0:ms));
+$('#fab').href=wa('Hello Sree Laxme Jewellery! I saw your website and have a question.');
+$('#rateBtn').href=wa("Hello Sree Laxme Jewellery! Please share today's gold and silver rate.");
+
+/* ================= jewellery illustrations (200×200) ================= */
+const G={gold:'url(#aGold)',gold2:'url(#aGold2)',silver:'url(#aSilver)',ruby:'url(#aRuby)',em:'url(#aEm)',dia:'url(#aDia)',pearl:'url(#aPearl)',sap:'url(#aSap)'};
+const r1=v=>Math.round(v*10)/10;
+const C=(x,y,r,fill,st='#6b450c',sw=.7)=>`<circle cx="${r1(x)}" cy="${r1(y)}" r="${r1(r)}" fill="${fill}" stroke="${st}" stroke-width="${sw}"/>`;
+const HL=(x,y,r)=>`<circle cx="${r1(x-r*.35)}" cy="${r1(y-r*.38)}" r="${r1(Math.max(r*.3,.6))}" fill="#fff" opacity=".85"/>`;
+const ball=(x,y,r,m=G.gold)=>C(x,y,r,m)+HL(x,y,r);
+const stone=(x,y,r,g,set=G.gold)=>C(x,y,r+1.4,set)+C(x,y,r,G[g],'#2a0a0a',.4)+HL(x,y,r);
+const cb=(P,t)=>{const u=1-t,a=u*u*u,b=3*u*u*t,c=3*u*t*t,d=t*t*t;return[a*P[0][0]+b*P[1][0]+c*P[2][0]+d*P[3][0],a*P[0][1]+b*P[1][1]+c*P[2][1]+d*P[3][1]]};
+const ca=(P,t)=>{const u=1-t;const dx=3*u*u*(P[1][0]-P[0][0])+6*u*t*(P[2][0]-P[1][0])+3*t*t*(P[3][0]-P[2][0]);const dy=3*u*u*(P[1][1]-P[0][1])+6*u*t*(P[2][1]-P[1][1])+3*t*t*(P[3][1]-P[2][1]);return Math.atan2(dy,dx)*180/Math.PI};
+const UC=(bottom,half=24,top=46,spread=44)=>{const b=(bottom-.25*top)/.75;return[[100-half,top],[100-half-spread,b],[100+half+spread,b],[100+half,top]]};
+const dP=P=>`M${P[0]}C${P[1]} ${P[2]} ${P[3]}`;
+const along=(P,n,t0=.06,t1=.94)=>Array.from({length:n},(_,i)=>{const t=t0+(t1-t0)*i/(n-1);const[x,y]=cb(P,t);return{x,y,a:ca(P,t),i}});
+const chain=(P,w=2,m=G.gold)=>`<path d="${dP(P)}" fill="none" stroke="${m}" stroke-width="${w}" stroke-linecap="round"/>`;
+const tear=(x,y,s,g,set=G.gold)=>`<path d="M${r1(x)} ${r1(y)}C${r1(x+s)} ${r1(y+s*.9)} ${r1(x+s*.95)} ${r1(y+s*1.9)} ${r1(x)} ${r1(y+s*1.9)}C${r1(x-s*.95)} ${r1(y+s*1.9)} ${r1(x-s)} ${r1(y+s*.9)} ${r1(x)} ${r1(y)}Z" fill="${G[g]}" stroke="${set}" stroke-width="${r1(Math.max(1.2,s*.14))}"/>`+HL(x,y+s*1.25,s*.6);
+const mango=(x,y,s,a)=>`<g transform="translate(${r1(x)} ${r1(y)}) rotate(${r1(a)})"><path d="M0 0C${r1(s*.95)} ${r1(s*.25)} ${r1(s*.9)} ${r1(s*1.5)} 0 ${r1(s*1.6)}C${r1(-s*.8)} ${r1(s*1.5)} ${r1(-s*.75)} ${r1(s*.75)} 0 ${r1(s*.55)}C${r1(s*.25)} ${r1(s*.5)} ${r1(s*.2)} ${r1(s*.2)} 0 0Z" fill="${G.gold}" stroke="#6b450c" stroke-width=".6"/>${C(0,s*1.08,s*.24,G.ruby,'#400',.3)}</g>`;
+const medal=(x,y,r)=>{let s=C(x,y+r,r,G.gold)+C(x,y+r,r*.78,'none','#7d520f',1);for(let k=0;k<10;k++){const a=k/10*Math.PI*2;s+=stone(x+Math.cos(a)*r*.62,y+r+Math.sin(a)*r*.62,r*.11,k%2?'ruby':'em')}s+=stone(x,y+r,r*.3,'ruby');[-.5,0,.5].forEach(o=>{s+=`<line x1="${r1(x+o*r)}" y1="${r1(y+r*1.9)}" x2="${r1(x+o*r)}" y2="${r1(y+r*2.25)}" stroke="#a8721c"/>`+C(x+o*r,y+r*2.35,r*.16,G.pearl,'#9b8a66',.4)});return s};
+const flower=(x,y,r,g='dia',set=G.silver)=>{let s='';for(let k=0;k<6;k++){const a=k/6*Math.PI*2;s+=stone(x+Math.cos(a)*r*1.05,y+Math.sin(a)*r*1.05,r*.42,g,set)}return s+stone(x,y,r*.5,g,set)};
+const dia=(x,y,s)=>`<path d="M${r1(x-s)} ${r1(y)}L${r1(x-s*.55)} ${r1(y-s*.55)}H${r1(x+s*.55)}L${r1(x+s)} ${r1(y)}L${r1(x)} ${r1(y+s*1.15)}Z" fill="${G.dia}" stroke="#7fa8c4" stroke-width=".8"/><path d="M${r1(x-s)} ${r1(y)}H${r1(x+s)}M${r1(x-s*.55)} ${r1(y-s*.55)}L${r1(x-s*.2)} ${r1(y)}L${r1(x)} ${r1(y+s*1.15)}L${r1(x+s*.2)} ${r1(y)}L${r1(x+s*.55)} ${r1(y-s*.55)}" fill="none" stroke="#fff" stroke-width=".7" opacity=".9"/>`;
+const sv=inner=>`<svg viewBox="0 0 200 200" aria-hidden="true">${inner}</svg>`;
+
+function necklace(t){
+  let s='';
+  if(t==='kasu'||t==='kasuLong'){const P=UC(t==='kasu'?126:150);s+=chain(P,2);along(P,t==='kasu'?15:19,.07,.93).forEach(p=>{s+=`<line x1="${r1(p.x)}" y1="${r1(p.y)}" x2="${r1(p.x)}" y2="${r1(p.y+4)}" stroke="#a8721c"/>`+C(p.x,p.y+9.5,6.2,G.gold)+C(p.x,p.y+9.5,3.6,'none','#8a5a12',.8)+HL(p.x,p.y+9.5,6)});s+=medal(100,t==='kasu'?134:158,t==='kasu'?14:12)}
+  else if(t==='manga'){const P=UC(130);s+=chain(P,2.2);along(P,13,.08,.92).forEach(p=>{s+=mango(p.x,p.y,10,p.a)});s+=tear(100,134,11,'em')}
+  else if(t==='choker'){const P=UC(90,26,48,30);s+=chain(P,3);along(P,13,.05,.95).forEach(p=>{s+=`<g transform="translate(${r1(p.x)} ${r1(p.y)}) rotate(${r1(p.a)})"><rect x="-5.5" y="-4" width="11" height="11" rx="2.5" fill="${G.gold}" stroke="#6b450c" stroke-width=".6"/></g>`+stone(p.x,p.y+1.5,2.6,p.i%2?'ruby':'em')+`<line x1="${r1(p.x)}" y1="${r1(p.y+7)}" x2="${r1(p.x)}" y2="${r1(p.y+11)}" stroke="#a8721c"/>`+C(p.x,p.y+13,2.4,G.pearl,'#9b8a66',.4)});s+=stone(100,104,7,'ruby')+tear(100,113,6,'ruby')}
+  else if(t==='temple'||t==='beads'){const P=UC(t==='temple'?150:116);s+=chain(P,1.6);along(P,t==='temple'?25:19,.05,.95).forEach(p=>{s+=p.i%2?ball(p.x,p.y,2.8):ball(p.x,p.y,4.6)});if(t==='temple')s+=medal(100,150,19);else s+=ball(100,124,6.5)+tear(100,131,7,'ruby')}
+  else if(t==='pearl'){const P1=UC(116),P2=UC(146,24,46,58);[P1,P2].forEach((P,k)=>{s+=chain(P,1,'#c7b99c');along(P,k?27:22,.05,.95).forEach(p=>{s+=C(p.x,p.y,3.3,G.pearl,'#9b8a66',.4)+HL(p.x,p.y,3)})});s+=ball(100,152,5)+tear(100,157,9,'ruby')}
+  else if(t==='diamond'){const P=UC(104,24,46,34);s+=chain(P,1.2,G.silver);along(P,21,.05,.95).forEach(p=>{s+=stone(p.x,p.y,2.4,'dia',G.silver);if(p.i%3===1)s+=tear(p.x,p.y+4,3.2,'dia',G.silver)});s+=flower(100,118,8)+tear(100,128,7,'dia',G.silver)}
+  else if(t==='emerald'){const P=UC(118);s+=chain(P,1.6);along(P,17,.06,.94).forEach(p=>{s+=p.i%2?stone(p.x,p.y,3,'em'):ball(p.x,p.y,3.6)});s+=stone(100,124,6,'em')+tear(100,131,10,'em')}
+  return s;
+}
+const BUST=`<path d="M80 0V40Q80 58 38 72Q10 82 6 118V200H194V118Q190 82 162 72Q120 58 120 40V0Z" fill="#1a0a10" opacity=".85"/><path d="M80 40Q100 50 120 40" stroke="rgba(255,255,255,.08)" fill="none"/>`;
+const onBust=t=>`<g transform="translate(-40 -32) scale(1.4)">${BUST}${necklace(t)}</g>`;
+function earring(t){
+  let e='';
+  if(t==='jhumka'){e+=flower(100,26,12,'ruby',G.gold)+`<line x1="100" y1="40" x2="100" y2="62" stroke="#c78a22" stroke-width="3"/>`+`<path d="M58 114C58 62 142 62 142 114Z" fill="${G.gold}" stroke="#6b450c"/>`+stone(80,99,4,'ruby')+stone(100,84,4.5,'em')+stone(120,99,4,'ruby')+`<ellipse cx="100" cy="114" rx="44" ry="7" fill="${G.gold2}" stroke="#6b450c"/>`;for(let k=0;k<9;k++){const x=64+k*9;e+=`<line x1="${x}" y1="118" x2="${x}" y2="126" stroke="#a8721c"/>`+C(x,130,4.2,G.pearl,'#9b8a66',.4)+HL(x,130,4)}}
+  else if(t==='chandbali'){e+=stone(100,24,9,'ruby')+`<line x1="100" y1="34" x2="100" y2="50" stroke="#c78a22" stroke-width="3"/><path d="M44 76A56 56 0 0 0 156 76A80 80 0 0 1 44 76Z" fill="${G.gold}" stroke="#6b450c"/>`+stone(100,62,7,'em');for(let k=1;k<10;k++){const a=Math.PI*k/10;e+=stone(100-Math.cos(a)*48,76+Math.sin(a)*46,2.6,k%2?'ruby':'em')}for(let k=1;k<12;k++){const a=Math.PI*k/12;const x=100-Math.cos(a)*56,y=76+Math.sin(a)*56;e+=C(x,y+6,3.6,G.pearl,'#9b8a66',.4)}}
+  else if(t==='studs'){e+=flower(100,90,22,'dia',G.silver)}
+  else if(t==='goldstud'){e+=flower(100,90,22,'ruby',G.gold)}
+  else if(t==='drops'){e+=stone(100,34,10,'ruby')+`<line x1="100" y1="46" x2="100" y2="78" stroke="#c78a22" stroke-width="2.5"/>`+ball(100,80,4)+tear(100,84,22,'ruby')}
+  else if(t==='kidstud'){e+=flower(100,90,14,'ruby',G.gold)}
+  return `<g transform="translate(-12 14) scale(.62)">${e}</g><g transform="translate(88 14) scale(.62)">${e}</g>`;
+}
+function bangle(t){
+  let s='';
+  const ell=(cy,rx,ry,w,m=G.gold)=>`<ellipse cx="100" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="${m}" stroke-width="${w}"/><path d="M${100-rx} ${cy}A${rx} ${ry} 0 0 1 ${100+rx} ${cy}" fill="none" stroke="#fff" stroke-width="1" opacity=".45"/>`;
+  const front=(cy,rx,ry,n,f)=>{for(let k=1;k<n;k++){const a=Math.PI*k/n;s+=f(100-Math.cos(a)*rx,cy+Math.sin(a)*ry,k)}};
+  if(t==='plain')[0,1,2,3].forEach(i=>s+=ell(66+i*20,72,24,7));
+  if(t==='stone')[0,1].forEach(i=>{s+=ell(80+i*36,72,24,11);front(80+i*36,72,24,12,(x,y,k)=>stone(x,y,2.6,k%2?'ruby':'em'))});
+  if(t==='kada'){s+=ell(100,74,30,20)+`<ellipse cx="100" cy="100" rx="74" ry="30" fill="none" stroke="#7d520f" stroke-width="18" stroke-dasharray="2 7" opacity=".4"/>`;front(100,74,30,9,(x,y)=>ball(x,y,3))}
+  if(t==='diamond'){s+=ell(100,72,26,9);front(100,72,26,18,(x,y)=>stone(x,y,2.4,'dia',G.silver))}
+  if(t==='broad'){[0,1].forEach(i=>{s+=ell(84+i*34,72,24,15)+`<ellipse cx="100" cy="${84+i*34}" rx="72" ry="24" fill="none" stroke="#7d520f" stroke-width="13" stroke-dasharray="1 5" opacity=".45"/>`})}
+  if(t==='baby')[0,1].forEach(i=>{s+=`<g transform="translate(${i?52:-8} 30) scale(.62)">`+ell(100,72,26,10)+'</g>';});
+  return s;
+}
+function ring(t){
+  let s='';
+  const band=(cx=100,cy=126,rx=44,ry=48,m=G.gold)=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="${m}" stroke-width="9"/><ellipse cx="${cx}" cy="${cy}" rx="${rx-5}" ry="${ry-5}" fill="none" stroke="#7d520f" stroke-width="1.4" opacity=".5"/>`;
+  if(t==='couple'){s+=band(78,124,36,40)+band(122,124,36,40,G.gold2)+dia(122,82,7);return s}
+  s+=band();
+  if(t==='stone')s+=`<ellipse cx="100" cy="74" rx="21" ry="16" fill="${G.gold}" stroke="#6b450c"/><ellipse cx="100" cy="74" rx="16" ry="12" fill="${G.ruby}"/>`+HL(100,74,12);
+  if(t==='solitaire')s+=`<path d="M86 84L90 66M114 84L110 66M100 86V70" stroke="${G.silver}" stroke-width="3"/>`+dia(100,62,17);
+  if(t==='navaratna'){const cols=['pearl','em','sap','dia','ruby','em','sap','pearl'];s+=C(100,72,22,G.gold);cols.forEach((g,k)=>{const a=k/8*Math.PI*2;s+=stone(100+Math.cos(a)*14,72+Math.sin(a)*14,3.6,g)});s+=stone(100,72,6,'ruby')}
+  if(t==='gents')s+=`<rect x="74" y="58" width="52" height="30" rx="6" fill="${G.gold}" stroke="#6b450c"/><rect x="79" y="63" width="42" height="20" rx="4" fill="none" stroke="#7d520f"/>`+dia(100,72,6);
+  if(t==='emerald'){for(let k=0;k<8;k++){const a=k/8*Math.PI*2;s+=stone(100+Math.cos(a)*15,72+Math.sin(a)*12,3.2,'dia',G.silver)}s+=stone(100,72,8,'em')}
+  return s;
+}
+function chainArt(t){
+  let s='';
+  if(t==='rope'){const P=UC(150);s+=chain(P,5)+`<path d="${dP(P)}" fill="none" stroke="#7d520f" stroke-width="5" stroke-dasharray="2.5 3" opacity=".55"/>`+ball(100,154,3)}
+  if(t==='box'){const P=UC(140);s+=chain(P,4.5)+`<path d="${dP(P)}" fill="none" stroke="#fff6cf" stroke-width="2" stroke-dasharray="4 3" opacity=".6"/>`}
+  if(t==='thali'){const P=UC(130);s+=chain(P,4)+`<path d="${dP(P)}" fill="none" stroke="#7d520f" stroke-width="4" stroke-dasharray="2 3" opacity=".5"/>`;along(P,9,.25,.75).forEach(p=>{if(p.i!==4)s+=ball(p.x,p.y,4)});s+=`<path d="M100 136C116 140 120 160 100 176C80 160 84 140 100 136Z" fill="${G.gold}" stroke="#6b450c"/>`+stone(100,156,4,'ruby')}
+  if(t==='kids'){const P=UC(120,22,46,34);s+=chain(P,2.2)+`<path d="M100 150C88 140 84 128 94 124C98 123 100 126 100 128C100 126 102 123 106 124C116 128 112 140 100 150Z" fill="${G.gold}" stroke="#6b450c"/>`+stone(100,134,3,'ruby')}
+  if(t==='curb'){const P=UC(140,26,46,50);s+=chain(P,7)+`<path d="${dP(P)}" fill="none" stroke="#7d520f" stroke-width="7" stroke-dasharray="5 3" opacity=".5"/>`}
+  if(t==='karugamani'){let x0=30;s+=`<path d="M30 100Q100 150 170 100" fill="none" stroke="#333" stroke-width="1.5"/>`;for(let k=0;k<15;k++){const t1=k/14;const x=30+140*t1,y=100+50*4*t1*(1-t1)*.5*2*.5;s+=k%3===1?ball(x,y+0,5):C(x,y,4,'#1b1b1f','#000',.5)+HL(x,y,4)}}
+  if(t==='bracelet'){for(let k=0;k<14;k++){const a=k/14*Math.PI*2;const x=100+Math.cos(a)*66,y=100+Math.sin(a)*30;s+=`<ellipse cx="${r1(x)}" cy="${r1(y)}" rx="9" ry="6" transform="rotate(${r1(a*180/Math.PI+90)} ${r1(x)} ${r1(y)})" fill="none" stroke="${G.gold}" stroke-width="4"/>`}}
+  if(t==='pendant'){const P=UC(110,22,46,30);s+=chain(P,1.4,G.silver)+`<path d="M100 116L118 136L100 172L82 136Z" fill="${G.silver}" stroke="#7d868f"/>`+flower(100,138,6)+stone(100,158,3,'dia',G.silver)}
+  return s;
+}
+function silverArt(t){
+  let s='';
+  if(t==='kolusu'||t==='babykolusu'){const sc=t==='babykolusu'?.75:1;[0,1].forEach(i=>{const y=70+i*50;s+=`<g transform="translate(${100-100*sc} ${(1-sc)*60}) scale(${sc})"><path d="M20 ${y}Q100 ${y+42} 180 ${y}" fill="none" stroke="${G.silver}" stroke-width="4"/>`;for(let k=1;k<12;k++){const t1=k/12;const x=20+160*t1,yy=y+42*2*t1*(1-t1);s+=`<line x1="${r1(x)}" y1="${r1(yy)}" x2="${r1(x)}" y2="${r1(yy+5)}" stroke="#9aa3ad"/>`+C(x,yy+9,4.2,G.silver,'#6c747e',.6)+`<path d="M${r1(x-2)} ${r1(yy+10)}H${r1(x+2)}" stroke="#555" stroke-width=".8"/>`}s+='</g>'})}
+  if(t==='metti'){[60,140].forEach(x=>{s+=`<ellipse cx="${x}" cy="120" rx="30" ry="14" fill="none" stroke="${G.silver}" stroke-width="7"/>`;for(let k=0;k<5;k++){const a=k/5*Math.PI*2;s+=C(x+Math.cos(a)*8,96+Math.sin(a)*8,4.5,G.silver,'#6c747e',.6)}s+=C(x,96,4,G.silver,'#6c747e',.6)})}
+  if(t==='lamp'){s+=`<ellipse cx="100" cy="182" rx="46" ry="9" fill="${G.silver}" stroke="#6c747e"/><path d="M62 180Q100 140 138 180Z" fill="${G.silver}" stroke="#6c747e"/><rect x="95" y="62" width="10" height="100" fill="${G.silver}" stroke="#6c747e"/>`;[90,120,145].forEach(y=>s+=`<ellipse cx="100" cy="${y}" rx="11" ry="5" fill="${G.silver}" stroke="#6c747e"/>`);s+=`<path d="M58 58Q100 82 142 58Q100 70 58 58Z" fill="${G.silver}" stroke="#6c747e"/><path d="M92 40L100 22L108 40L100 50Z" fill="${G.silver}" stroke="#6c747e"/>`;[62,80,100,120,138].forEach((x,k)=>{const y=k===2?52:k%4===0?52:57;s+=`<path d="M${x} ${y}C${x+5} ${y-8} ${x+2} ${y-14} ${x} ${y-20}C${x-2} ${y-14} ${x-5} ${y-8} ${x} ${y}Z" fill="url(#aFlame)"/>`})}
+  if(t==='plate'){s+=`<ellipse cx="100" cy="118" rx="88" ry="36" fill="${G.silver}" stroke="#6c747e"/><ellipse cx="100" cy="116" rx="74" ry="28" fill="none" stroke="#fff" opacity=".7"/>`+`<ellipse cx="66" cy="110" rx="14" ry="6" fill="#c41e3a"/><ellipse cx="96" cy="104" rx="14" ry="6" fill="#f2b705"/><ellipse cx="132" cy="112" rx="16" ry="6" fill="${G.silver}" stroke="#6c747e"/><path d="M132 108C136 100 133 94 132 88C131 94 128 100 132 108Z" fill="url(#aFlame)"/>`;for(let k=0;k<6;k++)s+=C(80+k*8,128+(k%2)*3,3.4,'#ff8f1f','#c25a00',.4)}
+  return s;
+}
+function coin(w,silver){
+  const m=silver?G.silver:G.gold,dk=silver?'#6c747e':'#7d520f';
+  let s=C(100,100,74,m,dk,1.2)+C(100,100,64,'none',dk,1.2);
+  for(let k=0;k<8;k++){s+=`<path d="M100 100C92 86 94 74 100 64C106 74 108 86 100 100Z" fill="${m}" stroke="${dk}" stroke-width=".9" transform="rotate(${k*45} 100 100)"/>`}
+  s+=C(100,100,9,m,dk,1);
+  s+=`<text x="100" y="52" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="${dk}">${silver?'999 SILVER':'24K · 999'}</text><text x="100" y="158" text-anchor="middle" font-family="Cormorant Garamond,serif" font-weight="700" font-size="22" fill="${dk}">${w}</text>`;
+  return s+`<ellipse cx="72" cy="66" rx="20" ry="9" fill="#fff" opacity=".25" transform="rotate(-35 72 66)"/>`;
+}
+function oddiyanam(){
+  let s=`<path d="M12 92Q100 132 188 92L188 116Q100 156 12 116Z" fill="${G.gold}" stroke="#6b450c"/><path d="M12 98Q100 138 188 98M12 110Q100 150 188 110" fill="none" stroke="#7d520f" stroke-dasharray="3 3"/>`;
+  for(let k=0;k<9;k++){const t=(k+.5)/9;const x=12+176*t;const y=104+40*4*t*(1-t)*.5;if(k!==4)s+=stone(x,y,3,k%2?'ruby':'em')}
+  return s+medal(100,96,20);
+}
+const A={
+  bridal:[['Bridal Temple Set','மணப்பெண் கோயில் செட்','22K · 916 gold','approx. 96 g',()=>`<g transform="translate(-30 -24) scale(1.3)">${BUST}${necklace('choker')}${necklace('temple')}</g>`],
+          ['Lakshmi Kasu Malai','லட்சுமி காசு மாலை','22K · 916 gold','approx. 48 g',()=>onBust('kasu')],
+          ['Manga Malai','மாங்காய் மாலை','22K · 916 gold','approx. 56 g',()=>onBust('manga')],
+          ['Oddiyanam','ஒட்டியாணம்','22K · 916 gold','approx. 110 g',()=>oddiyanam()],
+          ['Bridal Jhumka','மணப்பெண் ஜிமிக்கி','22K · 916 gold','approx. 14 g (pair)',()=>earring('jhumka')]],
+  necklace:[['Ruby Addigai','அட்டிகை','22K · 916 gold','approx. 32 g',()=>onBust('choker')],
+          ['Emerald Necklace','மரகத நெக்லஸ்','22K · 916 gold','approx. 30 g',()=>onBust('emerald')],
+          ['Gold Beads Necklace','தங்க மணி நெக்லஸ்','22K · 916 gold','approx. 26 g',()=>onBust('beads')],
+          ['Diamond Necklace','வைர நெக்லஸ்','18K gold · diamonds','approx. 22 g',()=>onBust('diamond')]],
+  haram:[['Temple Haram','கோயில் ஆரம்','22K · 916 gold','approx. 64 g',()=>onBust('temple')],
+          ['Pearl Haram','முத்து ஆரம்','22K gold · pearls','approx. 38 g',()=>onBust('pearl')],
+          ['Long Kasu Haram','நீள காசு ஆரம்','22K · 916 gold','approx. 72 g',()=>onBust('kasuLong')],
+          ['Long Rope Chain','நீள கயிறு சங்கிலி','22K · 916 gold','approx. 24 g',()=>chainArt('rope')]],
+  earrings:[['Temple Jhumka','ஜிமிக்கி','22K · 916 gold','approx. 12 g (pair)',()=>earring('jhumka')],
+          ['Chandbali','சாந்த்பாலி','22K · 916 gold','approx. 14 g (pair)',()=>earring('chandbali')],
+          ['Ruby Drops','சிவப்புக்கல் தொங்கட்டான்','22K · 916 gold','approx. 6 g (pair)',()=>earring('drops')],
+          ['Gold Flower Studs','தங்கத் தோடு','22K · 916 gold','approx. 4 g (pair)',()=>earring('goldstud')]],
+  bangles:[['Plain Gold Bangles','தங்க வளையல்','22K · 916 gold','approx. 40 g (set of 4)',()=>bangle('plain')],
+          ['Stone Bangles','கல் வளையல்','22K · 916 gold','approx. 32 g (pair)',()=>bangle('stone')],
+          ['Broad Antique Bangles','அகல வளையல்','22K · 916 gold','approx. 46 g (pair)',()=>bangle('broad')],
+          ['Diamond Bangle','வைர வளையல்','18K gold · diamonds','approx. 18 g',()=>bangle('diamond')]],
+  gents:[['Gents Kada','ஆண்கள் காப்பு','22K · 916 gold','approx. 30 g',()=>bangle('kada')],
+          ['Bold Curb Chain','ஆண்கள் சங்கிலி','22K · 916 gold','approx. 32 g',()=>chainArt('curb')],
+          ['Gents Bracelet','பிரேஸ்லெட்','22K · 916 gold','approx. 20 g',()=>chainArt('bracelet')],
+          ['Gents Plate Ring','ஆண்கள் மோதிரம்','22K · 916 gold','approx. 8 g',()=>ring('gents')]],
+  rings:[['Ruby Stone Ring','கல் மோதிரம்','22K · 916 gold','approx. 5 g',()=>ring('stone')],
+          ['Navaratna Ring','நவரத்ன மோதிரம்','22K · 916 gold','approx. 6 g',()=>ring('navaratna')],
+          ['Emerald Cluster Ring','மரகத மோதிரம்','18K gold · emerald, diamonds','approx. 4 g',()=>ring('emerald')],
+          ['Couple Bands','ஜோடி மோதிரம்','22K · 916 gold','approx. 7 g (pair)',()=>ring('couple')]],
+  chains:[['Rope Chain','கயிறு சங்கிலி','22K · 916 gold','approx. 16 g',()=>chainArt('rope')],
+          ['Box Chain','பெட்டி சங்கிலி','22K · 916 gold','approx. 12 g',()=>chainArt('box')],
+          ['Thali Kodi','தாலிக் கொடி','22K · 916 gold','approx. 40 g',()=>chainArt('thali')]],
+  diamond:[['Solitaire Ring','வைர மோதிரம்','18K gold · diamond','approx. 3 g',()=>ring('solitaire')],
+          ['Diamond Studs','வைரத் தோடு','18K gold · diamonds','approx. 3 g (pair)',()=>earring('studs')],
+          ['Diamond Pendant','வைர டாலர்','18K gold · diamonds','approx. 4 g',()=>chainArt('pendant')],
+          ['Diamond Necklace','வைர நெக்லஸ்','18K gold · diamonds','approx. 22 g',()=>onBust('diamond')],
+          ['Diamond Bangle','வைர வளையல்','18K gold · diamonds','approx. 18 g',()=>bangle('diamond')]],
+  silver:[['Silver Kolusu','வெள்ளி கொலுசு','Silver','approx. 60 g (pair)',()=>silverArt('kolusu')],
+          ['Silver Metti','வெள்ளி மெட்டி','Silver','approx. 8 g (pair)',()=>silverArt('metti')],
+          ['Kuthuvilakku','குத்துவிளக்கு','Silver','approx. 250 g',()=>silverArt('lamp')],
+          ['Pooja Thattu','பூஜை தட்டு','Silver','approx. 180 g',()=>silverArt('plate')]],
+  vault:[['1 g Lakshmi Coin','1 கிராம் நாணயம்','24K · 999 gold','1 g',()=>coin('1 g')],
+          ['2 g Lakshmi Coin','2 கிராம் நாணயம்','24K · 999 gold','2 g',()=>coin('2 g')],
+          ['4 g Lakshmi Coin','4 கிராம் நாணயம்','24K · 999 gold','4 g',()=>coin('4 g')],
+          ['8 g Lakshmi Coin','8 கிராம் நாணயம்','24K · 999 gold','8 g',()=>coin('8 g')],
+          ['10 g Silver Coin','10 கிராம் வெள்ளி நாணயம்','999 silver','10 g',()=>coin('10 g',1)]],
+  kids:[['Baby Bangles','குழந்தை வளையல்','22K · 916 gold','approx. 8 g (pair)',()=>bangle('baby')],
+          ['Kids Heart Chain','குழந்தை சங்கிலி','22K · 916 gold','approx. 4 g',()=>chainArt('kids')],
+          ['Karugamani Bracelet','கருகமணி','22K gold · black beads','approx. 3 g',()=>chainArt('karugamani')],
+          ['Baby Kolusu','குழந்தை கொலுசு','Silver','approx. 20 g (pair)',()=>silverArt('babykolusu')],
+          ['Kids Studs','குழந்தை தோடு','22K · 916 gold','approx. 1.5 g (pair)',()=>earring('kidstud')]]
+};
+
+/* ================= showroom map (isometric) ================= */
+const ZONES=[
+ {id:'bridal',no:'01',en:'Bridal Collection',ta:'மணப்பெண் நகைகள்',x:1.2,y:0,w:3.5,d:1,h:2.6,k:'bridal',open:'Glass doors part'},
+ {id:'necklace',no:'02',en:'Necklace Wall',ta:'நெக்லஸ்',x:4.9,y:0,w:3.5,d:1,h:2.6,k:'necklace',open:'Wall showcase'},
+ {id:'haram',no:'03',en:'Harams & Long Chains',ta:'ஆரம்',x:8.6,y:0,w:3.3,d:1,h:2.6,k:'haram',open:'Wall showcase'},
+ {id:'earrings',no:'04',en:'Earring Tower',ta:'கம்மல் & ஜிமிக்கி',x:0,y:1.2,w:1,d:3.2,h:2.6,k:'earring',open:'Left wall'},
+ {id:'bangles',no:'05',en:'Bangle Bar',ta:'வளையல்',x:0,y:4.6,w:1,d:3,h:2.6,k:'bangle',open:'Left wall'},
+ {id:'gents',no:'06',en:"Gents' Corner",ta:'ஆண்கள் நகைகள்',x:0,y:7.8,w:1,d:2.8,h:2.6,k:'gents',open:'Left wall, near the door'},
+ {id:'rings',no:'07',en:'Ring Counter',ta:'மோதிரம்',x:2.5,y:3,w:3,d:1.4,h:1.1,k:'drawers',open:'Counter drawers'},
+ {id:'chains',no:'08',en:'Chain Counter',ta:'சங்கிலி',x:6.5,y:3,w:3,d:1.4,h:1.1,k:'drawers',open:'Counter drawers'},
+ {id:'diamond',no:'09',en:'Diamond Lounge',ta:'வைரம்',x:2.5,y:6,w:2.6,d:1.6,h:1.3,k:'diamond',open:'Private lounge'},
+ {id:'silver',no:'10',en:'Silver Corner',ta:'வெள்ளி',x:6.1,y:6,w:2.6,d:1.6,h:1.2,k:'silver',open:'Island showcase'},
+ {id:'vault',no:'11',en:'Gold Coin Vault',ta:'தங்க நாணயம்',x:9.6,y:5.6,w:2,d:2,h:1.9,k:'vault',open:'Vault door spins open'},
+ {id:'kids',no:'12',en:"Kids' Corner",ta:'குழந்தைகள்',x:3.4,y:8.9,w:2.6,d:1.3,h:.9,k:'kids',open:'Low island'}
+];
+const ZM=Object.fromEntries(ZONES.map(z=>[z.id,z]));
+const U=34,C30=Math.cos(Math.PI/6);
+const P=(x,y,z=0)=>[(x-y)*C30*U,(x+y)*.5*U-z*U];
+const pts=a=>a.map(p=>p.map(r1).join(',')).join(' ');
+const poly=(a,cls)=>`<polygon class="${cls}" points="${pts(a)}"/>`;
+const VB={x:-345,y:-150,w:720,h:560};
+const line=(a,cls='mo')=>`<polyline class="${cls}" points="${pts(a)}"/>`;
+
+function motif(z){
+  const{x,y,w,d,h,k}=z;
+  const Fy=(u,v)=>P(x+u*w,y+d,v*h), Fx=(u,v)=>P(x+w,y+u*d,v*h), Ft=(u,v)=>P(x+u*w,y+v*d,h);
+  let s='';
+  const arcs=(F,n,top,depth,pend)=>{for(let i=0;i<n;i++){const u0=(i+.14)/n,u1=(i+.86)/n,pp=[];for(let j=0;j<=14;j++){const t=j/14;pp.push(F(u0+(u1-u0)*t,top-depth*Math.sin(Math.PI*t)))}s+=line(pp);if(pend){const c=F((u0+u1)/2,top-depth-.06);s+=`<circle class="mo" cx="${r1(c[0])}" cy="${r1(c[1])}" r="2.2"/>`}}};
+  const dots=(F,cols,rows,r,v0=.2,v1=.85)=>{for(let i=0;i<cols;i++)for(let j=0;j<rows;j++){const c=F((i+.5)/cols,v0+(v1-v0)*(j+.5)/rows);s+=`<circle class="mo" cx="${r1(c[0])}" cy="${r1(c[1])}" r="${r}"/>`}};
+  const rings=(F,cols,rows,ru,rv,v0=.15,v1=.9)=>{for(let i=0;i<cols;i++)for(let j=0;j<rows;j++){const cu=(i+.5)/cols,cv=v0+(v1-v0)*(j+.5)/rows,pp=[];for(let q=0;q<=16;q++){const a=q/16*Math.PI*2;pp.push(F(cu+Math.cos(a)*ru,cv+Math.sin(a)*rv))}s+=line(pp)}};
+  if(k==='necklace'){arcs(Fy,3,.88,.32,1);arcs(Fy,3,.46,.24,1)}
+  if(k==='bridal'){arcs(Fy,2,.9,.22,0);arcs(Fy,2,.9,.55,1);dots(Fy,6,1,1.4,.12,.2)}
+  if(k==='haram'){arcs(Fy,3,.9,.68,1)}
+  if(k==='earring'){for(let i=0;i<3;i++)for(let j=0;j<3;j++){const cu=(i+.5)/3,cv=.82-j*.28,a=Fx(cu,cv),b=Fx(cu,cv-.12);s+=line([a,b])+`<circle class="mo" cx="${r1(b[0])}" cy="${r1(b[1])}" r="2.6"/>`}}
+  if(k==='bangle')rings(Fx,3,3,.11,.09);
+  if(k==='gents'){rings(Fx,2,2,.12,.1,.45,.95);for(let i=0;i<3;i++){const a=Fx(.2+i*.3,.12),b=Fx(.32+i*.3,.12),c=Fx(.32+i*.3,.3),e=Fx(.2+i*.3,.3);s+=line([a,b,c,e,a])}}
+  if(k==='drawers'||k==='kids'){const n=k==='kids'?2:3;for(let i=0;i<n;i++){const u0=i/n+.06,u1=(i+1)/n-.06;const box=[Fy(u0,.18),Fy(u1,.18),Fy(u1,.8),Fy(u0,.8),Fy(u0,.18)];const hd=[Fy((u0+u1)/2-.06,.5),Fy((u0+u1)/2+.06,.5)];const mid=i===Math.floor(n/2);s+=`<g class="dw${mid?' m':''}">${line(box)}${line(hd)}</g>`}}
+  if(k==='diamond'){for(let i=0;i<4;i++){const cu=(i+.5)/4,a=Fy(cu,.75),b=Fy(cu+.07,.5),c=Fy(cu,.25),e=Fy(cu-.07,.5);s+=line([a,b,c,e,a])}for(let i=0;i<2;i++){const cu=(i+.5)/2,a=Fx(cu,.75),b=Fx(cu+.1,.5),c=Fx(cu,.25),e=Fx(cu-.1,.5);s+=line([a,b,c,e,a])}}
+  if(k==='silver'){for(let i=0;i<3;i++){const cu=(i+.5)/3;s+=line([Fy(cu,.12),Fy(cu,.72)])+line([Fy(cu-.1,.72),Fy(cu+.1,.72)])+line([Fy(cu-.06,.12),Fy(cu+.06,.12)])}}
+  if(k==='vault'){const pp=[],sp=[];for(let q=0;q<=24;q++){const a=q/24*Math.PI*2;pp.push(Fy(.5+Math.cos(a)*.3,.5+Math.sin(a)*.3))}let g=line(pp);for(let q=0;q<6;q++){const a=q/6*Math.PI*2;g+=line([Fy(.5,.5),Fy(.5+Math.cos(a)*.22,.5+Math.sin(a)*.22)])}s+=`<g class="door">${g}</g>`;dots(Fx,2,3,1.6)}
+  if(k==='kids'){dots(Fx,1,2,1.8)}
+  // top face sparkle (glass counters)
+  if(['drawers','diamond','silver','kids','vault'].includes(k)){const c=Ft(.5,.5);s=`<g class="lid">${poly([Ft(0,0),Ft(1,0),Ft(1,1),Ft(0,1)],'ft')}${poly([Ft(0,0),Ft(1,0),Ft(1,1),Ft(0,1)],'edge')}<circle class="mo" cx="${r1(c[0])}" cy="${r1(c[1])}" r="1.8"/></g>`+s}
+  return s;
+}
+function zoneSVG(z){
+  const{x,y,w,d,h}=z;
+  const top=[P(x,y,h),P(x+w,y,h),P(x+w,y+d,h),P(x,y+d,h)];
+  const fy=[P(x,y+d,0),P(x+w,y+d,0),P(x+w,y+d,h),P(x,y+d,h)];
+  const fx=[P(x+w,y,0),P(x+w,y+d,0),P(x+w,y+d,h),P(x+w,y,h)];
+  const glass=['drawers','diamond','silver','kids','vault'].includes(z.k);
+  const c=P(x+w/2,y+d/2,h);const bw=Math.max(w,d)*U*.55;
+  const beam=`<path class="beam" d="M${r1(c[0]-bw*.5)} ${r1(c[1])}L${r1(c[0]-bw*.15)} ${r1(c[1]-230)}H${r1(c[0]+bw*.15)}L${r1(c[0]+bw*.5)} ${r1(c[1])}Z"/>`;
+  return `<g class="zone ${z.k}" id="z-${z.id}" data-z="${z.id}" tabindex="0" role="button" aria-label="${z.no} ${z.en}" style="--dx:${r1(P(0,.7)[0]-P(0,0)[0])}px;--dy:${r1(P(0,.7)[1]-P(0,0)[1])}px">
+    ${poly(fy,'fy')}${poly(fx,'fx')}${glass?'':poly(top,'ft')}${poly(fy,'edge')}${poly(fx,'edge')}${glass?'':poly(top,'edge')}
+    ${motif(z)}${beam}</g>`;
+}
+function buildMap(){
+  const fl=[P(0,0),P(12,0),P(12,11),P(0,11)];
+  let g='';
+  for(let i=0;i<=12;i++)g+=`<line x1="${r1(P(i,0)[0])}" y1="${r1(P(i,0)[1])}" x2="${r1(P(i,11)[0])}" y2="${r1(P(i,11)[1])}"/>`;
+  for(let j=0;j<=11;j++)g+=`<line x1="${r1(P(0,j)[0])}" y1="${r1(P(0,j)[1])}" x2="${r1(P(12,j)[0])}" y2="${r1(P(12,j)[1])}"/>`;
+  // walls (thin, low)
+  const wallB=[P(0,0,0),P(12,0,0),P(12,0,3.1),P(0,0,3.1)], wallL=[P(0,0,0),P(0,11,0),P(0,11,3.1),P(0,0,3.1)];
+  // entrance
+  const e1=P(7,11),e2=P(10,11),e1t=P(7,11,2.4),e2t=P(10,11,2.4);
+  const path=[P(8.5,11),P(8.5,9.2),P(8.5,5.2)];
+  const order=[...ZONES].sort((a,b)=>(a.x+a.w/2+a.y+a.d/2)-(b.x+b.w/2+b.y+b.d/2));
+  const svg=`<svg viewBox="${VB.x} ${VB.y} ${VB.w} ${VB.h}" role="img" aria-label="Isometric map of the Sree Laxme Jewellery showroom">
+   <defs>
+    <linearGradient id="fTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="rgba(255,226,150,.16)"/><stop offset="1" stop-color="rgba(255,226,150,.04)"/></linearGradient>
+    <linearGradient id="fTopHot" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="rgba(255,226,150,.34)"/><stop offset="1" stop-color="rgba(255,226,150,.1)"/></linearGradient>
+    <linearGradient id="fY" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1d10"/><stop offset="1" stop-color="#120c08"/></linearGradient>
+    <linearGradient id="fX" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c140b"/><stop offset="1" stop-color="#0b0806"/></linearGradient>
+    <linearGradient id="beam" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="rgba(255,220,130,.75)"/><stop offset=".5" stop-color="rgba(255,220,130,.18)"/><stop offset="1" stop-color="rgba(143,243,255,0)"/></linearGradient>
+    <linearGradient id="wallG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="rgba(242,199,92,.10)"/><stop offset="1" stop-color="rgba(242,199,92,.02)"/></linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+   </defs>
+   <polygon points="${pts(fl)}" fill="rgba(242,199,92,.035)"/>
+   <g class="floor" stroke="rgba(242,199,92,.16)" stroke-width=".7">${g}</g>
+   <polygon points="${pts(wallB)}" fill="url(#wallG)" stroke="rgba(242,199,92,.25)"/>
+   <polygon points="${pts(wallL)}" fill="url(#wallG)" stroke="rgba(242,199,92,.25)"/>
+   <polyline points="${pts(path)}" fill="none" stroke="#4dff9a" stroke-width="1.4" stroke-dasharray="3 6" opacity=".7"><animate attributeName="stroke-dashoffset" from="18" to="0" dur="1.2s" repeatCount="indefinite"/></polyline>
+   ${order.map(zoneSVG).join('')}
+   <g stroke="#4dff9a" stroke-width="1.6" fill="none" filter="url(#glow)"><line x1="${r1(e1[0])}" y1="${r1(e1[1])}" x2="${r1(e1t[0])}" y2="${r1(e1t[1])}"/><line x1="${r1(e2[0])}" y1="${r1(e2[1])}" x2="${r1(e2t[0])}" y2="${r1(e2t[1])}"/><line x1="${r1(e1t[0])}" y1="${r1(e1t[1])}" x2="${r1(e2t[0])}" y2="${r1(e2t[1])}"/></g>
+   <circle cx="${r1(P(8.5,10.4)[0])}" cy="${r1(P(8.5,10.4)[1])}" r="5" fill="#4dff9a"><animate attributeName="r" values="4;9;4" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;.3;1" dur="2s" repeatCount="indefinite"/></circle>
+  </svg>`;
+  const pct=([sx,sy])=>[(sx-VB.x)/VB.w*100,(sy-VB.y)/VB.h*100];
+  let tags='';
+  ZONES.forEach(z=>{const[l,t]=pct(P(z.x+z.w/2,z.y+z.d/2,z.h+.55));tags+=`<button class="tag" data-z="${z.id}" style="left:${r1(l)}%;top:${r1(t)}%"><b>${z.no}</b><span>${z.en}<small>${z.ta}</small></span></button>`});
+  const[gl,gt]=pct(P(8.7,11.6,0));
+  tags+=`<div class="tag gate" style="left:${r1(gl)}%;top:${r1(gt)}%"><b>IN</b><span>You are here</span></div>`;
+  $('#cam').innerHTML=svg+tags;
+}
+buildMap();
+
+/* directory */
+$('#dir').innerHTML=ZONES.map(z=>`<button class="dz" data-z="${z.id}"><b>${z.no}</b><span>${z.en}<small>${z.ta}</small><em>${z.open} · ${A[z.id].length} designs</em></span></button>`).join('');
+
+/* hover linking */
+document.querySelectorAll('[data-z]').forEach(el=>{
+  const id=el.dataset.z;
+  el.addEventListener('mouseenter',()=>document.querySelectorAll(`[data-z="${id}"]`).forEach(x=>x.classList.add('hot')));
+  el.addEventListener('mouseleave',()=>document.querySelectorAll(`[data-z="${id}"]`).forEach(x=>x.classList.remove('hot')));
+  el.addEventListener('click',()=>go(id,el.classList.contains('dz')));
+  if(el.classList.contains('zone'))el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go(id)}});
+});
+
+/* boot animation */
+if(!RM){
+  document.querySelectorAll('.zone').forEach((g,i)=>g.animate([{transform:'translateY(40px)',opacity:0},{transform:'none',opacity:1}],{duration:700,delay:150+i*70,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}));
+  document.querySelectorAll('.tag').forEach((g,i)=>g.animate([{opacity:0},{opacity:1}],{duration:500,delay:900+i*60,fill:'backwards'}));
+}
+
+/* ================= open / close ================= */
+const map=$('#map'),cam=$('#cam'),stage=$('#stage'),track=$('#track');
+let cur=null,busy=false,lastFocus=null;
+function sparks(x,y,n=34){
+  if(RM)return;
+  for(let i=0;i<n;i++){const s=document.createElement('i');s.className='spark';s.style.left=(x-5)+'px';s.style.top=(y-5)+'px';document.body.appendChild(s);
+    const a=Math.random()*Math.PI*2,d=70+Math.random()*190,sc=.6+Math.random()*1.4;
+    s.animate([{transform:'translate(0,0) scale(.3)',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d-40}px) scale(${sc}) rotate(180deg)`,opacity:0}],{duration:900+Math.random()*700,easing:'cubic-bezier(.1,.7,.3,1)'}).onfinish=()=>s.remove();}
+}
+function fillStage(id){
+  const z=ZM[id];
+  $('#stNo').textContent=`Zone ${z.no} · ${z.open}`;$('#stEn').textContent=z.en;$('#stTa').textContent=z.ta;
+  track.innerHTML=A[id].map((it,i)=>`<article class="card"><div class="ped"><div class="art">${sv(it[4]())}</div><i class="ring"></i></div>
+   <p class="code">SLJ-${z.no}-${String(i+1).padStart(2,'0')}</p><h3>${it[0]}</h3><p class="ta">${it[1]}</p>
+   <dl><dt>Metal</dt><dd>${it[2]}</dd><dt>Weight</dt><dd>${it[3]}</dd></dl>
+   <a class="ask" target="_blank" rel="noopener" href="${wa(`Hello Sree Laxme Jewellery! I'm interested in ${it[0]} (${z.en}, design SLJ-${z.no}-${String(i+1).padStart(2,'0')}). Please share photos and today's price.`)}">Ask today's price</a></article>`).join('');
+  track.scrollLeft=0;
+  $('#stNav').innerHTML=ZONES.map(o=>`<button data-n="${o.id}" class="${o.id===id?'on':''}"><b>${o.no}</b>${o.en}</button>`).join('');
+}
+function flyIn(ox,oy){
+  [...track.children].forEach((c,i)=>{
+    const r=c.getBoundingClientRect();const dx=ox-(r.left+r.width/2),dy=oy-(r.top+r.height/2);const rot=(i%2?1:-1)*(14+i*5);
+    c.animate(RM?[{opacity:0},{opacity:1}]:[
+      {transform:`translate(${dx}px,${dy}px) scale(.12) rotate(${rot}deg)`,opacity:0,filter:'brightness(3)'},
+      {offset:.55,transform:`translate(${dx*.3}px,${dy*.3-60}px) scale(1.06) rotate(${-rot/4}deg)`,opacity:1,filter:'brightness(1.6)'},
+      {transform:'none',opacity:1,filter:'none'}],{duration:RM?200:950,delay:RM?0:100+i*110,easing:'cubic-bezier(.2,.75,.2,1)',fill:'backwards'});
+  });
+}
+function showStage(id,ox,oy){
+  fillStage(id);
+  stage.classList.add('show');document.documentElement.style.overflow='hidden';
+  flyIn(ox,oy);sparks(ox,oy);
+  setTimeout(()=>$('#stX').focus({preventScroll:true}),RM?0:400);
+}
+function zoomTo(g){
+  const m=map.getBoundingClientRect(),k=cam.offsetWidth/VB.w;
+  const bs=[g.querySelector('.fy').getBBox(),g.querySelector('.fx').getBBox()];
+  const x0=Math.min(bs[0].x,bs[1].x),y0=Math.min(bs[0].y,bs[1].y)-16,x1=Math.max(bs[0].x+bs[0].width,bs[1].x+bs[1].width),y1=Math.max(bs[0].y+bs[0].height,bs[1].y+bs[1].height);
+  const cx=((x0+x1)/2-VB.x)*k,cy=((y0+y1)/2-VB.y)*k,rw=(x1-x0)*k;
+  const s=Math.min(2.4,Math.max(1.5,(m.width*.42)/Math.max(rw,1)));
+  cam.style.transform=`translate(${m.width/2-s*cx}px,${m.height*.58-s*cy}px) scale(${s})`;
+}
+async function go(id,fromDir){
+  if(busy)return;busy=true;lastFocus=document.activeElement;
+  $('#hint').style.opacity=0;
+  if(cur){await closeZone(true)}
+  const g=$('#z-'+id);cur=id;
+  if(fromDir){map.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});await wait(550)}
+  cam.classList.add('focus');g.classList.add('open');zoomTo(g);
+  await wait(1050);
+  const r=g.getBoundingClientRect();
+  showStage(id,r.left+r.width/2,r.top+r.height*.3);
+  busy=false;
+}
+async function closeZone(quick){
+  if(!cur)return;
+  const g=$('#z-'+cur),r=g.getBoundingClientRect(),ox=r.left+r.width/2,oy=r.top+r.height*.3;
+  if(!quick&&!RM){
+    const cards=[...track.children];
+    cards.forEach((c,i)=>{const b=c.getBoundingClientRect();c.animate([{transform:'none',opacity:1},{transform:`translate(${ox-(b.left+b.width/2)}px,${oy-(b.top+b.height/2)}px) scale(.1)`,opacity:0}],{duration:520,delay:(cards.length-1-i)*50,easing:'cubic-bezier(.6,0,.8,.4)',fill:'forwards'})});
+    await wait(450+cards.length*50);
+  }
+  stage.classList.remove('show');document.documentElement.style.overflow='';
+  g.classList.remove('open');cam.classList.remove('focus');cam.style.transform='';
+  cur=null;
+  if(!quick){await wait(500);lastFocus&&lastFocus.focus&&lastFocus.focus({preventScroll:true})}
+}
+async function switchTo(id){
+  if(busy||id===cur)return;busy=true;
+  const old=$('#z-'+cur);old.classList.remove('open');cur=id;
+  const g=$('#z-'+id);g.classList.add('open');
+  const btn=$(`#stNav [data-n="${id}"]`).getBoundingClientRect();
+  fillStage(id);flyIn(btn.left+btn.width/2,btn.top);sparks(btn.left+btn.width/2,btn.top,20);
+  zoomTo(g);busy=false;
+}
+$('#stX').addEventListener('click',()=>{if(!busy)closeZone(false)});
+$('#stNav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)switchTo(b.dataset.n)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&cur&&!busy)closeZone(false)});
+addEventListener('resize',()=>{if(cur)zoomTo($('#z-'+cur))});
+})();
+</script>
+</body>
+</html>
