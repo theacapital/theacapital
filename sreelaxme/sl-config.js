@@ -4,5 +4,5 @@ window.SL_CFG = {
   url: 'https://gcluualgxtcwyjdnppvd.supabase.co',
   key: 'sb_publishable_r9TCJCbZVxKDjolUCdDOGw_gvygJg1M',
   // admin login: mobile number -> login email in Supabase Auth
-  logins: { '9566558813': 'sreelaxme@theacapital.in' }
+  logins: { '9566558813': 'sreelaxmejewellery@gmail.com' }
 };
