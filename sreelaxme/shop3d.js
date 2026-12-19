@@ -547,9 +547,9 @@ async function go(id, cat) {
   Object.values(tags).forEach(t => t.classList.toggle('dim', t.dataset.z !== id));
   controls.autoRotate = false; controls.enabled = false;
   const v = fit(zones[id].view());
-  await fly(v.pos, v.tgt, 1.3);
+  await fly(v.pos, v.tgt, 0.75);
   zones[id].target = 1;
-  await wait(800);
+  await wait(150);
   const [x, y] = screenOf(fit(zones[id].view()).tgt);
   SL.openStage(id, x, y, cat);
   busy = false;
@@ -560,7 +560,7 @@ SL.onClose = async () => {
   if (!cur) return;
   zones[cur].target = 0; const back = saved; cur = null;
   Object.values(tags).forEach(t => t.classList.remove('dim')); box.classList.remove('focus');
-  if (back) await fly(back.pos, back.tgt, 1.2);
+  if (back) await fly(back.pos, back.tgt, 0.7);
   controls.enabled = true; controls.autoRotate = back ? back.rot : true; syncBtns();
 };
 
@@ -596,12 +596,13 @@ function resize() {
 }
 new ResizeObserver(resize).observe(box); resize();
 camera.position.copy(defaultPos()).multiplyScalar(1.6).setY(12);
+const STG = document.getElementById('stage');
 let visible = true; new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(box);
 const clock = new THREE.Clock(); let first = true;
 const tmp = new THREE.Vector3();
 function frame() {
   requestAnimationFrame(frame);
-  if (!visible && !tw) return;
+  if ((!visible || STG.classList.contains('show')) && !tw) return;
   const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
   if (tw) { const k = Math.min(1, (performance.now() - tw.s) / tw.d); const e = ease(k); camera.position.lerpVectors(tw.p0, tw.p1, e); controls.target.lerpVectors(tw.t0, tw.t1, e); if (k >= 1) { const r = tw.res; tw = null; r(); } }
   else controls.update();

@@ -255,7 +255,7 @@ html{scroll-padding-top:calc(var(--tbh) + 12px)}
 .stage{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .4s;background:var(--nap),
   radial-gradient(60% 45% at 50% 55%,rgba(63,167,122,.35),transparent 70%),
   repeating-linear-gradient(0deg,rgba(227,189,98,.05) 0 1px,transparent 1px 44px),repeating-linear-gradient(90deg,rgba(227,189,98,.05) 0 1px,transparent 1px 44px),
-  rgba(5,36,26,.97);backdrop-filter:blur(8px)}
+  rgba(5,36,26,.985)}
 .stage.show{opacity:1;pointer-events:auto}
 .st-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:18px clamp(18px,3vw,48px) 4px;width:100%}
 .st-head h2{font-family:var(--serif);font-weight:600;font-size:clamp(30px,5vw,48px);color:var(--ivory);line-height:1.05}
@@ -384,8 +384,11 @@ footer a{color:var(--gold)}
 .art.photo{width:230px;height:230px}.art.photo img{object-fit:cover;border-radius:18px;box-shadow:0 18px 34px -14px rgba(0,0,0,.75),0 0 0 1px rgba(227,189,98,.35)}
 footer .admin-link{opacity:.55}footer .admin-link:hover{opacity:1}
 .track .empty{margin:auto;color:var(--mut);text-align:center;padding:40px 20px}
+/* speed: no endless per-card effects inside the product grid */
+.track .card::before{display:none}
+.track .card{content-visibility:auto;contain-intrinsic-size:auto 300px}
 /* stage as a multi-row grid (no single-line scrolling) */
-.track{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));grid-auto-rows:max-content;gap:14px;overflow-x:hidden;overflow-y:auto;scroll-snap-type:none;
+.track{display:grid;grid-template-columns:repeat(auto-fill,minmax(max(150px,calc((100% - 42px)/4)),1fr));grid-auto-rows:max-content;gap:14px;max-width:1180px;width:100%;margin:0 auto;overflow-x:hidden;overflow-y:auto;scroll-snap-type:none;
   align-items:stretch;align-content:start;justify-content:stretch;padding:8px clamp(14px,3vw,48px) 20px;overscroll-behavior:contain}
 .track .card{width:auto;padding:7px 7px 9px;border-radius:16px;scroll-snap-align:none;display:flex;flex-direction:column}
 .track .ask{margin-top:auto!important}.track .card h3{margin-bottom:7px}
@@ -1178,10 +1181,10 @@ function fillStage(id){
 function flyIn(ox,oy){
   [...track.children].forEach((c,i)=>{
     const r=c.getBoundingClientRect();const dx=ox-(r.left+r.width/2),dy=oy-(r.top+r.height/2);const rot=(i%2?1:-1)*(14+i*5);
+    if(i>11){c.animate([{opacity:0},{opacity:1}],{duration:200,delay:250,fill:'backwards'});return}
     c.animate(RM?[{opacity:0},{opacity:1}]:[
-      {transform:`translate(${dx}px,${dy}px) scale(.12) rotate(${rot}deg)`,opacity:0,filter:'brightness(3)'},
-      {offset:.55,transform:`translate(${dx*.3}px,${dy*.3-60}px) scale(1.06) rotate(${-rot/4}deg)`,opacity:1,filter:'brightness(1.6)'},
-      {transform:'none',opacity:1,filter:'none'}],{duration:RM?200:950,delay:RM?0:100+Math.min(i,14)*60,easing:'cubic-bezier(.2,.75,.2,1)',fill:'backwards'});
+      {transform:`translate(${dx*.25}px,${dy*.25}px) scale(.6)`,opacity:0},
+      {transform:'none',opacity:1}],{duration:RM?150:380,delay:RM?0:i*25,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'});
   });
 }
 SL.openStage=(id,ox,oy,cat)=>{
@@ -1195,9 +1198,9 @@ async function closeStage(){
   if(!cur||busy)return;busy=true;
   const[ox,oy]=orig;
   if(!RM){const cards=[...track.children];
-    cards.forEach((c,i)=>{const b=c.getBoundingClientRect();c.animate([{transform:'none',opacity:1},{transform:`translate(${ox-(b.left+b.width/2)}px,${oy-(b.top+b.height/2)}px) scale(.1)`,opacity:0}],{duration:520,delay:Math.max(0,Math.min(cards.length,14)-1-i)*40,easing:'cubic-bezier(.6,0,.8,.4)',fill:'forwards'})});
-    await wait(450+Math.min(cards.length,14)*40);}
-  stage.classList.remove('show');document.documentElement.style.overflow='';
+    stage.animate([{opacity:1},{opacity:0}],{duration:200,fill:'forwards'});
+    await wait(200);}
+  stage.classList.remove('show');stage.getAnimations().forEach(x=>x.cancel());document.documentElement.style.overflow='';
   cur=null;busy=false;
   SL.onClose&&SL.onClose();
   lastFocus&&lastFocus.focus&&lastFocus.focus({preventScroll:true});
@@ -1214,7 +1217,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)closeStage()});
 })();
 </script>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
-<script type="module" src="./shop3d.js?v=8"></script>
+<script type="module" src="./shop3d.js?v=9"></script>
 <script>setTimeout(()=>{const m=document.getElementById('map');if(!m.classList.contains('ready'))m.classList.add('nogl')},12000)</script>
 </body>
 </html>
