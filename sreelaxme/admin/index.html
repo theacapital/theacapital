@@ -182,7 +182,7 @@ const CATS={Gold:['Necklaces','Haram','Chains','Earrings','Bangles & Kada','Ring
 const METALS=['22K · 916 gold','18K gold','92.5 silver','999 silver','Diamond · 18K gold','Diamond · 18K white gold'];
 
 /* ---------- auth ---------- */
-const toEmail=u=>{u=u.trim();if(u.includes('@'))return u.toLowerCase();const d=u.replace(/\D/g,'').slice(-10);return 'sl'+d+'@theacapital.in'};
+const toEmail=u=>{u=u.trim();if(u.includes('@'))return u.toLowerCase();const d=u.replace(/\D/g,'').slice(-10);return ((window.SL_CFG||{}).logins||{})[d]||('sl'+d+'@theacapital.in')};
 async function boot(){
   const {data:{session}}=await sb.auth.getSession();
   if(!session){$('#login').classList.remove('hidden');$('#app').classList.add('hidden');return}

@@ -170,5 +170,5 @@ insert into public.sl_items (zone,position,name,category,metal,weight,image_url,
 
 -- make the shop's login an admin (run AFTER adding the user in Authentication > Users)
 insert into public.sl_admins (user_id)
-select id from auth.users where email = 'sl9566558813@theacapital.in'
+select id from auth.users where email = 'sreelaxme@theacapital.in'
 on conflict do nothing;
