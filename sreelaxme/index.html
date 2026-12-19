@@ -942,13 +942,17 @@ const A={
           ['Diamond Station Chain','',DIA,'',()=>extra('diachain'),'Diamond Chains'],
           ['Bridal Diamond Set','',DIA,'',()=>bustOf(DIAZ(necklace('choker'))+necklace('diamond')),'Bridal Diamond Sets'],
           ['Diamond Mookuthi','',DIA,'',()=>nosepin('dia',G.silver),'Diamond Nose Pins']],
-  silver:[['Silver Rope Chain','',SIL,'',()=>SILV(chainArt('rope')),'Silver Chains'],
-          ['Silver Kolusu','',SIL,'approx. 60 g (pair)',()=>silverArt('kolusu'),'Silver Anklets'],
-          ['Silver Metti','',SIL,'approx. 8 g (pair)',()=>silverArt('metti'),'Metti / Toe Rings'],
+  silver:[['Silver Rope Chain','',SIL,'',()=>'','Silver Chains','img/p/silver-rope-chain.webp'],
+          ['Silver Kolusu','',SIL,'approx. 60 g (pair)',()=>'','Silver Anklets','img/p/silver-kolusu.webp'],
+          ['Silver Metti','',SIL,'approx. 8 g (pair)',()=>'','Metti / Toe Rings','img/p/silver-metti.webp'],
           ['Silver Stone Ring','',SIL,'',()=>SILV(ring('emerald')),'Silver Rings'],
-          ['Silver Bracelet','',SIL,'',()=>SILV(chainArt('bracelet')),'Silver Bracelets'],
-          ['Silver Bangles','',SIL,'',()=>SILV(bangle('plain')),'Silver Bangles'],
-          ['Silver Jhumka','',SIL,'',()=>SILV(earring('jhumka')),'Silver Earrings']],
+          ['Silver Bracelet','',SIL,'',()=>'','Silver Bracelets','img/p/silver-bracelet.webp'],
+          ['Silver Bangles','',SIL,'',()=>'','Silver Bangles','img/p/silver-bangles.webp'],
+          ['Silver Jhumka','',SIL,'',()=>'','Silver Earrings','img/p/silver-jhumka.webp'],
+          ['Silver Floral Hoop Earrings','',SIL,'',()=>'','Silver Earrings','img/p/silver-floral-hoop-earrings.webp'],
+          ['Silver Signet Ring','',SIL,'',()=>'','Silver Rings','img/p/silver-signet-ring.webp'],
+          ['Silver Curb Chain','',SIL,'',()=>'','Silver Chains','img/p/silver-curb-chain.webp'],
+          ['Silver Filigree Ghungroo Kolusu','',SIL,'',()=>'','Silver Anklets','img/p/silver-filigree-ghungroo-kolusu.webp']],
   vault:[['1 g Gold Coin','',GOLD,'1 g',()=>coin('1 g'),'Gold Coin 22 carat'],
           ['2 g Gold Coin','',GOLD,'2 g',()=>coin('2 g'),'Gold Coin 22 carat'],
           ['4 g Gold Coin','',GOLD,'4 g',()=>coin('4 g'),'Gold Coin 22 carat'],
@@ -989,7 +993,7 @@ const where=key=>{for(const z of ZONES){const i=A[z.id].findIndex(it=>it[5]===ke
 const SL=window.SL={ZONES,ZM,A};
 const SW={Gold:'g','Silver':'s','Diamond':'d','Silver Articles':'s','Gold Coin · 22 carat':'g'};
 const renderDir=()=>{$('#dir').innerHTML=DEPTS.map(([en,ta,cats],k)=>`<details class="grp" name="grp"${k?'':' open'}><summary><i class="sw ${SW[en]}"></i><span>${en}</span><em>${cats.length}</em><b class="chev"></b></summary><div class="cats">${cats.map(c=>{const[z]=where(c[2]||c[0]);return z?`<button class="dc" data-z="${z.id}" data-c="${c[2]||c[0]}"><span>${c[0]}</span><b>${z.no}</b></button>`:''}).join('')}</div></details>`).join('')};renderDir();
-const IMGMAP=SL.imgMap={'ruby-mookuthi':'img/p/ruby-mookuthi.webp','emerald-mookuthi':'img/p/emerald-mookuthi.webp','ruby-stone-ring':'img/p/ruby-stone-ring.webp','gents-plate-ring':'img/p/gents-plate-ring.webp','lakshmi-pendant':'img/p/lakshmi-pendant.webp','temple-jhumka':'img/p/peacock-jhumka.webp','chandbali':'img/p/ruby-pearl-chandbali.webp','ruby-drops':'img/p/emerald-flower-drops.webp','bridal-jhumka':'img/p/ruby-pearl-jhumka.webp','plain-gold-bangles':'img/p/braided-bead-bangles.webp','stone-bangles':'img/p/ruby-pearl-kada.webp','broad-antique-bangles':'img/p/filigree-broad-bangles.webp','gold-kada':'img/p/peacock-nakshi-kada.webp','gold-link-bracelet':'img/p/two-tone-hammered-bracelet.webp','bridal-temple-set':'img/p/filigree-panel-bridal-necklace.webp','lakshmi-kasu-malai':'img/p/lakshmi-kasu-malai.webp','manga-malai':'img/p/manga-malai.webp','ruby-addigai':'img/p/ruby-addigai.webp','emerald-necklace':'img/p/emerald-necklace.webp','gold-beads-necklace':'img/p/peacock-choker.webp','temple-haram':'img/p/ruby-pearl-haram.webp','long-kasu-haram':'img/p/peacock-emerald-haram.webp','rope-chain':'img/p/rope-chain.webp','box-chain':'img/p/peacock-mugappu-chain.webp','bold-curb-chain':'img/p/curb-chain-with-textured-bars.webp'};
+const IMGMAP=SL.imgMap={'silver-rope-chain':'img/p/silver-rope-chain.webp','silver-kolusu':'img/p/silver-kolusu.webp','silver-metti':'img/p/silver-metti.webp','silver-bracelet':'img/p/silver-bracelet.webp','silver-bangles':'img/p/silver-bangles.webp','silver-jhumka':'img/p/silver-jhumka.webp','ruby-mookuthi':'img/p/ruby-mookuthi.webp','emerald-mookuthi':'img/p/emerald-mookuthi.webp','ruby-stone-ring':'img/p/ruby-stone-ring.webp','gents-plate-ring':'img/p/gents-plate-ring.webp','lakshmi-pendant':'img/p/lakshmi-pendant.webp','temple-jhumka':'img/p/peacock-jhumka.webp','chandbali':'img/p/ruby-pearl-chandbali.webp','ruby-drops':'img/p/emerald-flower-drops.webp','bridal-jhumka':'img/p/ruby-pearl-jhumka.webp','plain-gold-bangles':'img/p/braided-bead-bangles.webp','stone-bangles':'img/p/ruby-pearl-kada.webp','broad-antique-bangles':'img/p/filigree-broad-bangles.webp','gold-kada':'img/p/peacock-nakshi-kada.webp','gold-link-bracelet':'img/p/two-tone-hammered-bracelet.webp','bridal-temple-set':'img/p/filigree-panel-bridal-necklace.webp','lakshmi-kasu-malai':'img/p/lakshmi-kasu-malai.webp','manga-malai':'img/p/manga-malai.webp','ruby-addigai':'img/p/ruby-addigai.webp','emerald-necklace':'img/p/emerald-necklace.webp','gold-beads-necklace':'img/p/peacock-choker.webp','temple-haram':'img/p/ruby-pearl-haram.webp','long-kasu-haram':'img/p/peacock-emerald-haram.webp','rope-chain':'img/p/rope-chain.webp','box-chain':'img/p/peacock-mugappu-chain.webp','bold-curb-chain':'img/p/curb-chain-with-textured-bars.webp'};
 LIVE.items.then(rows=>{if(!rows||!rows.length)return;
   const by={};rows.forEach(r=>{if(r.seed_slug&&r.image_url&&r.image_url!=='img/'+r.seed_slug+'.webp')IMGMAP[r.seed_slug]=r.image_url;if(r.hidden||!ZM[r.zone])return;(by[r.zone]=by[r.zone]||[]).push(r)});
   ZONES.forEach(z=>{const L=by[z.id]||[];A[z.id].length=0;L.forEach(r=>A[z.id].push([r.name,'',r.metal,r.weight,null,r.category,r.image_url]))});

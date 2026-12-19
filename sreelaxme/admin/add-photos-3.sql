@@ -31,3 +31,15 @@ insert into public.sl_items (zone,position,name,category,metal,weight,image_url)
 insert into public.sl_items (zone,position,name,category,metal,weight,image_url) select 'bangles',11,'Floral Screw Kada Pair','Bangles & Kada','22K · 916 gold','','img/p/floral-screw-kada-pair.webp' where not exists (select 1 from public.sl_items where zone='bangles' and name='Floral Screw Kada Pair');
 insert into public.sl_items (zone,position,name,category,metal,weight,image_url) select 'chains',12,'Flower Ghungroo Anklet','Anklets','22K · 916 gold','','img/p/flower-ghungroo-anklet.webp' where not exists (select 1 from public.sl_items where zone='chains' and name='Flower Ghungroo Anklet');
 insert into public.sl_items (zone,position,name,category,metal,weight,image_url) select 'kids',5,'Baby Cuff, Bracelet & Bell Chain Set','Baby Jewellery','22K · 916 gold','','img/p/baby-cuff-bracelet-bell-chain-set.webp' where not exists (select 1 from public.sl_items where zone='kids' and name='Baby Cuff, Bracelet & Bell Chain Set');
+
+-- Sree Laxme: 10 real silver photos
+update public.sl_items set image_url='img/p/silver-rope-chain.webp' where zone='silver' and name='Silver Rope Chain';
+update public.sl_items set image_url='img/p/silver-kolusu.webp' where zone='silver' and name='Silver Kolusu';
+update public.sl_items set image_url='img/p/silver-metti.webp' where zone='silver' and name='Silver Metti';
+update public.sl_items set image_url='img/p/silver-bracelet.webp' where zone='silver' and name='Silver Bracelet';
+update public.sl_items set image_url='img/p/silver-bangles.webp' where zone='silver' and name='Silver Bangles';
+update public.sl_items set image_url='img/p/silver-jhumka.webp' where zone='silver' and name='Silver Jhumka';
+insert into public.sl_items (zone,position,name,category,metal,weight,image_url) select 'silver',7,'Silver Floral Hoop Earrings','Silver Earrings','Silver','','img/p/silver-floral-hoop-earrings.webp' where not exists (select 1 from public.sl_items where zone='silver' and name='Silver Floral Hoop Earrings');
+insert into public.sl_items (zone,position,name,category,metal,weight,image_url) select 'silver',8,'Silver Signet Ring','Silver Rings','Silver','','img/p/silver-signet-ring.webp' where not exists (select 1 from public.sl_items where zone='silver' and name='Silver Signet Ring');
+insert into public.sl_items (zone,position,name,category,metal,weight,image_url) select 'silver',9,'Silver Curb Chain','Silver Chains','Silver','','img/p/silver-curb-chain.webp' where not exists (select 1 from public.sl_items where zone='silver' and name='Silver Curb Chain');
+insert into public.sl_items (zone,position,name,category,metal,weight,image_url) select 'silver',10,'Silver Filigree Ghungroo Kolusu','Silver Anklets','Silver','','img/p/silver-filigree-ghungroo-kolusu.webp' where not exists (select 1 from public.sl_items where zone='silver' and name='Silver Filigree Ghungroo Kolusu');
