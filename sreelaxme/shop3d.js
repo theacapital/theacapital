@@ -25,14 +25,14 @@ try {
 }
 renderer.setPixelRatio(Math.min(devicePixelRatio, MOB ? 1.5 : 2));
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 0.95;
+renderer.toneMappingExposure = 1.12;
 
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0xf4f9f6);
-scene.fog = null;
+scene.background = new THREE.Color(0x07291d);
+scene.fog = new THREE.Fog(0x07291d, 16, 34);
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-scene.environmentIntensity = 0.55;
+scene.environmentIntensity = 0.75;
 
 const camera = new THREE.PerspectiveCamera(40, 1, 0.05, 90);
 const controls = new OrbitControls(camera, canvas);
@@ -53,22 +53,22 @@ const M = {
   gold: new THREE.MeshStandardMaterial({ color: 0xf3c55a, metalness: 1, roughness: 0.2 }),
   goldSoft: new THREE.MeshStandardMaterial({ color: 0xd9a845, metalness: 1, roughness: 0.38 }),
   silver: new THREE.MeshStandardMaterial({ color: 0xeef1f5, metalness: 1, roughness: 0.16 }),
-  lacquer: new THREE.MeshStandardMaterial({ color: 0x3f8b6c, metalness: 0.25, roughness: 0.32 }),
-  lacquer2: new THREE.MeshStandardMaterial({ color: 0x5fa585, metalness: 0.2, roughness: 0.3 }),
-  steel: new THREE.MeshStandardMaterial({ color: 0xf4f7f5, metalness: 0.35, roughness: 0.22 }),
-  velvet: new THREE.MeshStandardMaterial({ color: 0xa9d6be, roughness: 0.55, metalness: 0.05 }),
-  velvetDark: new THREE.MeshStandardMaterial({ color: 0x8cc3a8, roughness: 0.6 }),
-  bust: new THREE.MeshStandardMaterial({ color: 0xe9f1ec, roughness: 0.45 }),
+  lacquer: new THREE.MeshPhysicalMaterial({ color: 0x0c4430, metalness: 0.1, roughness: 0.55, sheen: 1, sheenColor: new THREE.Color(0x2f8a67), sheenRoughness: 0.45 }),
+  lacquer2: new THREE.MeshPhysicalMaterial({ color: 0x125a40, metalness: 0.1, roughness: 0.5, sheen: 1, sheenColor: new THREE.Color(0x3fa77a) }),
+  steel: new THREE.MeshStandardMaterial({ color: 0xcfb57c, metalness: 0.85, roughness: 0.3 }),
+  velvet: new THREE.MeshPhysicalMaterial({ color: 0x0b4a32, roughness: 0.9, sheen: 1, sheenColor: new THREE.Color(0x5fc79a), sheenRoughness: 0.4 }),
+  velvetDark: new THREE.MeshPhysicalMaterial({ color: 0x083a27, roughness: 0.9, sheen: 1, sheenColor: new THREE.Color(0x3fa77a) }),
+  bust: new THREE.MeshPhysicalMaterial({ color: 0x0e4d35, roughness: 0.85, sheen: 1, sheenColor: new THREE.Color(0x6fd3a6) }),
   glass: new THREE.MeshPhysicalMaterial({ color: 0xdff6ff, metalness: 0, roughness: 0.02, transparent: true, opacity: 0.07, envMapIntensity: 0.7, depthWrite: false }),
   ruby: new THREE.MeshStandardMaterial({ color: 0xd0123a, metalness: 0.1, roughness: 0.06, emissive: 0x3a000c }),
   em: new THREE.MeshStandardMaterial({ color: 0x12a05c, metalness: 0.1, roughness: 0.06, emissive: 0x002a12 }),
   dia: new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: 0.95, roughness: 0.02, envMapIntensity: 3 }),
   pearl: new THREE.MeshStandardMaterial({ color: 0xf6efe0, metalness: 0.1, roughness: 0.32 }),
   black: new THREE.MeshStandardMaterial({ color: 0x0b0b0e, metalness: 0.3, roughness: 0.25 }),
-  floor: new THREE.MeshStandardMaterial({ color: 0xf6f7f4, metalness: 0.05, roughness: 0.22 }),
+  floor: new THREE.MeshStandardMaterial({ color: 0x0f3a2a, metalness: 0.2, roughness: 0.18 }),
   led: new THREE.MeshBasicMaterial({ color: hdr(0xfff1c8, 1.5) }),
-  ledSoft: new THREE.MeshBasicMaterial({ color: new THREE.Color(0x2f8a67) }),
-  cyan: new THREE.MeshBasicMaterial({ color: new THREE.Color(0x14a38b), transparent: true, opacity: 0.9 }),
+  ledSoft: new THREE.MeshBasicMaterial({ color: hdr(0xe6c068, 1.3) }),
+  cyan: new THREE.MeshBasicMaterial({ color: hdr(0x5fe0b4, 1.2), transparent: true, opacity: 0.9 }),
   green: new THREE.MeshBasicMaterial({ color: new THREE.Color(0x18c07a) })
 };
 
@@ -79,8 +79,8 @@ function radialTex(inner, outer) {
   g.addColorStop(0, inner); g.addColorStop(1, outer); x.fillStyle = g; x.fillRect(0, 0, 128, 128);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
-const T_SHADOW = radialTex('rgba(20,70,50,.45)', 'rgba(20,70,50,0)');
-const T_GLOW = radialTex('rgba(127,196,163,.8)', 'rgba(127,196,163,0)');
+const T_SHADOW = radialTex('rgba(0,15,8,.55)', 'rgba(0,15,8,0)');
+const T_GLOW = radialTex('rgba(230,192,104,.7)', 'rgba(230,192,104,0)');
 const T_GLOWG = radialTex('rgba(77,255,154,.9)', 'rgba(77,255,154,0)');
 
 /* ---------------- helpers ---------------- */
@@ -162,15 +162,15 @@ const floor = mesh(new THREE.PlaneGeometry(W, D), M.floor, 0, 0, 0, room); floor
   for (let x = -W / 2; x <= W / 2 + 1e-6; x += 0.75) pos.push(x, 0.003, -D / 2, x, 0.003, D / 2);
   for (let z = -D / 2; z <= D / 2 + 1e-6; z += 0.75) pos.push(-W / 2, 0.003, z, W / 2, 0.003, z);
   const gg = new THREE.BufferGeometry(); gg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-  room.add(new THREE.LineSegments(gg, new THREE.LineBasicMaterial({ color: 0x1e6b50, transparent: true, opacity: 0.1 })));
+  room.add(new THREE.LineSegments(gg, new THREE.LineBasicMaterial({ color: 0xd9b25a, transparent: true, opacity: 0.14 })));
   const plat = mesh(new THREE.RingGeometry(8.2, 8.26, 128), M.ledSoft, 0, 0.002, 0, room); plat.rotation.x = -Math.PI / 2;
   const plat2 = mesh(new THREE.RingGeometry(8.6, 8.62, 128), M.cyan, 0, 0.002, 0, room); plat2.rotation.x = -Math.PI / 2;
-  const base = mesh(new THREE.CircleGeometry(8.2, 96), new THREE.MeshStandardMaterial({ color: 0xe7f1eb, metalness: 0.05, roughness: 0.6 }), 0, -0.01, 0, room); base.rotation.x = -Math.PI / 2;
+  const base = mesh(new THREE.CircleGeometry(8.2, 96), new THREE.MeshStandardMaterial({ color: 0x0a3022, metalness: 0.1, roughness: 0.4 }), 0, -0.01, 0, room); base.rotation.x = -Math.PI / 2;
 }
 // walls (fade when the camera is outside them, like a dollhouse)
 const walls = [];
 function wall(parts, center, normal) {
-  const mat = new THREE.MeshStandardMaterial({ color: 0xe4f2ea, roughness: 0.5, metalness: 0.05, transparent: true });
+  const mat = new THREE.MeshPhysicalMaterial({ color: 0x0d4732, roughness: 0.92, sheen: 1, sheenColor: new THREE.Color(0x3fa77a), sheenRoughness: 0.5, transparent: true });
   const stripMat = M.ledSoft.clone(); stripMat.transparent = true;
   const grp = new THREE.Group(); room.add(grp);
   parts.forEach(([w, h, d, x, y, z]) => mesh(BX(w, h, d), mat, x, y, z, grp));
@@ -188,8 +188,9 @@ function strip(w, x, y, z, ry, wobj) { const m = mesh(BX(w, 0.012, 0.012), wobj.
 // back wall emblem
 {
   const g = new THREE.Group(); g.position.set(0, 2.95, -D / 2 + 0.03); wb.grp.add(g);
-  mesh(new THREE.TorusGeometry(0.24, 0.012, 10, 64), M.led, 0, 0, 0, g);
-  mesh(new THREE.TorusGeometry(0.3, 0.004, 8, 64), wb.stripMat, 0, 0, 0, g);
+  mesh(new THREE.TorusGeometry(0.34, 0.012, 10, 64), M.led, 0, 0, 0, g);
+  mesh(new THREE.TorusGeometry(0.4, 0.004, 8, 64), wb.stripMat, 0, 0, 0, g);
+  const img = new Image(); img.onload = () => { const c = document.createElement('canvas'); c.width = 512; c.height = 660; c.getContext('2d').drawImage(img, 0, 0, 512, 660); const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 4; const p = new THREE.Mesh(new THREE.PlaneGeometry(0.46, 0.593), new THREE.MeshBasicMaterial({ map: tx, transparent: true, toneMapped: false })); p.position.z = 0.01; g.add(p); }; img.src = './logo.svg';
 }
 // entrance: glass doors + gate glow
 {
@@ -203,7 +204,7 @@ const halo = new THREE.Group(); halo.position.set(0, 3.25, 0); room.add(halo);
 mesh(new THREE.TorusGeometry(2.4, 0.018, 10, 160), M.led, 0, 0, 0, halo).rotation.x = Math.PI / 2;
 const haloC = mesh(new THREE.TorusGeometry(2.6, 0.006, 8, 160), M.cyan, 0, -0.05, 0, halo); haloC.rotation.x = Math.PI / 2;
 // lights
-scene.add(new THREE.HemisphereLight(0xffffff, 0xcfe3d7, 0.9));
+scene.add(new THREE.HemisphereLight(0xfff3dc, 0x0c3324, 0.8));
 const key = new THREE.DirectionalLight(0xffffff, 1.7); key.position.set(4, 9, 7); scene.add(key);
 [[-3.5, 2.9, -2.5], [3.5, 2.9, -2.5], [-3, 2.9, 2.2], [3, 2.9, 2.2], [0, 2.9, 0]].forEach(p => { const l = new THREE.PointLight(0xfff4dc, 5, 8, 2); l.position.set(...p); scene.add(l); });
 
@@ -483,7 +484,7 @@ let composer, bloom;
 function setupComposer(w, h) {
   composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
-  bloom = new UnrealBloomPass(new THREE.Vector2(w, h), 0.12, 0.3, 1.0);
+  bloom = new UnrealBloomPass(new THREE.Vector2(w, h), 0.32, 0.45, 0.88);
   composer.addPass(bloom); composer.addPass(new OutputPass());
 }
 function resize() {
