@@ -179,3 +179,34 @@ insert into public.sl_items (zone,position,name,category,metal,weight,image_url,
 insert into public.sl_admins (user_id)
 select id from auth.users where email = 'sreelaxme@theacapital.in'
 on conflict do nothing;
+-- Sree Laxme: 30 new jewellery photos (rings, bracelets, bangles, pendants)
+update public.sl_items set image_url='img/p/ruby-stone-ring.webp' where zone='rings' and name='Ruby Stone Ring';
+insert into public.sl_items (zone,position,name,category,metal,weight,image_url) values ('rings',7,'Filigree Star Ring','Rings','22K · 916 gold','','img/p/filigree-star-ring.webp');
+insert into public.sl_items (zone,position,name,category,metal,weight,image_url) values ('rings',8,'Lotus Ghungroo Ring','Rings','22K · 916 gold','','img/p/lotus-ghungroo-ring.webp');
+insert into public.sl_items (zone,position,name,category,metal,weight,image_url) values ('rings',9,'Lotus Enamel Ring','Rings','22K · 916 gold','','img/p/lotus-enamel-ring.webp');
+insert into public.sl_items (zone,position,name,category,metal,weight,image_url) values ('rings',10,'Wave Band Ring','Rings','22K · 916 gold','','img/p/wave-band-ring.webp');
+update public.sl_items set image_url='img/p/gents-plate-ring.webp' where zone='rings' and name='Gents Plate Ring';
+insert into public.sl_items (zone,position,name,category,metal,weight,image_url) values ('rings',11,'Emerald Stone Ring','Rings','22K · 916 gold','','img/p/emerald-stone-ring.webp');
+insert into public.sl_items (zone,position,name,category,metal,weight,image_url) values ('rings',12,'Filigree Dome Ring','Rings','22K · 916 gold','','img/p/filigree-dome-ring.webp');
+insert into public.sl_items (zone,position,name,category,metal,weight,image_url) values ('rings',13,'Peacock Signet Ring','Rings','22K · 916 gold','','img/p/peacock-signet-ring.webp');
+insert into public.sl_items (zone,position,name,category,metal,weight,image_url) values ('rings',14,'Twisted Bead Band','Rings','22K · 916 gold','','img/p/twisted-bead-band.webp');
+insert into public.sl_items (zone,position,name,category,metal,weight,image_url) values ('bangles',9,'Ruby & Pearl Bangle','Bangles & Kada','22K · 916 gold','','img/p/ruby-pearl-bangle.webp');
+insert into public.sl_items (zone,position,name,category,metal,weight,image_url) values ('rings',15,'Peacock Ghungroo Bracelet','Bracelets','22K · 916 gold','','img/p/peacock-ghungroo-bracelet.webp');
+insert into public.sl_items (zone,position,name,category,metal,weight,image_url) values ('rings',16,'Filigree Panel Bracelet','Bracelets','22K · 916 gold','','img/p/filigree-panel-bracelet.webp');
+insert into public.sl_items (zone,position,name,category,metal,weight,image_url) values ('rings',17,'Hammered Oval Link Bracelet','Bracelets','22K · 916 gold','','img/p/hammered-oval-link-bracelet.webp');
+insert into public.sl_items (zone,position,name,category,metal,weight,image_url) values ('rings',18,'Filigree Ball Bracelet','Bracelets','22K · 916 gold','','img/p/filigree-ball-bracelet.webp');
+insert into public.sl_items (zone,position,name,category,metal,weight,image_url) values ('bangles',10,'Lotus Enamel Bangle','Bangles & Kada','22K · 916 gold','','img/p/lotus-enamel-bangle.webp');
+insert into public.sl_items (zone,position,name,category,metal,weight,image_url) values ('rings',19,'Emerald Flower Bracelet','Bracelets','22K · 916 gold','','img/p/emerald-flower-bracelet.webp');
+insert into public.sl_items (zone,position,name,category,metal,weight,image_url) values ('rings',20,'Chevron Link Bracelet','Bracelets','22K · 916 gold','','img/p/chevron-link-bracelet.webp');
+update public.sl_items set image_url='img/p/lakshmi-pendant.webp' where zone='rings' and name='Lakshmi Pendant';
+insert into public.sl_items (zone,position,name,category,metal,weight,image_url) values ('rings',21,'Wave Link Bracelet','Bracelets','22K · 916 gold','','img/p/wave-link-bracelet.webp');
+insert into public.sl_items (zone,position,name,category,metal,weight,image_url) values ('rings',22,'Lakshmi Kasu Bracelet','Bracelets','22K · 916 gold','','img/p/lakshmi-kasu-bracelet.webp');
+insert into public.sl_items (zone,position,name,category,metal,weight,image_url) values ('rings',23,'Lakshmi Kasu Pendant','Pendants','22K · 916 gold','','img/p/lakshmi-kasu-pendant.webp');
+insert into public.sl_items (zone,position,name,category,metal,weight,image_url) values ('rings',24,'Emerald Flower Pendant','Pendants','22K · 916 gold','','img/p/emerald-flower-pendant.webp');
+insert into public.sl_items (zone,position,name,category,metal,weight,image_url) values ('rings',25,'Filigree Disc Pendant','Pendants','22K · 916 gold','','img/p/filigree-disc-pendant.webp');
+insert into public.sl_items (zone,position,name,category,metal,weight,image_url) values ('rings',26,'Crescent Star Pendant','Pendants','22K · 916 gold','','img/p/crescent-star-pendant.webp');
+insert into public.sl_items (zone,position,name,category,metal,weight,image_url) values ('rings',27,'Ruby & Pearl Peacock Pendant','Pendants','22K · 916 gold','','img/p/ruby-pearl-peacock-pendant.webp');
+insert into public.sl_items (zone,position,name,category,metal,weight,image_url) values ('rings',28,'Lotus Enamel Pendant','Pendants','22K · 916 gold','','img/p/lotus-enamel-pendant.webp');
+insert into public.sl_items (zone,position,name,category,metal,weight,image_url) values ('rings',29,'Two-Tone Geometric Pendant','Pendants','22K · 916 gold','','img/p/two-tone-geometric-pendant.webp');
+insert into public.sl_items (zone,position,name,category,metal,weight,image_url) values ('rings',30,'Twin Peacock Pendant','Pendants','22K · 916 gold','','img/p/twin-peacock-pendant.webp');
+insert into public.sl_items (zone,position,name,category,metal,weight,image_url) values ('rings',31,'Teardrop Cut-Work Pendant','Pendants','22K · 916 gold','','img/p/teardrop-cut-work-pendant.webp');
