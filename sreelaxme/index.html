@@ -1241,7 +1241,7 @@ const DESC={
  'Thali & Mangalsutra':'A thali chain and mangalsutra made the traditional way.',
  'Anklets':'Anklets with a traditional finish, made to be worn every day.',
  'Baby Jewellery':'A light, comfortable piece for babies and children.',
- 'Gold Coin 22 carat':'A 22K gold coin, a good choice for savings, festivals and gifting.'
+ 'Gold Coin 22 carat':'A 22K (916) gold coin, a good choice for savings, festivals and gifting. Need a 24K (999) coin? Ask us and we will arrange it for you.'
 };
 /* ---------- estimated price: online rate x weight + 12% wastage + 3% GST ---------- */
 const WASTE=.12,GST=.03,STONE_RATE=450,COIN_MAKING={1:200,2:300,4:400,8:800};
@@ -1279,6 +1279,7 @@ function lbShow(i){
   const P=priceOf(it),pr=$('#lbPr');
   if(P)pr.innerHTML=`<table><tr><td>${rateLab[P.k]} today · ${rs(P.r)}/g × ${P.g} g</td><td>${rs(P.metal)}</td></tr>${P.coin?(P.mk?`<tr><td>Making charge</td><td>${rs(P.mk)}</td></tr>`:''):`<tr><td>Wastage ${WASTE*100}%</td><td>${rs(P.wst)}</td></tr>`}${P.sg?`<tr><td>Stones (assorted) · ${rs(STONE_RATE)}/g × ${P.sg} g</td><td>${rs(P.stone)}</td></tr>`:''}<tr><td>GST ${GST*100}%</td><td>${rs(P.tax)}</td></tr><tr class="tot"><td>${P.from?'Starting from':'Estimated price'}</td><td>${rs(P.total)}</td></tr></table><p>Worked out from today's online Coimbatore rate. The final price depends on the exact weight of the piece. Ask us for the best price.</p>`;
   else pr.innerHTML=`<p>${/diamond/i.test(it[2]+' '+it[5])?'Diamond pieces are priced by the stones and the gold weight.':'Price depends on the exact weight.'} Ask us on WhatsApp for the best price.</p>`;
+  if(P&&/^Gold Coin/.test(it[5]||''))pr.insertAdjacentHTML('beforeend','<p><b>24K (999) coin?</b> Priced in 22K here. Ask us and we will arrange a 24K coin for you.</p>');
   $('#lbA').href=wa(askMsg(it,code,P));
   document.querySelector('.lbImg').classList.remove('zoom');
 }
