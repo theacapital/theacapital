@@ -109,7 +109,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 @media (min-width:1025px){.hero{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:clamp(24px,4vw,64px);text-align:left;padding:28px clamp(16px,3vw,48px) 10px}
   .hero .lead{margin-left:0}}
 /* ---------- fixed top bar ---------- */
-:root{--tbh:66px;--tbl:400px}
+:root{--tbh:66px;--tbl:470px}
 .topbar{position:fixed;left:0;right:0;top:0;z-index:58;height:var(--tbh);display:grid;grid-template-columns:var(--tbl) 1fr;
   background:var(--nap),linear-gradient(180deg,rgba(13,70,50,.96),rgba(6,38,27,.96));backdrop-filter:blur(10px);
   border-bottom:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.35);padding-top:env(safe-area-inset-top)}
@@ -133,7 +133,7 @@ body.side-open .menu-btn .bars i:nth-child(3){transform:translateY(-5px) rotate(
 body.side-open .menu-btn .chev{transform:rotate(225deg);margin:3px 0 0}
 .tb-logo{justify-self:center;display:flex;align-items:center;gap:9px;text-decoration:none;position:relative}
 .tb-logo .lm{height:50px;width:auto;filter:drop-shadow(0 0 8px rgba(227,189,98,.35));animation:glow 4s ease-in-out infinite}
-.tb-logo .ln{height:24px;width:auto}
+.tb-logo .ln{height:auto;width:clamp(190px,17vw,250px)}
 @keyframes glow{50%{filter:drop-shadow(0 0 14px rgba(246,220,149,.6))}}
 /* ticker */
 .ticker{position:relative;display:flex;align-items:center;min-width:0;overflow:hidden}
@@ -187,13 +187,13 @@ html{scroll-padding-top:calc(var(--tbh) + 12px)}
   .tb-left::before{content:"";width:44px;grid-column:3}
   .menu-btn span{display:none}
   .menu-btn{padding:0 10px;height:40px}
-  .tb-logo .lm{height:42px}.tb-logo .ln{height:19px}
+  .tb-logo .lm{height:42px}.tb-logo .ln{width:min(250px,calc(100vw - 172px))}
   .tk-live{padding:0 10px 0 12px;font-size:9.5px;letter-spacing:.12em}
   .tk-live em{display:none}
   .tk-i{padding:0 16px}.tk-i .v{font-size:14px}
   .side{width:min(90vw,340px);transform:none}
 }
-@media (max-width:380px){.tb-logo .ln{display:none}}
+@media (max-width:340px){.tb-logo .ln{display:none}}
 /* ---------- map ---------- */
 .mapbox{position:relative;margin:12px 0 0;padding:0 clamp(8px,2.2vw,36px)}
 .hud{display:flex;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--gold);padding:0 8px 6px;text-transform:uppercase}
@@ -574,7 +574,7 @@ footer .admin-link{opacity:.55}footer .admin-link:hover{opacity:1}
 <header class="topbar" id="topbar">
   <div class="tb-left">
     <button class="menu-btn" id="menuBtn" aria-controls="side" aria-expanded="false" aria-label="Collections menu"><span class="bars"><i></i><i></i><i></i></span><span>Collections</span><b class="chev"></b></button>
-    <a class="tb-logo" href="#top" aria-label="Sree Laxme Jewellery, back to top"><img class="lm" src="logo-mark.svg" alt=""><img class="ln" src="logo-name.svg" alt=""></a>
+    <a class="tb-logo" href="#top" aria-label="Sree Laxme Jewellery, back to top"><img class="lm" src="logo-mark.svg" alt=""><img class="ln" src="logo-name-only.svg" alt=""></a>
   </div>
   <div class="ticker" aria-label="Today's gold and silver rates">
     <div class="tk-live"><i></i><span>Live rate</span><em id="tkDate">Today</em></div>
