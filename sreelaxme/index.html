@@ -1218,7 +1218,7 @@ const renderDir=()=>{$('#dir').innerHTML=DEPTS.map(([en,ta,cats],k)=>`<details c
 const IMGMAP=SL.imgMap={'silver-coins':'img/p/silver-coins.webp','1-g-gold-coin':'img/p/1-g-gold-coin.webp','2-g-gold-coin':'img/p/2-g-gold-coin.webp','4-g-gold-coin':'img/p/4-g-gold-coin.webp','8-g-gold-coin':'img/p/8-g-gold-coin.webp','silver-bars':'img/p/silver-bars.webp','kuthuvilakku':'img/p/kuthuvilakku.webp','pooja-thattu':'img/p/pooja-thattu.webp','kumkum-box':'img/p/kumkum-box.webp','tumbler-bowl-set':'img/p/tumbler-bowl-set.webp','solitaire-ring':'img/p/solitaire-ring.webp','diamond-studs':'img/p/diamond-studs.webp','diamond-necklace':'img/p/diamond-necklace.webp','diamond-bangle':'img/p/diamond-bangle.webp','tennis-bracelet':'img/p/tennis-bracelet.webp','diamond-station-chain':'img/p/diamond-station-chain.webp','bridal-diamond-set':'img/p/bridal-diamond-set.webp','silver-rope-chain':'img/p/silver-rope-chain.webp','silver-kolusu':'img/p/silver-kolusu.webp','silver-metti':'img/p/silver-metti.webp','silver-bracelet':'img/p/silver-bracelet.webp','silver-bangles':'img/p/silver-bangles.webp','silver-jhumka':'img/p/silver-jhumka.webp','ruby-mookuthi':'img/p/ruby-mookuthi.webp','emerald-mookuthi':'img/p/emerald-mookuthi.webp','ruby-stone-ring':'img/p/ruby-stone-ring.webp','gents-plate-ring':'img/p/gents-plate-ring.webp','lakshmi-pendant':'img/p/lakshmi-pendant.webp','temple-jhumka':'img/p/peacock-jhumka.webp','chandbali':'img/p/ruby-pearl-chandbali.webp','ruby-drops':'img/p/emerald-flower-drops.webp','bridal-jhumka':'img/p/ruby-pearl-jhumka.webp','plain-gold-bangles':'img/p/braided-bead-bangles.webp','stone-bangles':'img/p/ruby-pearl-kada.webp','broad-antique-bangles':'img/p/filigree-broad-bangles.webp','gold-kada':'img/p/peacock-nakshi-kada.webp','gold-link-bracelet':'img/p/two-tone-hammered-bracelet.webp','bridal-temple-set':'img/p/filigree-panel-bridal-necklace.webp','lakshmi-kasu-malai':'img/p/lakshmi-kasu-malai.webp','manga-malai':'img/p/manga-malai.webp','ruby-addigai':'img/p/ruby-addigai.webp','emerald-necklace':'img/p/emerald-necklace.webp','gold-beads-necklace':'img/p/peacock-choker.webp','temple-haram':'img/p/ruby-pearl-haram.webp','long-kasu-haram':'img/p/peacock-emerald-haram.webp','rope-chain':'img/p/rope-chain.webp','box-chain':'img/p/peacock-mugappu-chain.webp','bold-curb-chain':'img/p/curb-chain-with-textured-bars.webp'};
 LIVE.items.then(rows=>{if(!rows||!rows.length)return;
   const by={};rows.forEach(r=>{if(r.seed_slug&&r.image_url&&r.image_url!=='img/'+r.seed_slug+'.webp')IMGMAP[r.seed_slug]=r.image_url;if(r.hidden||!ZM[r.zone])return;(by[r.zone]=by[r.zone]||[]).push(r)});
-  ZONES.forEach(z=>{const L=by[z.id]||[];A[z.id].length=0;L.forEach(r=>A[z.id].push([r.name,'',r.metal,r.weight,null,r.category,r.image_url]))});
+  ZONES.forEach(z=>{const L=by[z.id]||[];A[z.id].length=0;L.forEach(r=>A[z.id].push([r.name,'',r.metal,r.weight,null,r.category,r.image_url,+r.stone_g||0]))});
   renderDir();SL.imgOverride&&SL.imgOverride(IMGMAP);
 });
 const side=$('#side'),mb=$('#menuBtn'),setSide=o=>{document.body.classList.toggle('side-open',o);mb.setAttribute('aria-expanded',o)};
@@ -1255,15 +1255,15 @@ const DESC={
  'Gold Coin 22 carat':'A 22K gold coin, a good choice for savings, festivals and gifting.'
 };
 /* ---------- estimated price: online rate x weight + 12% wastage + 3% GST ---------- */
-const WASTE=.12,GST=.03;
+const WASTE=.12,GST=.03,STONE_RATE=450;
 const rs=n=>'₹'+Math.round(n).toLocaleString('en-IN');
 function priceOf(it){
   const m=it[2]||'',w=it[3]||'',R=window.RATE||{};
   if(/diamond/i.test(m+' '+(it[5]||'')))return null;
   const g=parseFloat((w.match(/([0-9]+(?:\.[0-9]+)?)\s*g\b/)||[])[1]);if(!g)return null;
   const k=/silver/i.test(m)?'silver':/18K/.test(m)?'gold18':'gold22',r=R[k];if(!r)return null;
-  const metal=r*g,wst=metal*WASTE,tax=(metal+wst)*GST;
-  return {g,r,k,metal,wst,tax,total:Math.round(metal+wst+tax),from:/and up|,/.test(w)};
+  const sg=+it[7]||0,stone=sg*STONE_RATE,metal=r*g,wst=metal*WASTE,tax=(metal+wst+stone)*GST;
+  return {g,r,k,metal,wst,sg,stone,tax,total:Math.round(metal+wst+stone+tax),from:/and up|,/.test(w)};
 }
 const rateLab={gold22:'Gold 22K · 916',gold18:'Gold 18K',silver:'Silver'};
 const askMsg=(it,code,P)=>`Hello Sree Laxme Jewellery! I'm interested in ${it[0]} (${it[5]}, design ${code})${P?`, shown at about ${rs(P.total)} on your website`:''}. Please share photos and your best price.`;
@@ -1282,10 +1282,10 @@ function lbShow(i){
   if(src.includes('/p/')){im.onerror=()=>{im.onerror=null;im.src=src};im.src=src.replace('/p/','/hd/')}else im.src=src;
   im.alt=it[0];$('#lbImg')&&0;
   $('#lbC').textContent=`${it[5]} · ${code}`;$('#lbT').textContent=it[0];
-  $('#lbD').innerHTML=`<dt>Metal</dt><dd>${esc(it[2])}</dd><dt>Category</dt><dd>${esc(it[5])}</dd>${it[3]?`<dt>${/order/i.test(it[3])?'Availability':'Weight'}</dt><dd>${esc(it[3])}</dd>`:''}`;
+  $('#lbD').innerHTML=`<dt>Metal</dt><dd>${esc(it[2])}</dd><dt>Category</dt><dd>${esc(it[5])}</dd>${it[3]?`<dt>${/order/i.test(it[3])?'Availability':'Weight'}</dt><dd>${esc(it[3])}</dd>`:''}${+it[7]?`<dt>Stones</dt><dd>Assorted · approx. ${+it[7]} g</dd>`:''}`;
   $('#lbP').textContent=descOf(it);
   const P=priceOf(it),pr=$('#lbPr');
-  if(P)pr.innerHTML=`<table><tr><td>${rateLab[P.k]} today · ${rs(P.r)}/g × ${P.g} g</td><td>${rs(P.metal)}</td></tr><tr><td>Wastage ${WASTE*100}%</td><td>${rs(P.wst)}</td></tr><tr><td>GST ${GST*100}%</td><td>${rs(P.tax)}</td></tr><tr class="tot"><td>${P.from?'Starting from':'Estimated price'}</td><td>${rs(P.total)}</td></tr></table><p>Worked out from today's online Coimbatore rate. The final price depends on the exact weight of the piece. Ask us for the best price.</p>`;
+  if(P)pr.innerHTML=`<table><tr><td>${rateLab[P.k]} today · ${rs(P.r)}/g × ${P.g} g</td><td>${rs(P.metal)}</td></tr><tr><td>Wastage ${WASTE*100}%</td><td>${rs(P.wst)}</td></tr>${P.sg?`<tr><td>Stones (assorted) · ${rs(STONE_RATE)}/g × ${P.sg} g</td><td>${rs(P.stone)}</td></tr>`:''}<tr><td>GST ${GST*100}%</td><td>${rs(P.tax)}</td></tr><tr class="tot"><td>${P.from?'Starting from':'Estimated price'}</td><td>${rs(P.total)}</td></tr></table><p>Worked out from today's online Coimbatore rate. The final price depends on the exact weight of the piece. Ask us for the best price.</p>`;
   else pr.innerHTML=`<p>${/diamond/i.test(it[2]+' '+it[5])?'Diamond pieces are priced by the stones and the gold weight.':'Price depends on the exact weight.'} Ask us on WhatsApp for the best price.</p>`;
   $('#lbA').href=wa(askMsg(it,code,P));
   document.querySelector('.lbImg').classList.remove('zoom');

@@ -394,7 +394,7 @@ create policy "admin delete request photos" on storage.objects for delete to aut
 
 -- Sree Laxme: automatic daily Coimbatore rate (22K/24K/18K gold + silver per gram)
 -- Fetches the public Coimbatore rate pages at 9:30 am, 12:00 pm and 4:00 pm IST and saves them in sl_rates.
--- A rate the admin enters by hand for a day always wins over the automatic one for that day.
+-- The newest entry wins: a rate the admin enters by hand shows until the next automatic update.
 create extension if not exists pg_net;
 create extension if not exists pg_cron;
 
@@ -451,14 +451,7 @@ begin
     m := format('could not read rates (22K %s, silver %s): page layout may have changed', g22, sv);
     insert into public.sl_rate_log(ok, msg) values (false, m); return m;
   end if;
-  if exists (select 1 from public.sl_rates where rate_date = today and source = 'admin') then
-    -- keep the shop's own numbers; only fill the boxes they left empty
-    update public.sl_rates set gold24 = coalesce(gold24, g24), gold22 = coalesce(gold22, g22),
-      gold18 = coalesce(gold18, g18), silver = coalesce(silver, sv)
-      where rate_date = today and source = 'admin';
-    m := format('kept the admin rate for today (market: 22K %s, 18K %s, silver %s)', g22, g18, sv);
-    insert into public.sl_rate_log(ok, msg) values (true, m); return m;
-  end if;
+  -- the newest entry wins: a rate typed in the admin panel shows until the next automatic update
   select * into lastr from public.sl_rates order by rate_date desc, id desc limit 1;
   if found and lastr.rate_date = today and lastr.source = 'auto' then
     update public.sl_rates set gold24 = g24, gold22 = g22, gold18 = g18, silver = sv where id = lastr.id;
@@ -472,13 +465,12 @@ end $$;
 revoke all on function public.sl_rate_fetch() from public, anon, authenticated;
 revoke all on function public.sl_rate_process() from public, anon, authenticated;
 
--- 9:30 am, 12:00 pm and 4:00 pm IST (cron runs in UTC); results are read 3 minutes later
-select cron.schedule('sl-rate-fetch-0930',   '0 4 * * *',   'select public.sl_rate_fetch()');
-select cron.schedule('sl-rate-save-0930',    '3 4 * * *',   'select public.sl_rate_process()');
-select cron.schedule('sl-rate-fetch-1200',   '30 6 * * *',  'select public.sl_rate_fetch()');
-select cron.schedule('sl-rate-save-1200',    '33 6 * * *',  'select public.sl_rate_process()');
-select cron.schedule('sl-rate-fetch-1600',   '30 10 * * *', 'select public.sl_rate_fetch()');
-select cron.schedule('sl-rate-save-1600',    '33 10 * * *', 'select public.sl_rate_process()');
+-- every hour from 9:30 am to 6:30 pm IST (cron runs in UTC); results are read 3 minutes later
+select cron.schedule('sl-rate-fetch-hourly', '0 4-13 * * *', 'select public.sl_rate_fetch()');
+select cron.schedule('sl-rate-save-hourly',  '3 4-13 * * *', 'select public.sl_rate_process()');
 
 -- first run now (the result is saved by running "select public.sl_rate_process();" about 10 seconds later)
 select public.sl_rate_fetch();
+
+alter table public.sl_items add column if not exists stone_g numeric(8,2) not null default 0;
+do $$ begin if not exists (select 1 from pg_constraint where conname = 'sl_items_stone_g_check') then alter table public.sl_items add constraint sl_items_stone_g_check check (stone_g >= 0 and stone_g < 1000); end if; end $$;

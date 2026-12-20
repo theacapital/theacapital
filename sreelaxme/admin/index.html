@@ -130,7 +130,7 @@ h2{font-family:var(--serif);font-size:30px;margin:26px 0 4px}
     <!-- RATES -->
     <section id="t-rates">
       <h2 class="gtext">Today's gold &amp; silver rate</h2>
-      <p class="sub"><b>Automatic:</b> the Coimbatore market rate is saved by itself every day at 9:30 am, 12 pm and 4 pm (marked <b>Auto</b> below).<br>To use your own rate for a day, enter it here and tap <b>Save rate</b>; your rate wins for that day. Delete your entry to go back to the automatic rate.</p>
+      <p class="sub"><b>Automatic:</b> the Coimbatore market rate (22K, 18K and silver) is saved by itself every hour from 9:30 am to 6:30 pm (marked <b>Auto</b> below).<br>To show your own rate, enter it here and tap <b>Save rate</b>. It shows on the website until the next automatic update.</p>
       <form id="rateForm" class="panel">
         <div class="rates">
           <div class="rate"><b>Gold 22K · 916</b><div class="in"><span>₹</span><input name="gold22" inputmode="decimal" type="number" step="0.01" min="0"></div><small>per gram</small></div>
@@ -258,6 +258,7 @@ function renderItems(){
     <div class="f">
       <div><label>Name</label><input data-f="name" value="${esc(it.name)}" maxlength="80"></div>
       <div><label>Weight / details</label><input data-f="weight" value="${esc(it.weight)}" maxlength="60" placeholder="e.g. approx. 12 g"></div>
+      <div><label>Stone weight (g) · 0 = no stones</label><input data-f="stone_g" type="number" inputmode="decimal" step="0.01" min="0" value="${+it.stone_g||0}"></div>
     </div>
     <div class="f" style="grid-column:1/-1;grid-template-columns:1fr 1fr">
       <div><label>Collection</label><select data-f="category">${catOpts(it.category)}</select></div>
@@ -276,7 +277,7 @@ $('#items').addEventListener('input',e=>{const c=e.target.closest('.item');c&&c.
 let photoFor=null;
 $('#items').addEventListener('click',async e=>{
   const b=e.target.closest('[data-a]');if(!b)return;const card=b.closest('.item');const it=ITEMS.find(x=>x.id===card.dataset.id);const a=b.dataset.a;
-  if(a==='save'){const up={updated_at:new Date().toISOString()};card.querySelectorAll('[data-f]').forEach(i=>up[i.dataset.f]=i.value.trim());if(!up.name)return toast('Please enter a name.',true);
+  if(a==='save'){const up={updated_at:new Date().toISOString()};card.querySelectorAll('[data-f]').forEach(i=>up[i.dataset.f]=i.value.trim());up.stone_g=Math.max(0,+up.stone_g||0);if(!up.name)return toast('Please enter a name.',true);
     b.disabled=true;const {error}=await sb.from('sl_items').update(up).eq('id',it.id);b.disabled=false;if(error)return fail(error);Object.assign(it,up);card.classList.remove('dirty');toast('✓ Saved.')}
   if(a==='photo'){photoFor=it;$('#file').value='';$('#file').click()}
   if(a==='hide'){const {error}=await sb.from('sl_items').update({hidden:!it.hidden}).eq('id',it.id);if(error)return fail(error);it.hidden=!it.hidden;renderItems();toast(it.hidden?'Hidden from the website.':'Showing on the website.')}
