@@ -1251,10 +1251,10 @@ function priceOf(it){
   if(/diamond/i.test(m+' '+(it[5]||'')))return null;
   const g=parseFloat((w.match(/([0-9]+(?:\.[0-9]+)?)\s*g\b/)||[])[1]);if(!g)return null;
   const k=/silver/i.test(m)?'silver':/18K/.test(m)?'gold18':'gold22',r=R[k];if(!r)return null;
-  const coin=/^(Gold Coin|Silver Coins|Silver Bars)/.test(it[5]||'');
+  const bar=/\bbars?\b/i.test(it[0]+' '+(it[5]||'')),coin=bar||/^(Gold Coin|Silver Coins)/.test(it[5]||'');
   const sg=+it[7]||0,stone=sg*STONE_RATE,metal=r*g;
-  /* coins and bars: no wastage, a fixed making charge per coin instead */
-  const mk=coin?(k==='silver'?0:(COIN_MAKING[g]??Math.round(g*100))):0,wst=coin?0:metal*WASTE,tax=(metal+wst+mk+stone)*GST;
+  /* coins and bars: no wastage; making charge only on gold coins (none on silver coins, silver bars or gold bars) */
+  const mk=coin&&!bar&&k!=='silver'?(COIN_MAKING[g]??Math.round(g*100)):0,wst=coin?0:metal*WASTE,tax=(metal+wst+mk+stone)*GST;
   return {g,r,k,metal,wst,mk,coin,sg,stone,tax,total:Math.round(metal+wst+mk+stone+tax),from:/and up|,/.test(w)};
 }
 const rateLab={gold22:'Gold 22K · 916',gold18:'Gold 18K',silver:'Silver'};
