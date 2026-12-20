@@ -432,7 +432,7 @@ footer .admin-link{opacity:.55}footer .admin-link:hover{opacity:1}
 .track{display:grid;grid-template-columns:repeat(auto-fill,minmax(max(150px,calc((100% - 42px)/4)),1fr));grid-auto-rows:max-content;gap:14px;max-width:1180px;width:100%;margin:0 auto;overflow-x:hidden;overflow-y:auto;scroll-snap-type:none;
   align-items:stretch;align-content:start;justify-content:stretch;padding:8px clamp(14px,3vw,48px) 20px;overscroll-behavior:contain}
 .track .card{width:auto;padding:7px 7px 9px;border-radius:16px;scroll-snap-align:none;display:flex;flex-direction:column}
-.track .pr{margin-top:auto}.track .pr+.ask{margin-top:6px!important}.track .ask{margin-top:auto!important}.track .card h3{margin-bottom:7px}
+.track .ep{margin-top:auto}.track .ep+.ask{margin-top:6px!important}.track .ask{margin-top:auto!important}.track .card h3{margin-bottom:7px}
 .track .ped{height:auto;aspect-ratio:1;border-radius:11px}
 .track .art,.track .art.photo{width:100%;height:100%;animation:none}
 .track .art.photo img{border-radius:11px}
@@ -442,9 +442,9 @@ footer .admin-link{opacity:.55}footer .admin-link:hover{opacity:1}
 .track .card dl{display:none}
 .track .ask{margin-top:7px;padding:7px 6px;font-size:12px;border-radius:10px}
 .track .empty{grid-column:1/-1}
-.pr{margin:6px 0 0;padding:0;font-weight:700;font-size:16px;letter-spacing:.01em;font-variant-numeric:lining-nums tabular-nums;color:var(--gold2,#f1d38a);line-height:1.1}
-.pr small{font-family:inherit;font-weight:400;font-size:11px;margin-left:5px;opacity:.7;letter-spacing:.04em}
-.pr.na{font-size:12px;font-weight:500;opacity:.75;font-family:inherit}
+.ep{margin:6px 0 0;padding:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-weight:700;font-size:16px;letter-spacing:.01em;font-variant-numeric:lining-nums tabular-nums;color:var(--gold2,#f1d38a);line-height:1.1}
+.ep small{font-family:inherit;font-weight:400;font-size:11px;margin-left:5px;opacity:.7;letter-spacing:.04em}
+.ep.na{font-size:12px;font-weight:500;opacity:.75;font-family:inherit}
 .lbPr{margin:14px 0 4px;padding:12px 14px;border:1px solid rgba(214,178,94,.28);border-radius:12px;background:rgba(214,178,94,.06)}
 .lbPr table{width:100%;border-collapse:collapse;font-size:13.5px}
 .lbPr td{padding:4px 0;opacity:.88}.lbPr td:last-child{text-align:right;white-space:nowrap;padding-left:10px}
@@ -459,9 +459,26 @@ footer .admin-link{opacity:.55}footer .admin-link:hover{opacity:1}
   .track .card h3{font-size:12.5px;margin-top:5px}
   .track .ask{font-size:0;padding:6px 2px;margin-top:5px;border-radius:8px}
   .track .ask::after{content:"Best price";font-size:11px}
-  .track .pr{font-size:13.5px;margin-top:3px}.track .pr small{display:none}.track .pr.na{font-size:10.5px}
+  .track .ep{font-size:13.5px;margin-top:3px}.track .ep small{display:none}.track .ep.na{font-size:10.5px}
 }
 
+
+/* top picks slider */
+.tp-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+.tp-nav{display:flex;gap:8px;flex:none}
+.tp-nav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(8,47,34,.6);color:var(--gold2);font-size:24px;line-height:1;cursor:pointer;transition:background .2s,border-color .2s}
+.tp-nav button:hover{background:rgba(214,178,94,.15);border-color:var(--gold)}
+.tp{display:flex;gap:14px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding:18px 2px 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tp::-webkit-scrollbar{display:none}
+.tpc{flex:0 0 clamp(168px,21vw,250px);scroll-snap-align:start;padding:8px 8px 12px;border-radius:18px;cursor:pointer;text-align:left;color:inherit;font:inherit;display:flex;flex-direction:column}
+.tpc .im{display:block;flex:none;width:100%;aspect-ratio:1;border-radius:12px;overflow:hidden;background:#0b3a2a}
+.tpc img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.tpc:hover img{transform:scale(1.05)}
+.tpc .cat{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--holo);text-transform:uppercase;margin:10px 2px 0!important;line-height:1.3}
+.tpc h3{font-family:var(--serif);font-size:17px;font-weight:600;color:var(--ivory);margin:4px 2px 0;line-height:1.15}
+.tpc .ep{margin:auto 2px 0!important;padding-top:8px}
+.tpc .rank{position:absolute;top:14px;left:14px;z-index:2;font-family:var(--mono);font-size:10px;letter-spacing:.1em;padding:4px 8px;border-radius:20px;background:rgba(4,30,21,.75);color:var(--gold2);border:1px solid rgba(214,178,94,.35)}
+@media (max-width:700px){.tp-nav{display:none}.tpc{flex-basis:44vw}.tp{gap:10px;margin:0 -16px;padding-left:16px;padding-right:16px;scroll-padding-left:16px}}
 /* BIS purity */
 .bis{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;padding:clamp(20px,3vw,34px)}
 .seal{width:clamp(150px,18vw,200px)}
@@ -552,7 +569,7 @@ footer .admin-link{opacity:.55}footer .admin-link:hover{opacity:1}
   <p class="kick">Collections</p>
   <nav class="acc" id="dir"></nav>
   <p class="side-hint">Tap a collection and the showroom walks you to it.</p>
-  <div class="side-links"><a href="#about">About us</a><a href="#legacy">Our legacy</a><a href="#people">Founders</a><a href="#custom">Custom design</a><a href="#visit">Visit us</a></div>
+  <div class="side-links"><a href="#about">About us</a><a href="#legacy">Our legacy</a><a href="#picks">Top picks</a><a href="#people">Founders</a><a href="#custom">Custom design</a><a href="#visit">Visit us</a></div>
 </aside>
 <header class="topbar" id="topbar">
   <div class="tb-left">
@@ -666,6 +683,12 @@ footer .admin-link{opacity:.55}footer .admin-link:hover{opacity:1}
     <li class="panel"><b class="gtext">Today</b><h3 data-k="tl4_title">One of Dharapuram's established names</h3><p data-k="tl4_text">The journey continues, carrying forward a tradition built on trust, experience and lasting relationships, serving generations of customers.</p></li>
   </ol>
   <p data-k="legacy_motto" class="motto">Our history inspires us. Our customers motivate us. Our tradition guides us.</p>
+</section>
+
+<section class="sec" id="picks" aria-labelledby="tpT">
+  <div class="tp-head"><div><p class="kick">Top picks</p><h2 id="tpT" data-k="picks_title">Our showroom's favourites</h2></div>
+    <div class="tp-nav"><button type="button" id="tpPrev" aria-label="Previous designs">&#8249;</button><button type="button" id="tpNext" aria-label="Next designs">&#8250;</button></div></div>
+  <div class="tp" id="tp" role="list"></div>
 </section>
 
 <section class="sec" id="people">
@@ -1280,12 +1303,29 @@ function fillStage(id){
   track.innerHTML=L.map((it,i)=>{const code=`SLJ-${z.no}-${String(i+1).padStart(2,'0')}`;return `<article class="card" data-i="${i}" data-cat="${esc(it[5])}" data-name="${esc(it[0])}"><div class="ped"><div class="art${it[6]&&(/^https?:/.test(it[6])||it[6].includes('/p/'))?' photo':''}"><img src="${esc(it[6]||'img/'+slug(it[0])+'.webp')}" alt="${esc(it[0])}" loading="lazy" decoding="async"></div><i class="ring"></i></div>
    <p class="code">${esc(it[5])} · ${code}</p><h3>${esc(it[0])}</h3>
    <dl><dt>Metal</dt><dd>${esc(it[2])}</dd>${it[3]?`<dt>${/order/i.test(it[3])?'Availability':'Weight'}</dt><dd>${esc(it[3])}</dd>`:'<dt>Designs</dt><dd>Many more in store</dd>'}</dl>
-   ${(P=>P?`<p class="pr">${P.from?'From ':''}${rs(P.total)}<small>est.</small></p>`:`<p class="pr na">Price on request</p>`)(priceOf(it))}
+   ${(P=>P?`<p class="ep">${P.from?'From ':''}${rs(P.total)}<small>est.</small></p>`:`<p class="ep na">Price on request</p>`)(priceOf(it))}
    <a class="ask" target="_blank" rel="noopener" href="${wa(askMsg(it,code,priceOf(it)))}">Ask for best price</a></article>`}).join('');
   if(!L.length)track.innerHTML='<p class="empty">New designs arriving soon. Ask us on WhatsApp for the latest pieces.</p>';
   track.scrollTop=0;
   $('#stNav').innerHTML=ZONES.map(o=>`<button data-n="${o.id}" class="${o.id===id?'on':''}">${o.en}</button>`).join('');
 }
+
+/* ---------- top picks ---------- */
+const PICKS=['Lakshmi Temple Bridal Set','Peacock Necklace Set','Lakshmi Kasu Haram','Peacock Jhumka','Ruby Floral Bangle Set','Peacock Mugappu Chain','Pear Diamond Necklace','Ruby & Pearl Chandbali','Kuthuvilakku','8 g Gold Coin'];
+function renderPicks(){
+  const tp=$('#tp');if(!tp)return;const out=[];
+  PICKS.forEach(n=>{for(const z of ZONES){const L=A[z.id].filter(isPhoto),i=L.findIndex(it=>it[0]===n);if(i>=0){out.push([z,i,L[i]]);break}}});
+  tp.innerHTML=out.map(([z,i,it],k)=>{const P=priceOf(it);return `<button type="button" class="tpc panel" role="listitem" data-z="${z.id}" data-i="${i}" aria-label="${esc(it[0])}, view details"><span class="rank">#${k+1}</span><span class="im"><img src="${esc(it[6])}" alt="" loading="lazy" decoding="async"></span><p class="cat">${esc(it[5])}</p><h3>${esc(it[0])}</h3>${P?`<p class="ep">${P.from?'From ':''}${rs(P.total)}<small>est.</small></p>`:`<p class="ep na">Price on request</p>`}</button>`}).join('');
+  $('#picks').hidden=!out.length;
+}
+$('#tp').addEventListener('click',e=>{const c=e.target.closest('.tpc');if(!c)return;const z=ZM[c.dataset.z];LB.list=A[z.id].filter(isPhoto);LB.z=z;lbOpen(+c.dataset.i)});
+const tpStep=d=>{const tp=$('#tp'),c=tp.querySelector('.tpc');if(!c)return;const w=c.offsetWidth+14;
+  if(d>0&&tp.scrollLeft+tp.clientWidth>=tp.scrollWidth-4)tp.scrollTo({left:0,behavior:'smooth'});else tp.scrollBy({left:d*w,behavior:'smooth'})};
+$('#tpPrev').onclick=()=>tpStep(-1);$('#tpNext').onclick=()=>tpStep(1);
+(()=>{if(RM)return;let hold=false,t;const tp=$('#tp');['pointerenter','touchstart','focusin'].forEach(ev=>tp.addEventListener(ev,()=>{hold=true;clearTimeout(t);t=setTimeout(()=>hold=false,8000)},{passive:true}));
+  tp.addEventListener('pointerleave',()=>{clearTimeout(t);hold=false});
+  setInterval(()=>{if(!hold&&!document.hidden&&$('#lb').hidden&&tp.getBoundingClientRect().top<innerHeight&&tp.getBoundingClientRect().bottom>0)tpStep(1)},4000)})();
+renderPicks();LIVE.items.then(()=>setTimeout(renderPicks,0));document.addEventListener('sl-rates',renderPicks);
 function flyIn(ox,oy){
   [...track.children].forEach((c,i)=>{
     const r=c.getBoundingClientRect();const dx=ox-(r.left+r.width/2),dy=oy-(r.top+r.height/2);const rot=(i%2?1:-1)*(14+i*5);
