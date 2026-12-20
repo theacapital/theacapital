@@ -975,7 +975,7 @@ function extra(t){
 }
 const GOLD='22K · 916 gold',DIA='18K gold · diamonds',SIL='Silver';
 const A={
-  bridal:[['Filigree Panel Bridal Necklace','',GOLD,'approx. 80 g',()=>'','Bridal Jewellery','img/p/filigree-panel-bridal-necklace.webp'],
+  bridal:[['Gajalakshmi Bridal Necklace','',GOLD,'approx. 95 g',()=>'','Bridal Jewellery','img/p/gajalakshmi-bridal-necklace.webp',6.5],['Lakshmi Nakshi Choker & Haram Set','',GOLD,'approx. 130 g',()=>'','Bridal Jewellery','img/p/lakshmi-nakshi-choker-haram-set.webp',3.5],['Lakshmi Nakshi Bridal Set','',GOLD,'approx. 120 g',()=>'','Bridal Jewellery','img/p/lakshmi-nakshi-bridal-set.webp',3],['Filigree Panel Bridal Necklace','',GOLD,'approx. 80 g',()=>'','Bridal Jewellery','img/p/filigree-panel-bridal-necklace.webp'],
     ['Lakshmi Kasu Malai','',GOLD,'approx. 84 g',()=>'','Bridal Jewellery','img/p/lakshmi-kasu-malai.webp'],
     ['Manga Malai','',GOLD,'approx. 92 g',()=>'','Bridal Jewellery','img/p/manga-malai.webp'],
     ['Oddiyanam','',GOLD,'approx. 110 g',()=>oddiyanam(),'Bridal Jewellery'],
@@ -994,7 +994,7 @@ const A={
           ['Ruby Peacock Oddiyanam','',GOLD,'approx. 116 g',()=>'','Bridal Jewellery','img/p/ruby-peacock-oddiyanam.webp'],
           ['Emerald Necklace & Nethi Chutti','',GOLD,'approx. 47 g',()=>'','Bridal Jewellery','img/p/emerald-necklace-tikka.webp'],
           ['Thali Kodi','',GOLD,'approx. 40 g',()=>chainArt('thali'),'Thali & Mangalsutra']],
-  necklace:[['Ruby Addigai','',GOLD,'approx. 38 g',()=>'','Necklaces','img/p/ruby-addigai.webp'],
+  necklace:[['Lakshmi Temple Choker','',GOLD,'approx. 38 g',()=>'','Necklaces','img/p/lakshmi-temple-choker.webp',2.2],['Peacock Lakshmi Kemp Necklace','',GOLD,'approx. 48 g',()=>'','Necklaces','img/p/peacock-lakshmi-kemp-necklace.webp',3.4],['Lakshmi Lotus Nakshi Necklace','',GOLD,'approx. 55 g',()=>'','Necklaces','img/p/lakshmi-lotus-nakshi-necklace.webp',3],['Ruby Addigai','',GOLD,'approx. 38 g',()=>'','Necklaces','img/p/ruby-addigai.webp'],
     ['Emerald Necklace','',GOLD,'approx. 27 g',()=>'','Necklaces','img/p/emerald-necklace.webp'],
     ['Peacock Choker','',GOLD,'approx. 33 g',()=>'','Necklaces','img/p/peacock-choker.webp'],
     ['Lotus Enamel Necklace','',GOLD,'approx. 33 g',()=>'','Necklaces','img/p/lotus-enamel-necklace.webp'],
@@ -1010,7 +1010,7 @@ const A={
           ['Kundan Pearl Choker','',GOLD,'approx. 33 g',()=>'','Necklaces','img/p/kundan-pearl-choker.webp'],
           ['Kundan Kemp Choker','',GOLD,'approx. 38 g',()=>'','Necklaces','img/p/kundan-kemp-choker.webp'],
           ['Lakshmi Kasu Necklace','',GOLD,'approx. 32 g',()=>'','Necklaces','img/p/lakshmi-kasu-necklace.webp']],
-  haram:[['Ruby & Pearl Haram','',GOLD,'approx. 51 g',()=>'','Haram','img/p/ruby-pearl-haram.webp'],
+  haram:[['Gaja Ambari Lakshmi Haram','',GOLD,'approx. 85 g',()=>'','Haram','img/p/gaja-ambari-lakshmi-haram.webp',5.5],['Lakshmi Emerald Drop Haram','',GOLD,'approx. 70 g',()=>'','Haram','img/p/lakshmi-emerald-drop-haram.webp',6],['Ruby & Pearl Haram','',GOLD,'approx. 51 g',()=>'','Haram','img/p/ruby-pearl-haram.webp'],
     ['Peacock Emerald Haram','',GOLD,'approx. 54 g',()=>'','Haram','img/p/peacock-emerald-haram.webp'],
     ['Lotus Enamel Haram','',GOLD,'approx. 54 g',()=>'','Haram','img/p/lotus-enamel-haram.webp'],
     ['Three-Line Beads Haram','',GOLD,'approx. 60 g',()=>'','Haram','img/p/three-line-beads-haram.webp'],
@@ -1300,7 +1300,7 @@ function fillStage(id){
 }
 
 /* ---------- top picks ---------- */
-const PICKS=['Lakshmi Kasu Malai','Peacock Necklace Set','Lakshmi Kasu Haram','Peacock Jhumka','Peacock Nakshi Kada','Peacock Mugappu Chain','Pear Diamond Necklace','Ruby & Pearl Chandbali','Kuthuvilakku','8 g Gold Coin'];
+const PICKS=['Gajalakshmi Bridal Necklace','Lakshmi Temple Choker','Gaja Ambari Lakshmi Haram','Lakshmi Nakshi Choker & Haram Set','Peacock Lakshmi Kemp Necklace','Lakshmi Emerald Drop Haram','Lakshmi Lotus Nakshi Necklace','Lakshmi Nakshi Bridal Set','Peacock Jhumka','Peacock Nakshi Kada'];
 function renderPicks(){
   const tp=$('#tp');if(!tp)return;const out=[];
   PICKS.forEach(n=>{for(const z of ZONES){const L=A[z.id].filter(isPhoto),i=L.findIndex(it=>it[0]===n);if(i>=0){out.push([z,i,L[i]]);break}}});
